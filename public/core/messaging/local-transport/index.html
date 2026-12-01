@@ -12,7 +12,7 @@ Route Publisher Key Durable? Latency Use case In-memory channel &#34;local-chann
     <meta name="twitter:title" content="Local Transport :: Juice&#39;s documentation">
     <meta name="twitter:description" content="Overview The Local Transport adds two in-process delivery routes and a unified IMessageService publishing interface. Messages can be dispatched to handlers within the same process without requiring a broker, while still supporting configuration-driven routing that can switch between local and broker delivery with no code changes.
 Route Publisher Key Durable? Latency Use case In-memory channel &#34;local-channel&#34; No Immediate Fast fire-and-forget: cache invalidation, lightweight side-effects Outbox &#43; in-process &#34;local&#34; Yes Near-immediate Reliable cross-aggregate events within the same service Outbox &#43; broker &#34;rabbitmq&#34; Yes Polling interval Cross-service messaging (existing) &#34;local-channel&#34; and &#34;local&#34; are mutually exclusive. If a publishing policy resolves both routes for the same event, &#34;local&#34; takes precedence — it is the durable superset (outbox write &#43; immediate in-process dispatch). The &#34;local-channel&#34; route is ignored to prevent double handler invocation. Use one or the other per event type.">
-    <meta property="og:url" content="https://juice-docs.creatorflow.io/core/messaging/local-transport/index.html">
+    <meta property="og:url" content="https://docs.pavellis.com/core/messaging/local-transport/index.html">
     <meta property="og:site_name" content="Juice&#39;s documentation">
     <meta property="og:title" content="Local Transport :: Juice&#39;s documentation">
     <meta property="og:description" content="Overview The Local Transport adds two in-process delivery routes and a unified IMessageService publishing interface. Messages can be dispatched to handlers within the same process without requiring a broker, while still supporting configuration-driven routing that can switch between local and broker delivery with no code changes.
@@ -27,20 +27,20 @@ Route Publisher Key Durable? Latency Use case In-memory channel &#34;local-chann
     <meta itemprop="wordCount" content="2233">
     <title>Local Transport :: Juice&#39;s documentation</title>
     <link href="/core/messaging/local-transport/index.xml" rel="alternate" type="application/rss+xml" title="Local Transport :: Juice&#39;s documentation">
-    <link href="/images/favicon.svg?1796112456" rel="icon" type="image/svg+xml">
-    <link href="/images/favicon.png?1796112456" rel="icon" type="image/png">
-    <link href="/images/favicon.ico?1796112456" rel="icon" type="image/x-icon" sizes="any">
-    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796112456" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796112456" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796112456" rel="stylesheet">
-    <link href="/css/theme.min.css?1796112456" rel="stylesheet">
-    <link href="/css/format-html.min.css?1796112456" rel="stylesheet" id="R-format-style">
-    <link href="/css/auto-complete/auto-complete.min.css?1796112456" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1796112456" defer></script>
-    <script src="/js/lunr/lunr.min.js?1796112456" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1796112456" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1796112456" defer></script>
-    <script src="/js/lunr/lunr.en.min.js?1796112456" defer></script>
-    <script src="/js/search.min.js?1796112456" defer></script>
+    <link href="/images/favicon.svg?1796113933" rel="icon" type="image/svg+xml">
+    <link href="/images/favicon.png?1796113933" rel="icon" type="image/png">
+    <link href="/images/favicon.ico?1796113933" rel="icon" type="image/x-icon" sizes="any">
+    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796113933" rel="stylesheet">
+    <link href="/css/theme.min.css?1796113933" rel="stylesheet">
+    <link href="/css/format-html.min.css?1796113933" rel="stylesheet" id="R-format-style">
+    <link href="/css/auto-complete/auto-complete.min.css?1796113933" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796113933" defer></script>
+    <script src="/js/lunr/lunr.min.js?1796113933" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796113933" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796113933" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796113933" defer></script>
+    <script src="/js/search.min.js?1796113933" defer></script>
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -48,9 +48,9 @@ Route Publisher Key Durable? Latency Use case In-memory channel &#34;local-chann
       window.relearn.path='\/core\/messaging\/local-transport\/index.html';
       window.relearn.relBasePath='..\/..\/..';
       window.relearn.relBaseUri='..\/..\/..';
-      window.relearn.absBaseUri='https:\/\/juice-docs.creatorflow.io';
+      window.relearn.absBaseUri='https:\/\/docs.pavellis.com';
       window.relearn.contentLangs=['en'];
-      window.relearn.index_js_url="/searchindex.en.js?1796112456";
+      window.relearn.index_js_url="/searchindex.en.js?1796113933";
       window.relearn.disableAnchorCopy=false;
       window.relearn.disableAnchorScrolling=false;
       window.relearn.disableInlineCopyToClipboard=false;
@@ -165,7 +165,7 @@ Route Publisher Key Durable? Latency Use case In-memory channel &#34;local-chann
             <li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">Local Transport</span><meta itemprop="position" content="4"></li>
           </ol>
           <div class="topbar-area topbar-area-end" data-area="end">
-            <div class="topbar-button topbar-button-edit" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show"><a class="topbar-control" href="https://github.com/creatorflow-io/juice-docs/tree/master/content/core/messaging/local-transport/_index.md" rel="external" target="_blank" title="Edit (CTRL+ALT+w)"><i class="fa-fw fas fa-pen"></i></a>
+            <div class="topbar-button topbar-button-edit" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show"><a class="topbar-control" href="https://github.com/PavellisLabs/juice-docs/tree/master/content/core/messaging/local-transport/_index.md" rel="external" target="_blank" title="Edit (CTRL+ALT+w)"><i class="fa-fw fas fa-pen"></i></a>
             </div>
             <div class="topbar-button topbar-button-prev" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show"><a class="topbar-control" href="/core/messaging/delivery/index.html" title="Delivery Setup (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a>
             </div>
@@ -246,8 +246,8 @@ ignored to prevent double handler invocation. Use one or the other per event typ
 <hr>
 <h2 id="prerequisites">Prerequisites</h2>
 <ul>
-<li><a href="https://juice-docs.creatorflow.io/core/messaging/">Internal Messaging Setup</a> for <code>IIdempotencyService</code> and <code>MessagingBuilder</code></li>
-<li><a href="https://juice-docs.creatorflow.io/core/messaging/outbox/">Outbox Setup</a> if using the <code>&quot;local&quot;</code> durable route</li>
+<li><a href="https://docs.pavellis.com/core/messaging/">Internal Messaging Setup</a> for <code>IIdempotencyService</code> and <code>MessagingBuilder</code></li>
+<li><a href="https://docs.pavellis.com/core/messaging/outbox/">Outbox Setup</a> if using the <code>&quot;local&quot;</code> durable route</li>
 </ul>
 <hr>
 <h2 id="nuget-packages">NuGet packages</h2>
@@ -822,11 +822,11 @@ staying at capacity as the signal that items may be evicted.</p></blockquote>
 <hr>
 <h2 id="see-also">See also</h2>
 <ul>
-<li><a href="https://juice-docs.creatorflow.io/core/messaging/message-context/">MessageContext Setup</a> — middleware, attribute, and test initialization</li>
-<li><a href="https://juice-docs.creatorflow.io/core/messaging/">Internal Messaging Setup</a> — MediatR + idempotency standalone</li>
-<li><a href="https://juice-docs.creatorflow.io/core/messaging/outbox/">Outbox Setup</a> — transactional outbox staging</li>
-<li><a href="https://juice-docs.creatorflow.io/core/messaging/delivery/">Delivery Setup</a> — background delivery worker</li>
-<li><a href="https://juice-docs.creatorflow.io/core/messaging/full-setup/">Full Setup</a> — all components combined</li>
+<li><a href="https://docs.pavellis.com/core/messaging/message-context/">MessageContext Setup</a> — middleware, attribute, and test initialization</li>
+<li><a href="https://docs.pavellis.com/core/messaging/">Internal Messaging Setup</a> — MediatR + idempotency standalone</li>
+<li><a href="https://docs.pavellis.com/core/messaging/outbox/">Outbox Setup</a> — transactional outbox staging</li>
+<li><a href="https://docs.pavellis.com/core/messaging/delivery/">Delivery Setup</a> — background delivery worker</li>
+<li><a href="https://docs.pavellis.com/core/messaging/full-setup/">Full Setup</a> — all components combined</li>
 </ul>
 
   <footer class="footline">
@@ -908,7 +908,7 @@ staying at capacity as the signal that items may be evicted.</p></blockquote>
         <div class="R-sidebarmenu R-shortcutmenu-shortcuts">
           <div class="nav-title padding">More</div>
           <ul class="space collapsible-menu">
-            <li class="" data-nav-id="https://github.com/creatorflow-io/Juice"><a class="padding" href="https://github.com/creatorflow-io/Juice" rel="external" target="_blank"><i class='fab fa-github'></i> Github repo</a></li>
+            <li class="" data-nav-id="https://github.com/PavellisLabs/Juice"><a class="padding" href="https://github.com/PavellisLabs/Juice" rel="external" target="_blank"><i class='fab fa-github'></i> Github repo</a></li>
           </ul>
         </div>
         <div id="R-footer-margin"></div>
@@ -922,22 +922,22 @@ staying at capacity as the signal that items may be evicted.</p></blockquote>
 <div id="R-footer"><p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart"></i></a> by <a href="https://gohugo.io/">Hugo</a></p></div>
       </div>
     </aside>
-    <script src="/js/clipboard/clipboard.min.js?1796112456" defer></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796112456" defer></script>
-    <script src="/js/js-yaml/js-yaml.min.js?1796112456" defer></script>
-    <script src="/js/d3/d3-color.min.js?1796112456" defer></script>
-    <script src="/js/d3/d3-dispatch.min.js?1796112456" defer></script>
-    <script src="/js/d3/d3-drag.min.js?1796112456" defer></script>
-    <script src="/js/d3/d3-ease.min.js?1796112456" defer></script>
-    <script src="/js/d3/d3-interpolate.min.js?1796112456" defer></script>
-    <script src="/js/d3/d3-selection.min.js?1796112456" defer></script>
-    <script src="/js/d3/d3-timer.min.js?1796112456" defer></script>
-    <script src="/js/d3/d3-transition.min.js?1796112456" defer></script>
-    <script src="/js/d3/d3-zoom.min.js?1796112456" defer></script>
-    <script src="/js/mermaid/mermaid.min.js?1796112456" defer></script>
+    <script src="/js/clipboard/clipboard.min.js?1796113933" defer></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796113933" defer></script>
+    <script src="/js/js-yaml/js-yaml.min.js?1796113933" defer></script>
+    <script src="/js/d3/d3-color.min.js?1796113933" defer></script>
+    <script src="/js/d3/d3-dispatch.min.js?1796113933" defer></script>
+    <script src="/js/d3/d3-drag.min.js?1796113933" defer></script>
+    <script src="/js/d3/d3-ease.min.js?1796113933" defer></script>
+    <script src="/js/d3/d3-interpolate.min.js?1796113933" defer></script>
+    <script src="/js/d3/d3-selection.min.js?1796113933" defer></script>
+    <script src="/js/d3/d3-timer.min.js?1796113933" defer></script>
+    <script src="/js/d3/d3-transition.min.js?1796113933" defer></script>
+    <script src="/js/d3/d3-zoom.min.js?1796113933" defer></script>
+    <script src="/js/mermaid/mermaid.min.js?1796113933" defer></script>
     <script>
       window.relearn.themeUseMermaid = JSON.parse("{}");
     </script>
-    <script src="/js/theme.min.js?1796112456" defer></script>
+    <script src="/js/theme.min.js?1796113933" defer></script>
   </body>
 </html>

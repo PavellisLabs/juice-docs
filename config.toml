@@ -1,4 +1,4 @@
-baseURL = 'https://juice-docs.creatorflow.io/'
+baseURL = 'https://docs.pavellis.com/'
 languageCode = 'en-us'
 title = "Juice's documentation"
 theme = 'relearn' 
@@ -6,10 +6,10 @@ theme = 'relearn'
 [params]
     # Change default color scheme with a variant one. Can be "red", "blue", "green".
     themeVariant = "mine"
-    editURL = "https://github.com/creatorflow-io/juice-docs/tree/master/content/"
+    editURL = "https://github.com/PavellisLabs/juice-docs/tree/master/content/"
 
 [[menu.shortcuts]] 
 name = "<i class='fab fa-github'></i> Github repo"
 identifier = "ds"
-url = "https://github.com/creatorflow-io/Juice"
+url = "https://github.com/PavellisLabs/Juice"
 weight = 10

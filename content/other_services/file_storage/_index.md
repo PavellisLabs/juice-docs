@@ -196,7 +196,7 @@ if (provider is IStorageUrlSigner signer)
 
 Downloads work the same way with *GetDownloadUrlAsync*. On Azure, signed urls need the storage account key as the endpoint credential.
 
-The sample source code is available on [github](https://github.com/creatorflow-io/Juice/tree/master/services/storage/src/Juice.Storage.App).
+The sample source code is available on [github](https://github.com/PavellisLabs/Juice/tree/master/services/storage/src/Juice.Storage.App).
 
 The library can be accessed via Nuget and npmjs:
 - [Juice.Storage](https://www.nuget.org/packages/Juice.Storage)

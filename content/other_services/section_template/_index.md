@@ -65,7 +65,7 @@ using Juice.AspNetCore.Extensions;
 
 #### Programming API
 
-The sample source code is available on [github](https://github.com/creatorflow-io/Juice/tree/master/services/).
+The sample source code is available on [github](https://github.com/PavellisLabs/Juice/tree/master/services/).
 
 The library can be accessed via Nuget:
 - [Juice.Plugins](https://www.nuget.org/packages/Juice.Plugins)

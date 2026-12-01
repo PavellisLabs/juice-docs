@@ -99,7 +99,7 @@ You will override these method to handle yourself.
 #### Service repository
 We are implemented a default service repository based on configuration. You can call *UseFileStore(configurationSection)* to use it, or implement a repository yourself.
 
-The sample source code is available on [github](https://github.com/creatorflow-io/Juice/tree/master/services/bgservice/test/).
+The sample source code is available on [github](https://github.com/PavellisLabs/Juice/tree/master/services/bgservice/test/).
 
 The library can be accessed via Nuget:
 - [Juice.BgService](https://www.nuget.org/packages/Juice.BgService)

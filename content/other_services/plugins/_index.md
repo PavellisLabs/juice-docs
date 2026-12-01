@@ -117,7 +117,7 @@ public class Startup
 }
 ```
 
-The full source code for this sample is available on [github](https://github.com/creatorflow-io/Juice/tree/master/services/plugins/test/).
+The full source code for this sample is available on [github](https://github.com/PavellisLabs/Juice/tree/master/services/plugins/test/).
 
 The library can be accessed via Nuget:
 - [Juice.Plugins](https://www.nuget.org/packages/Juice.Plugins)
