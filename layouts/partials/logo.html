@@ -1,0 +1,4 @@
+          <a id="R-logo" class="R-default" href="{{ partial "permalink.gotmpl" (dict "to" .Site.Home) }}" style="display:flex;align-items:center;gap:.6rem;">
+            <img src="{{ "images/favicon.svg" | relURL }}" alt="Pavellis Labs" width="40" height="40" style="width:40px;height:40px;margin:0;flex:none;">
+            <div class="logo-title">{{ .Site.Params.linkTitle | default .Site.Title }}</div>
+          </a>
