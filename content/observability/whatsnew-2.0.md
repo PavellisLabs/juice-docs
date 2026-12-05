@@ -1,7 +1,7 @@
 ---
 title: "What's new in 2.0"
 menuTitle: "What's new in 2.0"
-date: 2026-12-06T10:00:00+07:00
+date: 2026-12-05T17:00:00+07:00
 draft: false
 weight: 2
 ---
@@ -70,12 +70,12 @@ statement is in the [deployment guide](https://github.com/PavellisLabs/Juice.Obs
 ## Quickstart
 
 `docker compose up` in the repository's `quickstart` folder starts the whole stack for trying the product, with no Keycloak, certificates or secrets to set up.
-See the [quickstart]({{< ref "/observability/quickstart" >}}), which also lists the zero-code OpenTelemetry setup for .NET, Java, Node and Python.
+See the [quickstart]({{% ref "/observability/quickstart" %}}), which also lists the zero-code OpenTelemetry setup for .NET, Java, Node and Python.
 
 ## Notifications 0.2.x
 
 Alerts are delivered by the embedded Juice.Notifications pipeline, now a stable 0.2 release pinned in the core with no prerelease left (0.2.1 on nuget.org and
 npm), and the Console pins `@juice-js/notifications-admin` 0.2.2 for the admin pages. 2.0 removes the legacy 1.x webhooks, so the pipeline is the only way
-the platform notifies; the 1.x data is covered under [Upgrading from 1.x]({{< ref "/observability/upgrading-from-1x" >}}#keeping-the-legacy-notification-data).
+the platform notifies; the 1.x data is covered under [Upgrading from 1.x]({{% ref "/observability/upgrading-from-1x#keeping-the-legacy-notification-data" %}}).
 
 The full list is in the [2.0 release notes](https://github.com/PavellisLabs/Juice.Observability/blob/release/2.0/docs/release-notes-2.0.md).

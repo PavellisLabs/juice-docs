@@ -1,6 +1,6 @@
 +++
 title = "Pavellis Observability"
-date = 2026-12-06T10:00:00+07:00
+date = 2026-12-05T17:00:00+07:00
 weight = 6
 chapter = true
 pre = "<b>6. </b>"
@@ -19,9 +19,9 @@ The source is at [PavellisLabs/Juice.Observability](https://github.com/PavellisL
 
 ### In this section
 
-- [Quickstart]({{< ref "/observability/quickstart" >}}): run the stack with `docker compose up` and send your own application's telemetry.
-- [What's new in 2.0]({{< ref "/observability/whatsnew-2.0" >}}): the editions, the new alerts, the investigation changes and the Notifications pin.
-- [Upgrading from 1.x]({{< ref "/observability/upgrading-from-1x" >}}): the tenant move, the `unspecified` environment and the legacy notification tables.
+- [Quickstart]({{% ref "/observability/quickstart" %}}): run the stack with `docker compose up` and send your own application's telemetry.
+- [What's new in 2.0]({{% ref "/observability/whatsnew-2.0" %}}): the editions, the new alerts, the investigation changes and the Notifications pin.
+- [Upgrading from 1.x]({{% ref "/observability/upgrading-from-1x" %}}): the tenant move, the `unspecified` environment and the legacy notification tables.
 
 Package, image and repository names keep their identifiers: `Juice.Observability.*`, `@juice-js/observability` and
 `ghcr.io/pavellislabs/juice-observability`.
