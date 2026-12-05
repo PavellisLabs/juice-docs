@@ -35,7 +35,7 @@ It is separate from the [MessageContext]({{< ref "core/messaging/message-context
 | Trace (`Activity`) | Distributed execution flow: what ran where, and how long |
 | Metrics (`Meter`) | Aggregated framework measurements |
 | `MessageContext` | Juice business correlation (correlation, causation, execution, source) |
-| `ITimeTracker` | Detailed local timing inside one execution |
+| `ITimeTracker` | Detailed local timing inside one execution. `AddExecutionTimeMeasurement(enabled: true, rootSpans: false)` (10.17) starts a scope span only inside a request, so background work records no root trace |
 | Audit | Business and compliance history |
 
 ---
@@ -154,7 +154,10 @@ All instruments are on the `Juice` meter. Dimensions are bounded: message, tenan
 | `juice.messaging.process.duration` | Histogram | `s` | as `consumed` (or `error.type`) |
 | `juice.messaging.errors` | Counter | `{error}` | `messaging.system`, `messaging.operation.name`, `juice.message_type`, `error.type` |
 | `juice.outbox.published` | Counter | `{message}` | `juice.publisher`, `juice.message_type` |
-| `juice.outbox.errors` | Counter | `{error}` | `juice.publisher`, `juice.message_type`, `error.type` |
+| `juice.outbox.errors` | Counter | `{error}` | `juice.publisher`, `juice.message_type`, `error.type`, `juice.delivery.dead_lettered` (10.17.0, only `true`: the last attempt) |
+| `juice.outbox.lag` | Histogram | `s` | `juice.worker` (10.17.0) |
+| `juice.messaging.poll.cycles` | Counter | `{cycle}` | `juice.worker`, `result` (`empty`, `work`, `error`), `error.type` (10.17.0) |
+| `juice.messaging.poll.duration` | Histogram | `s` | as `poll.cycles` (10.17.0) |
 | `juice.delivery.attempts` | Counter | `{attempt}` | `juice.publisher` (10.14.0) |
 | `juice.delivery.successes` | Counter | `{delivery}` | `juice.publisher` (10.14.0) |
 | `juice.delivery.failures` | Counter | `{failure}` | `juice.publisher`, `error.type` (10.14.0) |
@@ -163,6 +166,42 @@ All instruments are on the `Juice` meter. Dimensions are bounded: message, tenan
 The `juice.delivery.*` instruments are the `delivery_*` ones below under prefixed names, recorded at the same points:
 outbox delivery, `local` and `local-channel`, each its own `juice.publisher`. They differ from `juice.outbox.*`, which
 count outbox deliveries only, not the local channel's in-process dispatch.
+
+### Polling workers
+
+An idle poll is not a trace: it is measured. The outbox workers (one per publisher and intent) run their fetch through
+`Polling.PollAsync` (10.17.0), which records `juice.messaging.poll.cycles` and `.duration` by `juice.worker`
+(`{DbContext}/{publisher}/{intent}`, for example `ContentDbContext/rabbitmq/send-pending`) and `result`. A failed poll is one
+error span `poll {worker}`; a cancelled poll records nothing.
+
+`juice.outbox.lag` is the age of the oldest delivery of each batch that found work, so an idle worker reports nothing. It
+counts from creation, so it includes retry backoff and deferral: tell the intents apart by `juice.worker`. A stuck worker
+shows as `poll.cycles{result=error}`.
+
+Your own polling loop can use the same method:
+
+```cs
+var batch = await Polling.PollAsync("billing/outbox-sweep",
+    async ct => await db.Invoices.Where(i => i.Pending).Take(50).ToListAsync(ct),   // materialize inside the fetch
+    batch => batch.Count > 0,
+    stoppingToken);
+// process the batch here, outside PollAsync, so its spans keep their own traces
+```
+
+Outside an activity, the fetch runs under an unrecorded one, so its database spans do not become a root trace per poll.
+What happens to them depends on the sampler:
+
+| Sampler | Database spans of an idle poll |
+|---|---|
+| `ParentBased` (the OpenTelemetry SDK default) | dropped |
+| `AlwaysOn`, not parent-based | recorded as before, with a parent that is never exported (they show as orphan spans): the volume is unchanged |
+| `TraceIdRatioBased`, not parent-based | the same ratio as before |
+
+Inside a request or any recorded activity nothing changes: the fetch runs under it.
+
+A delivery whose last attempt failed (no retry left, or abandoned) adds the span event `juice.delivery.dead_lettered` to its
+`deliver` span and the attribute of the same name to `juice.outbox.errors`: per-series dashboards see one new series, sums
+are unchanged.
 
 ### Delivery and broker meters
 
