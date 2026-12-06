@@ -290,11 +290,13 @@ transaction, which releases the lock.
 The `catch` is needed. When the handler fails, the behavior clears the tracked work but does not
 roll back a transaction it did not begin. Left open, the next command sent in the same scope (a
 batch, a retry, a consumer's next message) sees an active transaction, runs as if an outer
-behavior managed it, and nothing commits it.
+behavior managed it, and nothing commits it. A framework-side fix is proposed in
+[this comment on #147](https://github.com/PavellisLabs/Juice/issues/147#issuecomment-7459242921).
 
 **Caveat:** this pattern needs the default, non-retrying execution strategy. With
 `EnableRetryOnFailure`, EF refuses user-begun transactions and throws `InvalidOperationException`
-("... does not support user-initiated transactions"). #147 tracks an opt-in.
+("... does not support user-initiated transactions").
+[Juice #147](https://github.com/PavellisLabs/Juice/issues/147) tracks an opt-in.
 
 ---
 
