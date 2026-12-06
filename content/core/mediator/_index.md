@@ -190,7 +190,7 @@ repositories resolve correctly because MediatR resolves handlers within the acti
 
 `TransactionBehavior` begins its transaction after the handler returns. For locks and
 check-then-insert in a handler, see
-[Handlers run outside the transaction]({{< ref "core/messaging/outbox/_index.md#handlers-run-outside-the-transaction" >}}).
+[Handlers run outside the transaction]({{< ref "core/messaging/outbox/#handlers-run-outside-the-transaction" >}}).
 
 ---
 
