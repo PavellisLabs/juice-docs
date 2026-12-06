@@ -188,6 +188,10 @@ services.AddMediatR(cfg =>
 Handlers support full constructor injection. Scoped services such as `DbContext` and
 repositories resolve correctly because MediatR resolves handlers within the active DI scope.
 
+`TransactionBehavior` begins its transaction after the handler returns. For locks and
+check-then-insert in a handler, see
+[Handlers run outside the transaction]({{< ref "core/messaging/outbox/_index.md#handlers-run-outside-the-transaction" >}}).
+
 ---
 
 ## See also
