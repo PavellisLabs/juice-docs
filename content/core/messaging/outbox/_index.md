@@ -298,7 +298,8 @@ A nested command never rolls back its caller's transaction.
 
 **Caveat:** this pattern needs the default, non-retrying execution strategy. With
 `EnableRetryOnFailure`, EF refuses user-begun transactions and throws `InvalidOperationException`
-("... does not support user-initiated transactions").
+("... does not support user-initiated transactions"). From 10.17.2 the behavior rethrows that
+error with a Juice message that names the command and links here, keeping EF's as the inner exception.
 [Juice #147](https://github.com/PavellisLabs/Juice/issues/147) tracks an opt-in.
 
 ---
