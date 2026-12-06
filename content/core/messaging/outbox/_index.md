@@ -276,7 +276,7 @@ try
     await db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock({key})", ct);
     // check, then change the aggregate
 }
-catch
+catch // needed before Juice 10.17.2
 {
     await tx.RollbackAsync(CancellationToken.None);
     await tx.DisposeAsync();
@@ -284,14 +284,17 @@ catch
 }
 ```
 
+From Juice 10.17.2 you can drop the `try`/`catch` and keep the `Begin…` line.
+
 An early `return`, for example when the cap is reached, is fine. The behavior commits the empty
 transaction, which releases the lock.
 
-The `catch` is needed. When the handler fails, the behavior clears the tracked work but does not
-roll back a transaction it did not begin. Left open, the next command sent in the same scope (a
-batch, a retry, a consumer's next message) sees an active transaction, runs as if an outer
-behavior managed it, and nothing commits it. A framework-side fix is proposed in
-[this comment on #147](https://github.com/PavellisLabs/Juice/issues/147#issuecomment-7459242921).
+Before 10.17.2 the `catch` is needed. When the handler fails, the behavior clears the tracked work
+but does not roll back a transaction it did not begin. Left open, the next command sent in the same
+scope (a batch, a retry, a consumer's next message) sees an active transaction, runs as if an outer
+behavior managed it, and nothing commits it. From 10.17.2 the behavior rolls back and disposes the
+transaction a failing command left open ([#147](https://github.com/PavellisLabs/Juice/issues/147)).
+A nested command never rolls back its caller's transaction.
 
 **Caveat:** this pattern needs the default, non-retrying execution strategy. With
 `EnableRetryOnFailure`, EF refuses user-begun transactions and throws `InvalidOperationException`
