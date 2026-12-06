@@ -251,6 +251,53 @@ services.AddScoped(typeof(IPipelineBehavior<,>), typeof(AppTransactionBehavior<,
 
 ---
 
+## Handlers run outside the transaction
+
+`TransactionBehavior` does not begin the transaction before your handler. It calls the handler
+first, then begins the transaction, saves, dispatches events, saves the outbox and commits. The
+handler's own statements run in autocommit.
+
+This has three consequences:
+
+- `pg_advisory_xact_lock` and `SELECT ... FOR UPDATE` in a handler are released when their statement ends.
+- A check-then-insert, such as a per-tenant cap (count, then add), races with a concurrent command.
+  The save happens later, in a transaction the check never saw. Two commands at count 99 with a
+  cap of 100 can both pass and leave the count at 101.
+- Reads in the handler are not in the committing transaction.
+
+To hold a lock until commit, begin the transaction in the handler, on the scope's `DbContext`
+(the same instance the behavior got). The behavior reuses `Database.CurrentTransaction`, so it
+saves, dispatches, writes the outbox and commits that transaction.
+
+```csharp {linenos=false}
+var tx = db.Database.CurrentTransaction ?? await db.Database.BeginTransactionAsync(ct);
+try
+{
+    await db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock({key})", ct);
+    // check, then change the aggregate
+}
+catch
+{
+    await tx.RollbackAsync(CancellationToken.None);
+    await tx.DisposeAsync();
+    throw;
+}
+```
+
+An early `return`, for example when the cap is reached, is fine. The behavior commits the empty
+transaction, which releases the lock.
+
+The `catch` is needed. When the handler fails, the behavior clears the tracked work but does not
+roll back a transaction it did not begin. Left open, the next command sent in the same scope (a
+batch, a retry, a consumer's next message) sees an active transaction, runs as if an outer
+behavior managed it, and nothing commits it.
+
+**Caveat:** this pattern needs the default, non-retrying execution strategy. With
+`EnableRetryOnFailure`, EF refuses user-begun transactions and throws `InvalidOperationException`
+("... does not support user-initiated transactions"). #147 tracks an opt-in.
+
+---
+
 ## OutboxEvent + OutboxDelivery Tables
 
 The **AppDbContext** must be inherited from *IOutboxContext* to improve the transaction execution time.
