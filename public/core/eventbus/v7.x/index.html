@@ -12,7 +12,7 @@ namespace Juice.EventBus { /// &lt;summary&gt; /// Event bus /// &lt;/summary&gt
     <meta name="twitter:title" content="Event bus :: Juice&#39;s documentation">
     <meta name="twitter:description" content="To communicate between services we defined an IEventBus interface with a built-in RabbitMQ broker. Please follow up Implementing event-based communication between microservices for details.
 namespace Juice.EventBus { /// &lt;summary&gt; /// Event bus /// &lt;/summary&gt; public interface IEventBus { /// &lt;summary&gt; /// Publish &lt;see cref=&#34;IntegrationEvent&#34;/&gt; to implemented broker like RabbitMQ, ServiceBus... /// &lt;/summary&gt; /// &lt;param name=&#34;event&#34;&gt;&lt;/param&gt; Task PublishAsync(IntegrationEvent @event); /// &lt;summary&gt; /// Subscribe an &lt;see cref=&#34;IntegrationEvent&#34;/&gt; with specified &lt;see cref=&#34;IIntegrationEventHandler{T}&#34;/&gt; /// &lt;/summary&gt; /// &lt;typeparam name=&#34;T&#34;&gt;&lt;/typeparam&gt; /// &lt;typeparam name=&#34;TH&#34;&gt;&lt;/typeparam&gt; void Subscribe&lt;T, TH&gt;(string? key = default) where T : IntegrationEvent where TH : IIntegrationEventHandler&lt;T&gt;; /// &lt;summary&gt; /// Subscribe an &lt;see cref=&#34;IntegrationEvent&#34;/&gt; with specified &lt;see cref=&#34;IIntegrationEventHandler{T}&#34;/&gt; /// &lt;/summary&gt; /// &lt;typeparam name=&#34;T&#34;&gt;&lt;/typeparam&gt; /// &lt;typeparam name=&#34;TH&#34;&gt;&lt;/typeparam&gt; void Unsubscribe&lt;T, TH&gt;(string? key = default) where TH : IIntegrationEventHandler&lt;T&gt; where T : IntegrationEvent; } }RabbitMQ broker To use RabbitMQ broker as an event bus backend, we register RabbitMQEventBus services via IServiceCollection extension">
-    <meta property="og:url" content="https://juice-docs.web.app/core/eventbus/v7.x/index.html">
+    <meta property="og:url" content="https://juice.pavellis.com/core/eventbus/v7.x/index.html">
     <meta property="og:site_name" content="Juice&#39;s documentation">
     <meta property="og:title" content="Event bus :: Juice&#39;s documentation">
     <meta property="og:description" content="To communicate between services we defined an IEventBus interface with a built-in RabbitMQ broker. Please follow up Implementing event-based communication between microservices for details.
@@ -48,7 +48,7 @@ namespace Juice.EventBus { /// &lt;summary&gt; /// Event bus /// &lt;/summary&gt
       window.relearn.path='\/core\/eventbus\/v7.x\/index.html';
       window.relearn.relBasePath='..\/..\/..';
       window.relearn.relBaseUri='..\/..\/..';
-      window.relearn.absBaseUri='https:\/\/juice-docs.web.app';
+      window.relearn.absBaseUri='https:\/\/juice.pavellis.com';
       window.relearn.contentLangs=['en'];
       window.relearn.index_js_url="/searchindex.en.js?1796113933";
       window.relearn.disableAnchorCopy=false;

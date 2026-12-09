@@ -14,7 +14,7 @@ IMessage├── MessageId : Guid├── CreatedAt : DateTimeOffset└─�
     <meta name="twitter:description" content="Juice v9 unifies all message types under a single IMessage hierarchy and introduces a MessagingBuilder entry point that composes the outbox, delivery, idempotency, and broker layers with a single services.AddMessaging() call.
 IMessage Hierarchy Every message type in Juice v9 — MediatR commands, domain events, and integration events — implements IMessage, giving them a shared identity (MessageId, CreatedAt, TenantId).
 IMessage├── MessageId : Guid├── CreatedAt : DateTimeOffset└── TenantId : string?IEvent : IMessage└── EventName : stringIIntegrationEvent : IEvent ← required only on the CONSUMING side└── (marker — enables dispatcher routing)MessageBase (abstract record) : IMessage└── MessageId = Guid.NewGuid(), CreatedAt = UtcNow (defaults)IntegrationEvent (abstract record) : MessageBase, IIntegrationEvent└── EventName → GetType().Name (default) ← optional to customizing the routing key on the PRODUCER sidePublish vs. Consume roles Role Type required Reason Publishing (outbox staging) Any IMessage Outbox accepts any message including plain domain events Consuming (broker dispatch) Must implement IIntegrationEvent IntegrationEventDispatcher uses EventName &#43; type registry to deserialize and route from raw bytes Key insight: A plain domain event (IMessage) can be published and delivered through the outbox without ever implementing IIntegrationEvent if you do not want to customizing the event name. Only services that need to receive it via broker infrastructure must use IIntegrationEvent.">
-    <meta property="og:url" content="https://juice-docs.web.app/core/messaging/index.html">
+    <meta property="og:url" content="https://juice.pavellis.com/core/messaging/index.html">
     <meta property="og:site_name" content="Juice&#39;s documentation">
     <meta property="og:title" content="Messaging :: Juice&#39;s documentation">
     <meta property="og:description" content="Juice v9 unifies all message types under a single IMessage hierarchy and introduces a MessagingBuilder entry point that composes the outbox, delivery, idempotency, and broker layers with a single services.AddMessaging() call.
@@ -52,7 +52,7 @@ IMessage├── MessageId : Guid├── CreatedAt : DateTimeOffset└─�
       window.relearn.path='\/core\/messaging\/index.html';
       window.relearn.relBasePath='..\/..';
       window.relearn.relBaseUri='..\/..';
-      window.relearn.absBaseUri='https:\/\/juice-docs.web.app';
+      window.relearn.absBaseUri='https:\/\/juice.pavellis.com';
       window.relearn.contentLangs=['en'];
       window.relearn.index_js_url="/searchindex.en.js?1796113933";
       window.relearn.disableAnchorCopy=false;
@@ -232,31 +232,31 @@ Only services that need to <em>receive</em> it via broker infrastructure must us
   </thead>
   <tbody>
       <tr>
-          <td><a href="https://juice-docs.web.app/core/messaging/message-context/">MessageContext</a></td>
+          <td><a href="https://juice.pavellis.com/core/messaging/message-context/">MessageContext</a></td>
           <td><code>MessageContext</code> initialization via middleware, <code>[MessageContext]</code> attribute, or <code>[InitializeMessageContext]</code> for tests</td>
       </tr>
       <tr>
-          <td><a href="https://juice-docs.web.app/core/mediator/">Mediator</a></td>
+          <td><a href="https://juice.pavellis.com/core/mediator/">Mediator</a></td>
           <td>MediatR Request/Response, Notification, and Stream Request patterns with handler implementation</td>
       </tr>
       <tr>
-          <td><a href="https://juice-docs.web.app/core/messaging/outbox/">Outbox Setup</a></td>
+          <td><a href="https://juice.pavellis.com/core/messaging/outbox/">Outbox Setup</a></td>
           <td>Transactional staging of any <code>IMessage</code> inside a MediatR <code>TransactionBehavior</code></td>
       </tr>
       <tr>
-          <td><a href="https://juice-docs.web.app/core/messaging/delivery/">Delivery Setup</a></td>
+          <td><a href="https://juice.pavellis.com/core/messaging/delivery/">Delivery Setup</a></td>
           <td>Background <code>DeliveryHostedService</code> that forwards staged messages to the broker</td>
       </tr>
       <tr>
-          <td><a href="https://juice-docs.web.app/core/messaging/local-transport/">Local Transport</a></td>
+          <td><a href="https://juice.pavellis.com/core/messaging/local-transport/">Local Transport</a></td>
           <td>In-process dispatch via <code>IMessageService</code> — <code>&quot;local-channel&quot;</code> (non-durable) and <code>&quot;local&quot;</code> (outbox-backed) routes with immediate dispatch and idempotency deduplication</td>
       </tr>
       <tr>
-          <td><a href="https://juice-docs.web.app/core/messaging/consumption/">Consumption Setup</a></td>
+          <td><a href="https://juice.pavellis.com/core/messaging/consumption/">Consumption Setup</a></td>
           <td>RabbitMQ consumer engine, <code>IIntegrationEventHandler&lt;T&gt;</code> dispatch, and automatic idempotency</td>
       </tr>
       <tr>
-          <td><a href="https://juice-docs.web.app/core/messaging/full-setup/">Full Setup</a></td>
+          <td><a href="https://juice.pavellis.com/core/messaging/full-setup/">Full Setup</a></td>
           <td>All sub-builders combined in one <code>AddMessaging()</code> call, with migration table</td>
       </tr>
   </tbody>
@@ -508,13 +508,13 @@ No separate registration is needed for each.</p></blockquote>
 <hr>
 <h2 id="see-also">See also</h2>
 <ul>
-<li><a href="https://juice-docs.web.app/core/messaging/message-context/">MessageContext</a> — middleware, attribute, and test initialization</li>
-<li><a href="https://juice-docs.web.app/core/mediator/">Mediator</a> — Request/Response, Notification, and Stream Request patterns</li>
-<li><a href="https://juice-docs.web.app/core/messaging/outbox/">Outbox Setup</a> — add transactional message staging</li>
-<li><a href="https://juice-docs.web.app/core/messaging/local-transport/">Local Transport</a> — in-process dispatch with <code>IMessageService</code></li>
-<li><a href="https://juice-docs.web.app/core/messaging/full-setup/">Full Setup</a> — combine all sub-builders + migration table</li>
-<li><a href="https://juice-docs.web.app/core/mediator/v8.5.0/">MediatR v8.5.0 archive</a> — original <code>IRequestManager</code> documentation</li>
-<li><a href="https://juice-docs.web.app/core/eventbus/v8.5.0/">Event bus v8.5.0 archive</a> — original <code>IEventBus</code> documentation</li>
+<li><a href="https://juice.pavellis.com/core/messaging/message-context/">MessageContext</a> — middleware, attribute, and test initialization</li>
+<li><a href="https://juice.pavellis.com/core/mediator/">Mediator</a> — Request/Response, Notification, and Stream Request patterns</li>
+<li><a href="https://juice.pavellis.com/core/messaging/outbox/">Outbox Setup</a> — add transactional message staging</li>
+<li><a href="https://juice.pavellis.com/core/messaging/local-transport/">Local Transport</a> — in-process dispatch with <code>IMessageService</code></li>
+<li><a href="https://juice.pavellis.com/core/messaging/full-setup/">Full Setup</a> — combine all sub-builders + migration table</li>
+<li><a href="https://juice.pavellis.com/core/mediator/v8.5.0/">MediatR v8.5.0 archive</a> — original <code>IRequestManager</code> documentation</li>
+<li><a href="https://juice.pavellis.com/core/eventbus/v8.5.0/">Event bus v8.5.0 archive</a> — original <code>IEventBus</code> documentation</li>
 </ul>
 
   <footer class="footline">

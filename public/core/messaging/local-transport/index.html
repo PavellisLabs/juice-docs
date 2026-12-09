@@ -12,7 +12,7 @@ Route Publisher Key Durable? Latency Use case In-memory channel &#34;local-chann
     <meta name="twitter:title" content="Local Transport :: Juice&#39;s documentation">
     <meta name="twitter:description" content="Overview The Local Transport adds two in-process delivery routes and a unified IMessageService publishing interface. Messages can be dispatched to handlers within the same process without requiring a broker, while still supporting configuration-driven routing that can switch between local and broker delivery with no code changes.
 Route Publisher Key Durable? Latency Use case In-memory channel &#34;local-channel&#34; No Immediate Fast fire-and-forget: cache invalidation, lightweight side-effects Outbox &#43; in-process &#34;local&#34; Yes Near-immediate Reliable cross-aggregate events within the same service Outbox &#43; broker &#34;rabbitmq&#34; Yes Polling interval Cross-service messaging (existing) &#34;local-channel&#34; and &#34;local&#34; are mutually exclusive. If a publishing policy resolves both routes for the same event, &#34;local&#34; takes precedence — it is the durable superset (outbox write &#43; immediate in-process dispatch). The &#34;local-channel&#34; route is ignored to prevent double handler invocation. Use one or the other per event type.">
-    <meta property="og:url" content="https://juice-docs.web.app/core/messaging/local-transport/index.html">
+    <meta property="og:url" content="https://juice.pavellis.com/core/messaging/local-transport/index.html">
     <meta property="og:site_name" content="Juice&#39;s documentation">
     <meta property="og:title" content="Local Transport :: Juice&#39;s documentation">
     <meta property="og:description" content="Overview The Local Transport adds two in-process delivery routes and a unified IMessageService publishing interface. Messages can be dispatched to handlers within the same process without requiring a broker, while still supporting configuration-driven routing that can switch between local and broker delivery with no code changes.
@@ -48,7 +48,7 @@ Route Publisher Key Durable? Latency Use case In-memory channel &#34;local-chann
       window.relearn.path='\/core\/messaging\/local-transport\/index.html';
       window.relearn.relBasePath='..\/..\/..';
       window.relearn.relBaseUri='..\/..\/..';
-      window.relearn.absBaseUri='https:\/\/juice-docs.web.app';
+      window.relearn.absBaseUri='https:\/\/juice.pavellis.com';
       window.relearn.contentLangs=['en'];
       window.relearn.index_js_url="/searchindex.en.js?1796113933";
       window.relearn.disableAnchorCopy=false;
@@ -246,8 +246,8 @@ ignored to prevent double handler invocation. Use one or the other per event typ
 <hr>
 <h2 id="prerequisites">Prerequisites</h2>
 <ul>
-<li><a href="https://juice-docs.web.app/core/messaging/">Internal Messaging Setup</a> for <code>IIdempotencyService</code> and <code>MessagingBuilder</code></li>
-<li><a href="https://juice-docs.web.app/core/messaging/outbox/">Outbox Setup</a> if using the <code>&quot;local&quot;</code> durable route</li>
+<li><a href="https://juice.pavellis.com/core/messaging/">Internal Messaging Setup</a> for <code>IIdempotencyService</code> and <code>MessagingBuilder</code></li>
+<li><a href="https://juice.pavellis.com/core/messaging/outbox/">Outbox Setup</a> if using the <code>&quot;local&quot;</code> durable route</li>
 </ul>
 <hr>
 <h2 id="nuget-packages">NuGet packages</h2>
@@ -822,11 +822,11 @@ staying at capacity as the signal that items may be evicted.</p></blockquote>
 <hr>
 <h2 id="see-also">See also</h2>
 <ul>
-<li><a href="https://juice-docs.web.app/core/messaging/message-context/">MessageContext Setup</a> — middleware, attribute, and test initialization</li>
-<li><a href="https://juice-docs.web.app/core/messaging/">Internal Messaging Setup</a> — MediatR + idempotency standalone</li>
-<li><a href="https://juice-docs.web.app/core/messaging/outbox/">Outbox Setup</a> — transactional outbox staging</li>
-<li><a href="https://juice-docs.web.app/core/messaging/delivery/">Delivery Setup</a> — background delivery worker</li>
-<li><a href="https://juice-docs.web.app/core/messaging/full-setup/">Full Setup</a> — all components combined</li>
+<li><a href="https://juice.pavellis.com/core/messaging/message-context/">MessageContext Setup</a> — middleware, attribute, and test initialization</li>
+<li><a href="https://juice.pavellis.com/core/messaging/">Internal Messaging Setup</a> — MediatR + idempotency standalone</li>
+<li><a href="https://juice.pavellis.com/core/messaging/outbox/">Outbox Setup</a> — transactional outbox staging</li>
+<li><a href="https://juice.pavellis.com/core/messaging/delivery/">Delivery Setup</a> — background delivery worker</li>
+<li><a href="https://juice.pavellis.com/core/messaging/full-setup/">Full Setup</a> — all components combined</li>
 </ul>
 
   <footer class="footline">
