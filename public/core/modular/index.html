@@ -14,7 +14,7 @@ using Juice.Modular; ... namespace Juice.Test { [Feature(Required = true)] publi
     <meta name="twitter:description" content="This small feature is useful for build a monolithic application from multiple separated features. Developers can register services and configure their modules by themselves.
 Firstly, you need to implement the class that inherits from ModuleStartup for your features.
 using Juice.Modular; ... namespace Juice.Test { [Feature(Required = true)] public class TestModuleStartup : ModuleStartup{ // override ConfigureServices public override void ConfigureServices(IServiceCollection services, IMvcBuilder mvc, IWebHostEnvironment env, IConfigurationRoot configuration) { // configure your services } // override Configure public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IWebHostEnvironment env) { // configure application pipeline } // override OnShutdown public override void OnShutdown(IServiceProvider serviceProvider, IWebHostEnvironment env) { // release resources } } }The Feature attribute’s arguments:">
-    <meta property="og:url" content="https://docs.pavellis.com/core/modular/index.html">
+    <meta property="og:url" content="https://juice-docs.web.app/core/modular/index.html">
     <meta property="og:site_name" content="Juice&#39;s documentation">
     <meta property="og:title" content="Modular :: Juice&#39;s documentation">
     <meta property="og:description" content="This small feature is useful for build a monolithic application from multiple separated features. Developers can register services and configure their modules by themselves.
@@ -52,7 +52,7 @@ using Juice.Modular; ... namespace Juice.Test { [Feature(Required = true)] publi
       window.relearn.path='\/core\/modular\/index.html';
       window.relearn.relBasePath='..\/..';
       window.relearn.relBaseUri='..\/..';
-      window.relearn.absBaseUri='https:\/\/docs.pavellis.com';
+      window.relearn.absBaseUri='https:\/\/juice-docs.web.app';
       window.relearn.contentLangs=['en'];
       window.relearn.index_js_url="/searchindex.en.js?1796113933";
       window.relearn.disableAnchorCopy=false;

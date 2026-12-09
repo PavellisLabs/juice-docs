@@ -12,7 +12,7 @@ Background service sequence diagram using Juice.BgService.Management; using Juic
     <meta name="twitter:title" content="Manageable services :: Juice&#39;s documentation">
     <meta name="twitter:description" content="Purposes Operate background services remotely (Start, Stop, Invoke Job…) Load background service as as plugin dynamically Monitor service status Custom service logging Usage We provide ServiceManager service to manage and operate IManagedService instances and Web API to access it.
 Background service sequence diagram using Juice.BgService.Management; using Juice.BgService.Extensions.Logging; using Juice.Extensions.Options.DependencyInjection; ... var builder = WebApplication.CreateBuilder(args); // see Logging section builder.Logging.AddBgServiceFileLogger(builder.Configuration.GetSection(&#34;Logging:File&#34;)); builder.Services.AddBgService(builder.Configuration.GetSection(&#34;BackgroundService&#34;)) .UseFileStore(builder.Configuration.GetSection(&#34;File&#34;)); // optional use separated appsettings file for background service file store. builder.SeparateStoreFile(&#34;Store&#34;); var pluginPaths = new string[] { // plugin absolute paths }; // Optional plugins builder.Services.AddPlugins(options =&gt; { options.AbsolutePaths = pluginPaths; options.ConfigureSharedServices = (services, sp) =&gt; { }; }); // required for web api builder.Services.AddControllers(); ... var app = builder.Build(); ... app.MapControllers();Implementation We provide Juice.BgService.ServiceBase that contains a number of abstract services that you can inherit.">
-    <meta property="og:url" content="https://docs.pavellis.com/bg_service/managed_service/index.html">
+    <meta property="og:url" content="https://juice-docs.web.app/bg_service/managed_service/index.html">
     <meta property="og:site_name" content="Juice&#39;s documentation">
     <meta property="og:title" content="Manageable services :: Juice&#39;s documentation">
     <meta property="og:description" content="Purposes Operate background services remotely (Start, Stop, Invoke Job…) Load background service as as plugin dynamically Monitor service status Custom service logging Usage We provide ServiceManager service to manage and operate IManagedService instances and Web API to access it.
@@ -48,7 +48,7 @@ Background service sequence diagram using Juice.BgService.Management; using Juic
       window.relearn.path='\/bg_service\/managed_service\/index.html';
       window.relearn.relBasePath='..\/..';
       window.relearn.relBaseUri='..\/..';
-      window.relearn.absBaseUri='https:\/\/docs.pavellis.com';
+      window.relearn.absBaseUri='https:\/\/juice-docs.web.app';
       window.relearn.contentLangs=['en'];
       window.relearn.index_js_url="/searchindex.en.js?1796113933";
       window.relearn.disableAnchorCopy=false;

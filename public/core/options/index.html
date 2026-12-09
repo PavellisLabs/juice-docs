@@ -14,7 +14,7 @@ public interface IOptionsMutable&lt;out T&gt; : IOptionsSnapshot&lt;T&gt; where 
     <meta name="twitter:description" content="Mutable Options To change options in the application, we can use IOptionsMutable&lt;T&gt; interface:
 public interface IOptionsMutable&lt;out T&gt; : IOptionsSnapshot&lt;T&gt; where T : class, new() { // Update T field by field Task&lt;bool&gt; UpdateAsync(Action&lt;T&gt; applyChanges); }To use IOptionsMutable&lt;T&gt; we must also register some required services.
 ... using Juice.Extensions.Options.DependencyInjection; ... // your changed options will be write to {WorkingDirectory}/appsettings.Development.json services.UseOptionsMutableFileStore(&#34;appsettings.Development.json&#34;); // OR separated appsettings file for strongly typed // services.UseOptionsMutableFileStore&lt;Options&gt;($&#34;appsettings.Separated.Development.json&#34;); // configure your Options class before use services.ConfigureMutable&lt;Options&gt;(configuration.GetSection(&#34;Options&#34;));After that, we can inject IOptionsMutable&lt;Options&gt; and use it like IOptionsSnapshot&lt;Options&gt;. We can also call UpdateAsync method to update options.">
-    <meta property="og:url" content="https://docs.pavellis.com/core/options/index.html">
+    <meta property="og:url" content="https://juice-docs.web.app/core/options/index.html">
     <meta property="og:site_name" content="Juice&#39;s documentation">
     <meta property="og:title" content="Options :: Juice&#39;s documentation">
     <meta property="og:description" content="Mutable Options To change options in the application, we can use IOptionsMutable&lt;T&gt; interface:
@@ -52,7 +52,7 @@ public interface IOptionsMutable&lt;out T&gt; : IOptionsSnapshot&lt;T&gt; where 
       window.relearn.path='\/core\/options\/index.html';
       window.relearn.relBasePath='..\/..';
       window.relearn.relBaseUri='..\/..';
-      window.relearn.absBaseUri='https:\/\/docs.pavellis.com';
+      window.relearn.absBaseUri='https:\/\/juice-docs.web.app';
       window.relearn.contentLangs=['en'];
       window.relearn.index_js_url="/searchindex.en.js?1796113933";
       window.relearn.disableAnchorCopy=false;
@@ -195,7 +195,7 @@ We can also call <em>UpdateAsync</em> method to update options.</p>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">// use ITenantsOptions like IOptionsSnapshot</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">var</span> options = serviceProvider.GetRequiredService&lt;ITenantsOptions&lt;Options&gt;&gt;();</span></span></code></pre></div>
-<p>NOTE: It requires <a href="https://docs.pavellis.com/core/multitenant/">ITenant service</a></p>
+<p>NOTE: It requires <a href="https://juice-docs.web.app/core/multitenant/">ITenant service</a></p>
 <h4 id="per-tenant-mutable-options">Per-tenant Mutable Options</h4>
 <p>This is combined of per-tenant options and mutable options.</p>
 <div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cs" data-lang="cs"><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">ITenantsOptionsMutable</span>&lt;T&gt; : ITenantsOptions&lt;T&gt;, IOptionsMutable&lt;T&gt;
@@ -224,7 +224,7 @@ We can also call <em>UpdateAsync</em> method to update options.</p>
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">await</span> options.UpdateAsync(o =&gt; {
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">//o.Something = &#34;something else&#34;;</span>
 </span></span><span style="display:flex;"><span>    });</span></span></code></pre></div>
-<p>NOTE: It requires <a href="https://docs.pavellis.com/core/multitenant/">ITenant service</a></p>
+<p>NOTE: It requires <a href="https://juice-docs.web.app/core/multitenant/">ITenant service</a></p>
 <p>The library can be accessed via Nuget:</p>
 <ul>
 <li><a href="https://www.nuget.org/packages/Juice.Extensions.Options" rel="external" target="_blank">Juice.Extensions.Options</a></li>
