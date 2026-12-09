@@ -12,7 +12,7 @@ When to use Your command handler modifies domain state and must publish a messag
     <meta name="twitter:title" content="Outbox Setup :: Juice&#39;s documentation">
     <meta name="twitter:description" content="Overview The Outbox pattern ensures messages are staged within the same database transaction as your domain changes, so no message is ever lost if the broker is unavailable at commit time. The IOutboxService&lt;TContext&gt; stores events in an OutboxEvent table inside your DbContext transaction; a separate DeliveryHostedService picks them up and forwards them to the broker.
 When to use Your command handler modifies domain state and must publish a message atomically You are replacing direct IEventBus.PublishAsync() calls from v8.5.0 You want to publish plain domain events without converting them to IntegrationEvent The delivery worker may run in a separate process or be added later Prerequisites Internal Messaging Setup — required for TransactionBehavior’s DbContext dependency injection.">
-    <meta property="og:url" content="https://docs.pavellis.com/core/messaging/outbox/index.html">
+    <meta property="og:url" content="https://juice-docs.web.app/core/messaging/outbox/index.html">
     <meta property="og:site_name" content="Juice&#39;s documentation">
     <meta property="og:title" content="Outbox Setup :: Juice&#39;s documentation">
     <meta property="og:description" content="Overview The Outbox pattern ensures messages are staged within the same database transaction as your domain changes, so no message is ever lost if the broker is unavailable at commit time. The IOutboxService&lt;TContext&gt; stores events in an OutboxEvent table inside your DbContext transaction; a separate DeliveryHostedService picks them up and forwards them to the broker.
@@ -48,7 +48,7 @@ When to use Your command handler modifies domain state and must publish a messag
       window.relearn.path='\/core\/messaging\/outbox\/index.html';
       window.relearn.relBasePath='..\/..\/..';
       window.relearn.relBaseUri='..\/..\/..';
-      window.relearn.absBaseUri='https:\/\/docs.pavellis.com';
+      window.relearn.absBaseUri='https:\/\/juice-docs.web.app';
       window.relearn.contentLangs=['en'];
       window.relearn.index_js_url="/searchindex.en.js?1796113933";
       window.relearn.disableAnchorCopy=false;
@@ -177,7 +177,7 @@ to the broker.</p>
 </ul>
 <hr>
 <h2 id="prerequisites">Prerequisites</h2>
-<p><a href="https://docs.pavellis.com/core/messaging/">Internal Messaging Setup</a> — required for
+<p><a href="https://juice-docs.web.app/core/messaging/">Internal Messaging Setup</a> — required for
 <code>TransactionBehavior</code>&rsquo;s DbContext dependency injection.</p>
 <hr>
 <h2 id="nuget-packages">NuGet packages</h2>
@@ -428,11 +428,11 @@ from v8.5.0:</p>
 <hr>
 <h2 id="see-also">See also</h2>
 <ul>
-<li><a href="https://docs.pavellis.com/core/messaging/delivery/">Delivery Setup</a> — add the background delivery worker</li>
-<li><a href="https://docs.pavellis.com/core/messaging/local-transport/">Local Transport</a> — in-process dispatch with <code>IMessageService</code> and immediate delivery</li>
-<li><a href="https://docs.pavellis.com/core/messaging/full-setup/">Full Setup</a> — combine outbox + delivery + consumption</li>
-<li><a href="https://docs.pavellis.com/core/eventbus/v8.5.0/">Event bus v8.5.0 archive</a> — original <code>IntegrationEventLog</code> documentation</li>
-<li><a href="https://docs.pavellis.com/core/integration/v8.5.0/">Integration service v8.5.0 archive</a> — original <code>IIntegrationEventService</code> documentation</li>
+<li><a href="https://juice-docs.web.app/core/messaging/delivery/">Delivery Setup</a> — add the background delivery worker</li>
+<li><a href="https://juice-docs.web.app/core/messaging/local-transport/">Local Transport</a> — in-process dispatch with <code>IMessageService</code> and immediate delivery</li>
+<li><a href="https://juice-docs.web.app/core/messaging/full-setup/">Full Setup</a> — combine outbox + delivery + consumption</li>
+<li><a href="https://juice-docs.web.app/core/eventbus/v8.5.0/">Event bus v8.5.0 archive</a> — original <code>IntegrationEventLog</code> documentation</li>
+<li><a href="https://juice-docs.web.app/core/integration/v8.5.0/">Integration service v8.5.0 archive</a> — original <code>IIntegrationEventService</code> documentation</li>
 </ul>
 
   <footer class="footline">

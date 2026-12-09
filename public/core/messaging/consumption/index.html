@@ -12,7 +12,7 @@ When to use Your service needs to receive integration events published by other 
     <meta name="twitter:title" content="Consumption Setup :: Juice&#39;s documentation">
     <meta name="twitter:description" content="Overview The Consumption setup registers a RabbitMQ consumer engine that deserializes incoming messages from a queue, routes them to the correct IIntegrationEventHandler&lt;T&gt;, and automatically deduplicates re-delivered messages using IIdempotencyService — with no handler code changes required.
 When to use Your service needs to receive integration events published by other services You want automatic idempotent event handling without writing deduplication logic in handlers You need dead-letter exchange (DLX) support for unhandled or failed messages Prerequisites Internal Messaging Setup — required for IIdempotencyService registration, which IntegrationEventDispatcher resolves at startup.">
-    <meta property="og:url" content="https://docs.pavellis.com/core/messaging/consumption/index.html">
+    <meta property="og:url" content="https://juice-docs.web.app/core/messaging/consumption/index.html">
     <meta property="og:site_name" content="Juice&#39;s documentation">
     <meta property="og:title" content="Consumption Setup :: Juice&#39;s documentation">
     <meta property="og:description" content="Overview The Consumption setup registers a RabbitMQ consumer engine that deserializes incoming messages from a queue, routes them to the correct IIntegrationEventHandler&lt;T&gt;, and automatically deduplicates re-delivered messages using IIdempotencyService — with no handler code changes required.
@@ -48,7 +48,7 @@ When to use Your service needs to receive integration events published by other 
       window.relearn.path='\/core\/messaging\/consumption\/index.html';
       window.relearn.relBasePath='..\/..\/..';
       window.relearn.relBaseUri='..\/..\/..';
-      window.relearn.absBaseUri='https:\/\/docs.pavellis.com';
+      window.relearn.absBaseUri='https:\/\/juice-docs.web.app';
       window.relearn.contentLangs=['en'];
       window.relearn.index_js_url="/searchindex.en.js?1796113933";
       window.relearn.disableAnchorCopy=false;
@@ -175,7 +175,7 @@ handler code changes required.</p>
 </ul>
 <hr>
 <h2 id="prerequisites">Prerequisites</h2>
-<p><a href="https://docs.pavellis.com/core/messaging/">Internal Messaging Setup</a> — required for
+<p><a href="https://juice-docs.web.app/core/messaging/">Internal Messaging Setup</a> — required for
 <code>IIdempotencyService</code> registration, which <code>IntegrationEventDispatcher</code> resolves at startup.</p>
 <hr>
 <h2 id="nuget-packages">NuGet packages</h2>
@@ -318,7 +318,7 @@ boundaries. It must be initialized at every entry point. The RabbitMQ consumer e
 initializes <code>MessageContext</code> automatically from incoming message headers <strong>before</strong> your
 handler is invoked — no manual setup needed on the consumer side.</p>
 <p>For HTTP entry points (APIs that publish events), see
-<a href="https://docs.pavellis.com/core/messaging/message-context/">MessageContext Setup</a> for
+<a href="https://juice-docs.web.app/core/messaging/message-context/">MessageContext Setup</a> for
 middleware and attribute initialization options.</p>
 <table>
   <thead>
@@ -368,11 +368,11 @@ If your service only consumes (no outbox or delivery), register only
 <hr>
 <h2 id="see-also">See also</h2>
 <ul>
-<li><a href="https://docs.pavellis.com/core/messaging/message-context/">MessageContext Setup</a> — middleware, attribute, and test initialization</li>
-<li><a href="https://docs.pavellis.com/core/messaging/full-setup/">Full Setup</a> — combine consumption + outbox + delivery in one registration</li>
-<li><a href="https://docs.pavellis.com/core/messaging/">Internal Messaging Setup</a> — idempotency backend selection</li>
-<li><a href="https://docs.pavellis.com/core/eventbus/v8.5.0/">Event bus v8.5.0 archive</a> — original <code>IIntegrationEventHandler</code> registration docs</li>
-<li><a href="https://docs.pavellis.com/core/integration/v8.5.0/">Integration service v8.5.0 archive</a> — original <code>IIntegrationEventService</code> docs</li>
+<li><a href="https://juice-docs.web.app/core/messaging/message-context/">MessageContext Setup</a> — middleware, attribute, and test initialization</li>
+<li><a href="https://juice-docs.web.app/core/messaging/full-setup/">Full Setup</a> — combine consumption + outbox + delivery in one registration</li>
+<li><a href="https://juice-docs.web.app/core/messaging/">Internal Messaging Setup</a> — idempotency backend selection</li>
+<li><a href="https://juice-docs.web.app/core/eventbus/v8.5.0/">Event bus v8.5.0 archive</a> — original <code>IIntegrationEventHandler</code> registration docs</li>
+<li><a href="https://juice-docs.web.app/core/integration/v8.5.0/">Integration service v8.5.0 archive</a> — original <code>IIntegrationEventService</code> docs</li>
 </ul>
 
   <footer class="footline">

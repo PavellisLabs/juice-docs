@@ -1,4 +1,4 @@
-baseURL = 'https://docs.pavellis.com/'
+baseURL = 'https://juice-docs.web.app/'
 languageCode = 'en-us'
 title = "Juice's documentation"
 theme = 'relearn' 
