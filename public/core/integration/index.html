@@ -12,7 +12,7 @@ Integration event service In the IntegrationEventLog section, we talked about at
     <meta name="twitter:title" content="Integration service :: Juice&#39;s documentation">
     <meta name="twitter:description" content="ℹ v9 update This feature has been updated in Juice v9. See Messaging for the current API. The original v8.5.0 content is preserved here.
 Integration event service In the IntegrationEventLog section, we talked about atomicity and resiliency when publishing to the event bus, followed by each step of the process. In this section, we will package the steps of publishing events and updating event states into IIntegrationEventService service, and then combine them with MediatR behavior for transaction processing.">
-    <meta property="og:url" content="https://juice-docs.web.app/core/integration/index.html">
+    <meta property="og:url" content="https://juice.pavellis.com/core/integration/index.html">
     <meta property="og:site_name" content="Juice&#39;s documentation">
     <meta property="og:title" content="Integration service :: Juice&#39;s documentation">
     <meta property="og:description" content="ℹ v9 update This feature has been updated in Juice v9. See Messaging for the current API. The original v8.5.0 content is preserved here.
@@ -48,7 +48,7 @@ Integration event service In the IntegrationEventLog section, we talked about at
       window.relearn.path='\/core\/integration\/index.html';
       window.relearn.relBasePath='..\/..';
       window.relearn.relBaseUri='..\/..';
-      window.relearn.absBaseUri='https:\/\/juice-docs.web.app';
+      window.relearn.absBaseUri='https:\/\/juice.pavellis.com';
       window.relearn.contentLangs=['en'];
       window.relearn.index_js_url="/searchindex.en.js?1796113933";
       window.relearn.disableAnchorCopy=false;
@@ -158,10 +158,10 @@ Integration event service In the IntegrationEventLog section, we talked about at
 <blockquote>
 <p><strong>ℹ v9 update</strong>
 This feature has been updated in Juice v9.
-See <a href="https://juice-docs.web.app/core/messaging/">Messaging</a> for the current API.
-The original v8.5.0 content is preserved <a href="https://juice-docs.web.app/core/integration/v8.5.0/">here</a>.</p></blockquote>
+See <a href="https://juice.pavellis.com/core/messaging/">Messaging</a> for the current API.
+The original v8.5.0 content is preserved <a href="https://juice.pavellis.com/core/integration/v8.5.0/">here</a>.</p></blockquote>
 <h3 id="integration-event-service">Integration event service</h3>
-<p>In the <a href="https://juice-docs.web.app/core/eventbus/#integrationeventlog">IntegrationEventLog</a> section, we talked about atomicity and resiliency when publishing to the event bus, followed by each step of the process.
+<p>In the <a href="https://juice.pavellis.com/core/eventbus/#integrationeventlog">IntegrationEventLog</a> section, we talked about atomicity and resiliency when publishing to the event bus, followed by each step of the process.
 In this section, we will package the steps of publishing events and updating event states into <strong>IIntegrationEventService</strong> service, and then combine them with <strong>MediatR</strong> behavior for transaction processing.</p>
 <div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">IIntegrationEventService</span>
 </span></span><span style="display:flex;"><span>    {
@@ -209,7 +209,7 @@ In this section, we will package the steps of publishing events and updating eve
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">// if everything is ok then you can publish created integration event throw service bus</span>
 </span></span><span style="display:flex; background-color:#3c3d38"><span>        <span style="color:#66d9ef">await</span> integrationEventService.PublishEventsThroughEventBusAsync(transaction.TransactionId);
 </span></span><span style="display:flex;"><span>    });</span></span></code></pre></div>
-<p>NOTE: to use this pattern, your <strong>DomainDbContext</strong> must implement <a href="https://juice-docs.web.app/core/entityframework/#IUnitOfWork">IUnitOfWork</a> interface.</p>
+<p>NOTE: to use this pattern, your <strong>DomainDbContext</strong> must implement <a href="https://juice.pavellis.com/core/entityframework/#IUnitOfWork">IUnitOfWork</a> interface.</p>
 <p>The library can be accessed via Nuget:</p>
 <ul>
 <li><a href="https://www.nuget.org/packages/Juice.Integrations" rel="external" target="_blank">Juice.Integrations</a></li>

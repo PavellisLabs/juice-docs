@@ -12,7 +12,7 @@ public interface ITenantsConfiguration : IConfiguration { }The ITenantsConfigur
     <meta name="twitter:title" content="Configuration :: Juice&#39;s documentation">
     <meta name="twitter:description" content="Per-tenant configuration If you are trying to develop a multi-tenant application, you may need to access the tenant configuration. So we provide ITenantsConfiguration interface to access tenant configuration and a default JSON configuration source that will read configuration from {ConfigurationDirectory}/tenants/{TenantIdentifier}/{FileName}.
 public interface ITenantsConfiguration : IConfiguration { }The ITenantsConfiguration is inherited from IConfiguration. So after registering the service on application startup you can inject it and use like IConfiguration.">
-    <meta property="og:url" content="https://juice-docs.web.app/core/configuration/index.html">
+    <meta property="og:url" content="https://juice.pavellis.com/core/configuration/index.html">
     <meta property="og:site_name" content="Juice&#39;s documentation">
     <meta property="og:title" content="Configuration :: Juice&#39;s documentation">
     <meta property="og:description" content="Per-tenant configuration If you are trying to develop a multi-tenant application, you may need to access the tenant configuration. So we provide ITenantsConfiguration interface to access tenant configuration and a default JSON configuration source that will read configuration from {ConfigurationDirectory}/tenants/{TenantIdentifier}/{FileName}.
@@ -48,7 +48,7 @@ public interface ITenantsConfiguration : IConfiguration { }The ITenantsConfigur
       window.relearn.path='\/core\/configuration\/index.html';
       window.relearn.relBasePath='..\/..';
       window.relearn.relBaseUri='..\/..';
-      window.relearn.absBaseUri='https:\/\/juice-docs.web.app';
+      window.relearn.absBaseUri='https:\/\/juice.pavellis.com';
       window.relearn.contentLangs=['en'];
       window.relearn.index_js_url="/searchindex.en.js?1796113933";
       window.relearn.disableAnchorCopy=false;
@@ -160,7 +160,7 @@ you can inject it and use like <em>IConfiguration</em>.</p>
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">// register service and configuration source to access </span>
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">// {WorkingDirectory}/tenants/{TenantIdentifier}/appsettings.Development.json</span>
 </span></span><span style="display:flex; background-color:#3c3d38"><span>    services.AddTenantsConfiguration().AddTenantsJsonFile(<span style="color:#e6db74">&#34;appsettings.Development.json&#34;</span>);</span></span></code></pre></div>
-<p>NOTE: It requires <a href="https://juice-docs.web.app/core/multitenant/">ITenant service</a></p>
+<p>NOTE: It requires <a href="https://juice.pavellis.com/core/multitenant/">ITenant service</a></p>
 <p>You can also implement <em>ITenantsConfigurationSource</em> interface to use a custom configuration source like DB, gRPC&hellip;</p>
 <p>The library can be accessed via Nuget:</p>
 <ul>

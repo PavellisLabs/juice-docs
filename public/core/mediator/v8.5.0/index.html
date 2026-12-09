@@ -16,7 +16,7 @@ EF backend Please register request management services with your application sch
 We provide IdentifiedCommand pattern to deduplicate incoming events with built-in EF backend (SqlServer/PostgreSQL) or Redis backend. Please follow the link Implement idempotent Commands for more information.
 await mediator.Send(new IdentifiedCommand&lt;OriginCommand&gt;(originCommand, originCommandId));The request manager will verify originCommandId does not exist before sending originCommand to your OriginCommandHandler.
 EF backend Please register request management services with your application schema before use.">
-    <meta property="og:url" content="https://juice-docs.web.app/core/mediator/v8.5.0/index.html">
+    <meta property="og:url" content="https://juice.pavellis.com/core/mediator/v8.5.0/index.html">
     <meta property="og:site_name" content="Juice&#39;s documentation">
     <meta property="og:title" content="MediatR (v8.5.0) :: Juice&#39;s documentation">
     <meta property="og:description" content="⚠ Archived — v8.5.0 This page describes the pre-v9 Juice API. For current documentation see Messaging.
@@ -56,7 +56,7 @@ EF backend Please register request management services with your application sch
       window.relearn.path='\/core\/mediator\/v8.5.0\/index.html';
       window.relearn.relBasePath='..\/..\/..';
       window.relearn.relBaseUri='..\/..\/..';
-      window.relearn.absBaseUri='https:\/\/juice-docs.web.app';
+      window.relearn.absBaseUri='https:\/\/juice.pavellis.com';
       window.relearn.contentLangs=['en'];
       window.relearn.index_js_url="/searchindex.en.js?1796113933";
       window.relearn.disableAnchorCopy=false;
@@ -157,7 +157,7 @@ EF backend Please register request management services with your application sch
 <blockquote>
 <p><strong>⚠ Archived — v8.5.0</strong>
 This page describes the pre-v9 Juice API.
-For current documentation see <a href="https://juice-docs.web.app/core/messaging/">Messaging</a>.</p></blockquote>
+For current documentation see <a href="https://juice.pavellis.com/core/messaging/">Messaging</a>.</p></blockquote>
 <p>We provide IdentifiedCommand pattern to deduplicate incoming events with built-in EF backend (SqlServer/PostgreSQL) or Redis backend. Please follow the link <a href="https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/microservice-application-layer-implementation-web-api#implement-idempotent-commands" rel="external" target="_blank">Implement idempotent Commands</a> for more information.</p>
 <div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span>    <span style="color:#66d9ef">await</span> mediator.Send(<span style="color:#66d9ef">new</span> IdentifiedCommand&lt;OriginCommand&gt;(originCommand, originCommandId));</span></span></code></pre></div>
 <p>The request manager will verify <em>originCommandId</em> does not exist before sending <em>originCommand</em> to your <strong>OriginCommandHandler</strong>.</p>
