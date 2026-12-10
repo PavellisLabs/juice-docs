@@ -114,7 +114,9 @@ a built-in default; you only need to specify the fields you want to override.
 | `Timeout` | 5 minutes | Age threshold before a stuck `InProgress` record is recovered |
 | `InitialRetryDelay` | 5 seconds | Delay before the first retry attempt |
 | `RetryDelayMultiplier` | 2.0 | Exponential backoff multiplier |
-| `MaxRetryAttempts` | 3 | Number of retry attempts before the record stays in `Failed` |
+| `MaxRetryAttempts` | 20 | Number of retry attempts before the record stays in `Failed` |
+| `MaxRetryDelay` | 5 minutes | Longest wait between two attempts; the backoff is capped at it |
+| `MaxConcurrency` | 10 | How many transactions' messages are sent at the same time, on a publisher that supports it |
 
 ### Policy resolution order
 
@@ -183,7 +185,7 @@ delivery
     .AddDeliveryPolicies(opts =>
     {
         opts.DefaultPolicy = new PolicyConfiguration { BatchSize = 20 };
-        opts.Policies["rabbitmq:retry:*"] = new PolicyConfiguration { BatchSize = 5 };
+        opts.Policies["rabbitmq:retry-failed:*"] = new PolicyConfiguration { BatchSize = 5 };
     })
     .AddDeliveryPolicies(opts =>
     {
@@ -225,7 +227,7 @@ which in turn inherits from the global `DefaultPolicy`. Only a global exact entr
 ## Retry Backoff Schedule
 
 The default policy uses exponential backoff:
-`delay = InitialRetryDelay × RetryDelayMultiplier^(attempt - 1)`
+`delay = min(InitialRetryDelay × RetryDelayMultiplier^(attempt - 1), MaxRetryDelay)`
 
 With built-in defaults (`InitialRetryDelay = 5s`, `RetryDelayMultiplier = 2.0`):
 
@@ -234,8 +236,10 @@ With built-in defaults (`InitialRetryDelay = 5s`, `RetryDelayMultiplier = 2.0`):
 | 1st retry | 5 seconds |
 | 2nd retry | 10 seconds |
 | 3rd retry | 20 seconds |
+| 4th – 6th retry | 40, 80, 160 seconds |
+| 7th retry onwards | 300 seconds (the `MaxRetryDelay` cap) |
 
-Records that exhaust `MaxRetryAttempts` (default 3) remain in `Failed` state for audit.
+Records that exhaust `MaxRetryAttempts` (default 20) remain in `Failed` state for audit.
 
 **Override the retry behaviour** via a processor or global policy:
 
@@ -270,8 +274,7 @@ InProgress
 DeliveryState values: NotPublished=0, InProgress=1, Published=2, Failed=3, Skipped=4
 ```
 
-Messages that fail permanently remain in `Failed` state for audit. `Skipped` is used
-when a publishing policy has no matching route.
+Messages that fail permanently remain in `Failed` state for audit. `Skipped` exists in the enum, but nothing sets it today.
 
 ---
 

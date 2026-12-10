@@ -98,7 +98,7 @@ sequenceDiagram
 ```
 
 > **CorrelationId** stays the same across the entire chain — enabling end-to-end tracing.
-> **CausationId** links each step to its parent, creating a causal chain.
+> **CausationId** links each step to its parent message (the consumer sets it to the incoming message id), creating a causal chain.
 > **Source** identifies which service/entry point produced each message.
 
 ---
@@ -302,8 +302,8 @@ manual setup needed:
 
 | Entry point | How it initializes | Source value |
 |---|---|---|
-| `RabbitMQConsumerEngine` | From incoming message headers (`x-correlation-id`, `x-causation-id`) | Consumer service key |
-| `LocalTransportPublisher` | Restored from outbox headers when `MessageContext` is not initialized | `x-source` header value, or `"local"` fallback |
+| `RabbitMQConsumerEngine` | From incoming message headers (`x-correlation-id`, `x-message-id`); `CausationId` is the incoming message id | Consumer service key |
+| `LocalTransportPublisher` | Restored from the outbox headers whenever they are present | `x-source` header value, or `"local"` fallback |
 
 ```mermaid
 flowchart LR
@@ -369,13 +369,13 @@ flowchart TB
     subgraph CAU["CausationId"]
         direction LR
         C2["'What directly caused this step?'"]
-        C3["Points to the ExecutionId of the parent step<br/>Forms a parent → child chain"]
+        C3["Points to the MessageId of the message being handled<br/>Forms a parent → child chain"]
     end
 
     subgraph EXE["ExecutionId"]
         direction LR
         C4["'Which specific handler ran?'"]
-        C5["Unique per entry point execution<br/>Becomes the CausationId of downstream messages"]
+        C5["Unique per entry point execution<br/>Written to the outbox x-causation-id header"]
     end
 
     subgraph SRC["Source"]
@@ -402,19 +402,19 @@ sequenceDiagram
     Note over Orders: CorrelationId = cor-001<br/>ExecutionId = exec-A<br/>Source = "orders-api"
 
     Orders->>Inventory: OrderCreatedEvent
-    Note right of Orders: Headers:<br/>x-correlation-id: cor-001<br/>x-causation-id: exec-A
+    Note right of Orders: Headers:<br/>x-correlation-id: cor-001<br/>x-message-id: msg-1
 
-    Note over Inventory: CorrelationId = cor-001 ✓<br/>CausationId = exec-A<br/>ExecutionId = exec-B<br/>Source = "inventory"
+    Note over Inventory: CorrelationId = cor-001 ✓<br/>CausationId = msg-1<br/>ExecutionId = exec-B<br/>Source = "inventory"
 
     Inventory->>Shipping: StockReservedEvent
-    Note right of Inventory: Headers:<br/>x-correlation-id: cor-001<br/>x-causation-id: exec-B
+    Note right of Inventory: Headers:<br/>x-correlation-id: cor-001<br/>x-message-id: msg-2
 
-    Note over Shipping: CorrelationId = cor-001 ✓<br/>CausationId = exec-B<br/>ExecutionId = exec-C<br/>Source = "shipping"
+    Note over Shipping: CorrelationId = cor-001 ✓<br/>CausationId = msg-2<br/>ExecutionId = exec-C<br/>Source = "shipping"
 
     Shipping->>Notify: ShipmentScheduledEvent
-    Note right of Shipping: Headers:<br/>x-correlation-id: cor-001<br/>x-causation-id: exec-C
+    Note right of Shipping: Headers:<br/>x-correlation-id: cor-001<br/>x-message-id: msg-3
 
-    Note over Notify: CorrelationId = cor-001 ✓<br/>CausationId = exec-C<br/>ExecutionId = exec-D<br/>Source = "notifications"
+    Note over Notify: CorrelationId = cor-001 ✓<br/>CausationId = msg-3<br/>ExecutionId = exec-D<br/>Source = "notifications"
 ```
 
 ### Querying logs with MessageContext
@@ -432,11 +432,11 @@ SELECT * FROM logs WHERE correlation_id = 'cor-001' ORDER BY timestamp;
 |-----------|-------------|----------------|--------------|--------------------------------|
 | 10:00:01  | orders-api  | cor-001        | null         | POST /orders received          |
 | 10:00:02  | orders-api  | cor-001        | null         | OrderCreatedEvent published    |
-| 10:00:03  | inventory   | cor-001        | exec-A       | OrderCreatedEvent handled      |
-| 10:00:03  | inventory   | cor-001        | exec-A       | StockReservedEvent published   |
-| 10:00:04  | shipping    | cor-001        | exec-B       | StockReservedEvent handled     |
-| 10:00:05  | shipping    | cor-001        | exec-B       | ShipmentScheduledEvent published|
-| 10:00:06  | notifications| cor-001       | exec-C       | Email sent to customer         |
+| 10:00:03  | inventory   | cor-001        | msg-1        | OrderCreatedEvent handled      |
+| 10:00:03  | inventory   | cor-001        | msg-1        | StockReservedEvent published   |
+| 10:00:04  | shipping    | cor-001        | msg-2        | StockReservedEvent handled     |
+| 10:00:05  | shipping    | cor-001        | msg-2        | ShipmentScheduledEvent published|
+| 10:00:06  | notifications| cor-001       | msg-3        | Email sent to customer         |
 ```
 
 ### Building a causation tree
@@ -446,17 +446,17 @@ which downstream event:
 
 ```mermaid
 flowchart TD
-    A["POST /orders<br/><small>exec-A | orders-api</small>"]
-    B["OrderCreatedEvent<br/><small>exec-B | inventory<br/>caused by: exec-A</small>"]
-    C["StockReservedEvent<br/><small>exec-C | shipping<br/>caused by: exec-B</small>"]
-    D["ShipmentScheduledEvent<br/><small>exec-D | notifications<br/>caused by: exec-C</small>"]
+    A["POST /orders<br/><small>orders-api</small>"]
+    B["OrderCreatedEvent<br/><small>msg-1 | handled by inventory<br/>CausationId = msg-1</small>"]
+    C["StockReservedEvent<br/><small>msg-2 | handled by shipping<br/>CausationId = msg-2</small>"]
+    D["ShipmentScheduledEvent<br/><small>msg-3 | handled by notifications<br/>CausationId = msg-3</small>"]
 
     A -->|"causation"| B -->|"causation"| C -->|"causation"| D
 ```
 
-This tree answers: *"The customer got a shipping notification (exec-D) because shipping
-scheduled a shipment (exec-C) because inventory reserved stock (exec-B) because the
-user placed an order (exec-A)."*
+This tree answers: *"The customer got a shipping notification (msg-3) because shipping
+scheduled a shipment (msg-2) because inventory reserved stock (msg-1) because the
+user placed an order."*
 
 ### Practical uses
 
@@ -467,7 +467,7 @@ user placed an order (exec-A)."*
 | **"Which service produced this event?"** | `Source` | Filter by source to isolate one service's contribution |
 | **"Is this a duplicate?"** | `Source` + `MessageId` | Idempotency key `"{Source}:{MessageId}"` prevents double processing |
 | **"How long did the full chain take?"** | `CorrelationId` | Compare first and last timestamp with the same correlation ID |
-| **"Fan-out: what did this event trigger?"** | `ExecutionId` as parent | Find all messages where `CausationId` = this `ExecutionId` |
+| **"Fan-out: what did this event trigger?"** | `MessageId` as parent | Find all steps where `CausationId` = this message's `MessageId` |
 
 ### Logging with MessageContext in handlers
 

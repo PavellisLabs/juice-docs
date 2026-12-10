@@ -189,19 +189,19 @@ middleware and attribute initialization options.
 | Incoming header | MessageContext field | Description |
 |---|---|---|
 | `x-correlation-id` | `CorrelationId` | Trace ID that spans the entire request chain |
-| `x-causation-id` | `CausationId` | ID of the message that caused this event |
-| `x-tenant-id` | `TenantId` | Tenant identifier for multi-tenant routing |
+| `x-message-id` | `CausationId` | The consumer sets `CausationId` to the incoming message id |
+| `x-tenant-id` | — | Not part of `MessageContext`; the tenant goes to `EventDispatchContext.TenantId` and `IScopedTenantResolver` |
 
 ---
 
 ## Automatic Idempotency in IntegrationEventDispatcher
 
-`IntegrationEventDispatcher` calls `IIdempotencyService.TryCreateRequestAsync(messageId, eventName)`
-**before** invoking any handler. If the `MessageId` already exists, the message is silently
-acknowledged and the handler is **not** invoked. No handler code changes are needed.
+`IntegrationEventDispatcher` calls `IIdempotencyService.TryBeginRequestAsync(eventName, "{Source}:{MessageId}")`
+**before** invoking any handler. If the key already completed, the dispatch result is `Duplicated`, the message is silently
+acknowledged and the handler is **not** invoked. If the same key is still in progress, the result is `InProgress`. No handler code changes are needed.
 
 > **Key point**: The same `IIdempotencyService` registration (Redis, EF, or caching) that
-> guards `IIdempotentRequest` commands on the MediatR side also guards integration event
+> guards `IIdempotentRequest` commands on the mediator side also guards integration event
 > handlers on the consume side. One backend registration covers both.
 
 ---

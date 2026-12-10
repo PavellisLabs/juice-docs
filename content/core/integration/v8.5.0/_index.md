@@ -13,15 +13,8 @@ In the [IntegrationEventLog]({{< ref "core/eventbus/#integrationeventlog">}}) se
 In this section, we will package the steps of publishing events and updating event states into **IIntegrationEventService** service, and then combine them with **MediatR** behavior for transaction processing.
 
 ```csharp
-    public interface IIntegrationEventService
-    {
-        Task PublishEventsThroughEventBusAsync(Guid transactionId);
-
-        Task AddAndSaveEventAsync(IntegrationEvent evt);
-    }
-
-    public interface IIntegrationEventService<out TContext> : IIntegrationEventService
-        where TContext : DbContext, IUnitOfWork
+    public interface IIntegrationEventService<out TContext>
+        where TContext : DbContext
     {
         TContext DomainContext { get; }
 
@@ -31,7 +24,12 @@ In this section, we will package the steps of publishing events and updating eve
         /// <param name="evt"></param>
         /// <param name="transaction"></param>
         /// <returns></returns>
-        Task AddAndSaveEventAsync(IntegrationEvent evt, IDbContextTransaction transaction);
+        Task AddAndSaveEventAsync(IntegrationEvent evt, IDbContextTransaction? transaction = default);
+
+        /// <summary>
+        /// Publish events that are pending to be published
+        /// </summary>
+        Task PublishEventsThroughEventBusAsync(Guid transactionId);
     }
 
 ```
@@ -65,7 +63,7 @@ Now the process steps will look like this:
     });
 
 ```
-NOTE: to use this pattern, your **DomainDbContext** must implement [IUnitOfWork]({{< ref "core/entityframework#IUnitOfWork" >}}) interface.
+NOTE: to use this pattern, your **DomainDbContext** must implement [IUnitOfWork]({{< ref "core/entityframework#iunitofwork" >}}) interface.
 
 The library can be accessed via Nuget:
 - [Juice.Integrations](https://www.nuget.org/packages/Juice.Integrations)

@@ -96,13 +96,10 @@ services.AddMessaging(builder =>
     // Registers IMessageService; DefaultOutboxContext is never accessed
     // when all routes resolve to "local-channel"
     builder.AddDefaultMessageService(_ => { });
-});
 
-// Register publishing policy
-services.AddSingleton<IMessagePublishingPolicy>(
-    new FixedRoutePolicy("local-channel", string.Empty));
-// or use config-driven policies:
-// builder.AddPublishingPolicies(configuration.GetSection("PublishingPolicies"));
+    // Publishing policies: route every event to the "local-channel" publisher
+    builder.AddPublishingPolicies(configuration.GetSection("PublishingPolicies"));
+});
 ```
 
 ### All routes (local-channel + local + broker)
@@ -118,8 +115,11 @@ services.AddMessaging(builder =>
         outbox.AddDeliveryIntents();
     });
 
-    // Registers IMessageService<AppDbContext> (implies AddLocalChannel)
+    // Registers IMessageService<AppDbContext> (it does not add the local channel)
     builder.AddMessageService<AppDbContext>();
+
+    // Required for "local-channel" routes: without it they throw InvalidOperationException
+    builder.AddLocalChannel();
 
     // Registers LocalTransportPublisher as keyed ITransportPublisher "local".
     // No type parameter — publisher is context-independent.
@@ -127,7 +127,7 @@ services.AddMessaging(builder =>
 
     builder.AddIdempotencyRedis(opts =>
     {
-        opts.Configuration = configuration.GetConnectionString("Redis");
+        opts.ConnectionString = configuration.GetConnectionString("Redis");
     });
 
     // Delivery worker for outbox-backed routes.
@@ -171,7 +171,7 @@ services.AddMessaging(builder =>
 
     builder.AddLocalChannel();          // required for "local-channel" route dispatch
     builder.AddIdempotencyRedis(opts =>
-        opts.Configuration = configuration.GetConnectionString("Redis"));
+        opts.ConnectionString = configuration.GetConnectionString("Redis"));
 
     builder.AddPublishingPolicies(configuration.GetSection("PublishingPolicies"));
 });
@@ -188,10 +188,10 @@ services.AddMessaging(builder =>
 > });
 > ```
 
-> **`IMessageService` registration uses `TryAddScoped` — first call wins.** Do not call
-> both `AddMessageService<TContext>()` and `AddDefaultMessageService()` in the same
-> container. Use `IMessageService<TContext>` if you need domain-transaction deferral inside
-> `TransactionBehavior`; use `AddDefaultMessageService()` for everything else.
+> **`AddMessageService<TContext>()` and `AddDefaultMessageService()` do not conflict.** The first registers
+> only `IMessageService<TContext>`; the second registers the non-generic `IMessageService`. Use
+> `IMessageService<TContext>` if you need domain-transaction deferral inside
+> `TransactionBehavior`; use `IMessageService` for everything else.
 
 ---
 
@@ -239,6 +239,7 @@ services.AddMessaging(builder =>
 {
     // Domain-aware: used inside TransactionBehavior (defers outbox save until commit)
     builder.AddMessageService<AppDbContext>();
+    builder.AddLocalChannel();  // needed for "local-channel" routes
 
     // Default outbox: used outside transactions (saves immediately)
     builder.AddDefaultMessageService(opts =>
@@ -259,10 +260,9 @@ resolve as independent instances — they write to separate outbox scopes and do
 | Background service / `IHostedService` | `IMessageService` | No transaction context; saves immediately |
 | Application service (non-transactional) | `IMessageService` | Simpler; no domain `DbContext` dependency |
 
-> **`IMessageService` is registered with `TryAddScoped` — first call wins.** If both
-> `AddMessageService<TContext>()` and `AddDefaultMessageService()` are called,
-> only the first `IMessageService` registration is active. `IMessageService<TContext>` (the
-> generic form) is **always registered independently** and does not conflict with
+> **`IMessageService` is registered with `TryAddScoped`.** `AddMessageService<TContext>()` never registers
+> the non-generic `IMessageService`, so calling it together with `AddDefaultMessageService()` is fine:
+> `IMessageService<TContext>` (the generic form) is registered independently and does not conflict with
 > `IMessageService`.
 
 ---
@@ -332,7 +332,7 @@ public class OrderCommandHandler : IRequestHandler<CreateOrderCommand, IOperatio
         _messaging = messaging;
     }
 
-    public async Task<IOperationResult> Handle(CreateOrderCommand cmd, CancellationToken ct)
+    public async ValueTask<IOperationResult> Handle(CreateOrderCommand cmd, CancellationToken ct)
     {
         var order = new Order(cmd.OrderId, cmd.CustomerId);
         _db.Orders.Add(order);
@@ -340,7 +340,7 @@ public class OrderCommandHandler : IRequestHandler<CreateOrderCommand, IOperatio
         // Routing determined by IMessagePublishingPolicy config — no transport knowledge here
         await _messaging.PublishAsync(new OrderCreatedEvent(order.Id), ct);
 
-        return OperationResult.Success();
+        return OperationResult.Success;
     }
 }
 ```
