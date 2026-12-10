@@ -9,6 +9,9 @@ This service is useful for measure the execution time of a method by create the 
 You can use it with new transient instance to meansure inside a class, method, or use dependency injection pattern to meansure cross services.
 
 ```csharp
+    using Juice.Measurement;
+    using Juice.Measurement.Internal;
+    ...
     ITimeTracker timeTracker = new TimeTracker();
     using (timeTracker.BeginScope("Test"))
     {

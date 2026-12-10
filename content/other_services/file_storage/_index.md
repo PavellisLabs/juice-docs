@@ -75,7 +75,6 @@ var app = builder.Build();
 app.UseStorage(options =>
 {
     options.Endpoints = new string[] { "/storage", "/storage1" };
-    options.SupportDownloadByPath = true;
 });
 app.Run();
 
@@ -128,7 +127,9 @@ We can configure *StorageMaintainOptions* using configuration section or configu
 
 We can configure *StorageMiddlewareOptions* directly using configure action.
 - *Endpoints*: web path matches the storage identity
-- *SupportDownloadByPath*: if enabled, clients can download the file if the correct file path is provided
+- *RewritePath*: rewrite the request path to the part after the matched endpoint
+
+Download by path is not a middleware option: set *IsSupportDownloadByPath* on *DownloadOptions* (if enabled, clients can download the file if the correct file path is provided), using a configuration section or the configure action of *AddDefaultDownloadManager<T>()*.
 
 4. ##### Upload Options
 
@@ -196,7 +197,7 @@ if (provider is IStorageUrlSigner signer)
 
 Downloads work the same way with *GetDownloadUrlAsync*. On Azure, signed urls need the storage account key as the endpoint credential.
 
-The sample source code is available on [github](https://github.com/PavellisLabs/Juice/tree/master/services/storage/src/Juice.Storage.App).
+The sample source code is available on [github](https://github.com/PavellisLabs/Juice.Storage/).
 
 The library can be accessed via Nuget and npmjs:
 - [Juice.Storage](https://www.nuget.org/packages/Juice.Storage)

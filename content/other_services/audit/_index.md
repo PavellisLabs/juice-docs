@@ -111,10 +111,29 @@ The code block below is an example for an auditable DbContext.
         IAuditableDbContext
     {
         #region Auditable context
-        public string? User { get; protected set; }
+        public string? TenantId => null;
 
-        private IHttpContextAccessor? _httpContextAccessor;
-        public List<AuditEntry>? PendingAuditEntries { get; protected set; }
+        public Type? AuditEventType => typeof(AuditEvent<>);
+
+        public Type? DataEventType(string name) => name switch
+        {
+            nameof(DataEvents.Inserted) => typeof(DataInserted<>),
+            nameof(DataEvents.Modified) => typeof(DataModified<>),
+            nameof(DataEvents.Deleted) => typeof(DataDeleted<>),
+            _ => null
+        };
+
+        public ClaimsPrincipal? UserPrincipal { get; protected set; }
+
+        public string? User => UserPrincipal?.FindFirst(ClaimTypes.Name)?.Value;
+
+        public List<DataEvent> PendingDataEvents { get; set; } = new();
+
+        public List<AuditEntry> PendingAuditEntries { get; set; } = new();
+
+        public ITimeTracker? TimeTracker => null;
+
+        public void SetUser(ClaimsPrincipal? user) => UserPrincipal = user;
         #endregion
 
         protected IMediator? _mediator;
@@ -139,7 +158,7 @@ The code block below is an example for an auditable DbContext.
         {
             // Get user from HttpContext
             var httpContextAccessor = serviceProvider.GetService<IHttpContextAccessor>();
-            User = httpContextAccessor?.HttpContext?.User?.FindFirst(ClaimTypes.Name)?.Value;
+            UserPrincipal = httpContextAccessor?.HttpContext?.User;
 
             try
             {
@@ -170,15 +189,13 @@ The code block below is an example for an auditable DbContext.
 
         private void ProcessingChanges()
         {
-            if (PendingAuditEntries == null)
-            { return; }
-            _mediator.DispatchDataChangeEventsAsync(this).GetAwaiter().GetResult();
+            _mediator.DispatchAuditEventsAsync(this, true, _logger).GetAwaiter().GetResult();
+            _mediator.DispatchDataChangeEventsAsync(this, true, _logger).GetAwaiter().GetResult();
         }
 
         public override async Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default(CancellationToken))
         {
-            this.SetAuditInformation(_logger);
-            PendingAuditEntries = _mediator != null ? this.TrackingChanges(_logger)?.ToList() : default;
+            this.TrackingChanges(_logger); // collects the audit entries and data events, and sets the audit columns
 
             try
             {
@@ -192,8 +209,7 @@ The code block below is an example for an auditable DbContext.
 
         public override int SaveChanges(bool acceptAllChangesOnSuccess)
         {
-            this.SetAuditInformation(_logger);
-            PendingAuditEntries = _mediator != null ? this.TrackingChanges(_logger)?.ToList() : default;
+            this.TrackingChanges(_logger); // collects the audit entries and data events, and sets the audit columns
 
             try
             {
@@ -209,7 +225,7 @@ The code block below is an example for an auditable DbContext.
 ```
 
 3. ##### Handle DataEvent
-- Implement your own handler by inheriting *MediatR.INotificationHandler\<DataEvent\<T\>\>*, so you can store anything you need proactively.
+- Implement your own handler by inheriting *Juice.MediatR.INotificationHandler\<DataEvent\<T\>\>* (its *Handle* method returns a *ValueTask*), so you can store anything you need proactively.
 - Use default audit service that we provided below.
 
 ### Default audit service
@@ -270,8 +286,8 @@ builder.Services.ConfigureAuditDefault(builder.Configuration, options =>
     //options.DatabaseProvider = "PostgreSQL";
 });
 
-// MediatR service is required for Audit services
-builder.Services.AddMediatR(typeof(Program));
+// The mediator service is required for Audit services
+builder.Services.AddMediatR(o => o.RegisterServicesFromAssemblyContaining<Program>());
 
 ...
 var app = builder.Build();
@@ -319,8 +335,8 @@ builder.Services.ConfigureAuditGrpcClient(options =>
     });
 });
 
-// MediatR service is required for Audit services
-builder.Services.AddMediatR(typeof(Program));
+// The mediator service is required for Audit services
+builder.Services.AddMediatR(o => o.RegisterServicesFromAssemblyContaining<Program>());
 
 ...
 var app = builder.Build();
@@ -354,8 +370,8 @@ builder.Services.ConfigureAuditGrpcHost(builder.Configuration,
         options.DatabaseProvider = "PostgreSQL";
     });
 
-// MediatR and Grpc services is required for Audit services
-builder.Services.AddMediatR(typeof(Program));
+// The mediator and Grpc services is required for Audit services
+builder.Services.AddMediatR(o => o.RegisterServicesFromAssemblyContaining<Program>());
 builder.Services.AddGrpc(o => o.EnableDetailedErrors = true);
 
 ...

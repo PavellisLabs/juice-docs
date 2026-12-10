@@ -75,7 +75,7 @@ The quote below is a simple project file of a plugin. Please refer to [Dotnet tu
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net6.0,net7.0</TargetFrameworks>
+    <TargetFrameworks>net6.0;net8.0;net9.0;net10.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <EnableDynamicLoading>true</EnableDynamicLoading> <!-- This element is important -->
@@ -117,7 +117,7 @@ public class Startup
 }
 ```
 
-The full source code for this sample is available on [github](https://github.com/PavellisLabs/Juice/tree/master/services/plugins/test/).
+The full source code for this sample is available on [github](https://github.com/PavellisLabs/Juice.Plugins/).
 
 The library can be accessed via Nuget:
 - [Juice.Plugins](https://www.nuget.org/packages/Juice.Plugins)

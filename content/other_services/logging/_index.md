@@ -133,7 +133,7 @@ The library can be accessed via Nuget:
 #### Usage
 
 1. ##### Configure log builder
-Call *AddSignalRLogger()* on the logging builder to add a customized file logger provider.
+Call *AddSignalRLogger()* on the logging builder to add a customized SignalR logger provider.
 ```cs
 using Juice.Extensions.Logging;
 ...
@@ -151,10 +151,9 @@ builder.Logging.AddSignalRLogger(builder.Configuration.GetSection("Logging:Signa
 - *BufferTime*: the log entries will be written to the file after the interval (5 seconds by default)
 - *GeneralName*: the sub-directory name to store logging files. It's optional and the default value is *SignalRLogger* and *SignalRLoggerHubConnection*
 - *HubUrl*: the signalR hub's url
-- *JoinGroupMethod*: optional method name to join group with *ServiceId*, default value is *JoinGroup*
 - *LogMethod*: optional method name to send the log data, default value is *LoggingAsync*
 - *StateMethod*: optional method name to send the state, default value is *StateAsync*
-- *ScopesSupported*: hub is supported scopes logging or not
+- *IncludeScopes*: whether to send the scopes, default value is **true**
 - *ExcludedScopes*: excluded scopes to send to the client. We will exclude *ServiceId*, *ServiceDescription*, *TraceId*, *OperationState*, *Contextual* by default, you can override this default by implementing [IScopesFilter](#implement-iscopesfilter) yourself
 - *Disabled*: soft disable this logging channel
 
@@ -162,7 +161,7 @@ builder.Logging.AddSignalRLogger(builder.Configuration.GetSection("Logging:Signa
 // appsettings.json
 {
   "Logging": {    
-    "File": {
+    "SignalR": {
       "Directory": "C:\\Workspace\\Services\\logs",
       "HubUrl": "https://localhost:57754/loghub"
     }
@@ -271,7 +270,7 @@ builder.Logging.AddSignalRLogger<CustomScopesFilter>(builder.Configuration.GetSe
 ---
 **NOTE**
 
-- If you are not supported for *scopes* in the logging method, please set the *ScopesSupported* to *False*
+- If you are not supported for *scopes* in the logging method, please set the *IncludeScopes* to *false*
 ---
 
 The library can be accessed via Nuget:
@@ -286,7 +285,7 @@ The library can be accessed via Nuget:
 
 #### Usage
 
-Call *AddDbLogger()* and/or *AddMetricsLogger()* on the logging builder to add a customized file logger provider.
+Call *AddDbLogger()* and/or *AddMetricsLogger()* on the logging builder to add a customized database and metrics logger provider.
 ```cs
 using Juice.Extensions.Logging;
 ...

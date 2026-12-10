@@ -17,20 +17,18 @@ We provide *ServiceManager* service to manage and operate *IManagedService* inst
 
 ```cs
 using Juice.BgService.Management;
-using Juice.BgService.Extensions.Logging;
-using Juice.Extensions.Options.DependencyInjection;
+using Juice.Extensions.Logging;
 ...
 
 var builder = WebApplication.CreateBuilder(args);
 
 // see Logging section
-builder.Logging.AddBgServiceFileLogger(builder.Configuration.GetSection("Logging:File"));
+builder.Logging.AddFileLogger(builder.Configuration.GetSection("Logging:File"));
 
 builder.Services.AddBgService(builder.Configuration.GetSection("BackgroundService"))
-    .UseFileStore(builder.Configuration.GetSection("File"));
-
-// optional use separated appsettings file for background service file store.
-builder.SeparateStoreFile("Store");
+    .UseFileStore(builder.Configuration.GetSection("File"))
+    // optional use separated appsettings file for background service file store.
+    .SeparateStoreFile("Store", builder.Configuration);
 
 var pluginPaths = new string[]
 {
@@ -99,7 +97,7 @@ You will override these method to handle yourself.
 #### Service repository
 We are implemented a default service repository based on configuration. You can call *UseFileStore(configurationSection)* to use it, or implement a repository yourself.
 
-The sample source code is available on [github](https://github.com/PavellisLabs/Juice/tree/master/services/bgservice/test/).
+The sample source code is available on [github](https://github.com/PavellisLabs/Juice.BackgroundService/).
 
 The library can be accessed via Nuget:
 - [Juice.BgService](https://www.nuget.org/packages/Juice.BgService)
