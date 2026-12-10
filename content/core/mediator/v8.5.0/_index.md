@@ -20,10 +20,10 @@ Please register request management services with your application schema before 
 
 ```csharp {linenos=false,hl_lines=[2,"5-10"],linenostart=1}
     ...
-    using Juice.MediatR.RequestManager.EF.DependencyInjection;
+    using Microsoft.Extensions.DependencyInjection;
     ...
 
-    services.AddRequestManager(configuration, options =>
+    services.AddEFMediatorRequestManager(configuration, options =>
         {
             options.DatabaseProvider = "SqlServer"; // PostgreSQL
             options.Schema = your-app-schema;
@@ -53,10 +53,10 @@ If you already have Redis so you can use it as a backend.
 
 ```csharp {linenos=false,hl_lines=[2,"5-8"],linenostart=1}
     ...
-    using Juice.MediatR.Redis.DependencyInjection;
+    using Microsoft.Extensions.DependencyInjection;
     ...
 
-    services.AddRedisRequestManager(options =>
+    services.AddRedisMediatorRequestManager(options =>
     {
         options.ConnectionString = configuration.GetConnectionString("Redis");
     });
@@ -64,4 +64,4 @@ If you already have Redis so you can use it as a backend.
 ```
 
 The library can be accessed via Nuget:
-- [Juice.MediatR.Redis](https://www.nuget.org/packages/Juice.MediatR.Redis)
+- [Juice.MediatR.RequestManager.Redis](https://www.nuget.org/packages/Juice.MediatR.RequestManager.Redis)

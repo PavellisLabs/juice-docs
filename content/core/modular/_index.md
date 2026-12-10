@@ -19,21 +19,23 @@ Firstly, you need to implement the class that inherits from **ModuleStartup** fo
         public class TestModuleStartup : ModuleStartup{
 
             // override ConfigureServices
-            public override void ConfigureServices(IServiceCollection services, IMvcBuilder mvc, IWebHostEnvironment env, IConfigurationRoot configuration)
+            public override void ConfigureServices(IServiceCollection services, IMvcBuilder mvc, IWebHostEnvironment env, IConfiguration configuration)
             {
                 // configure your services
             }
 
-            // override Configure
-            public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IWebHostEnvironment env)
+            // override ConfigurePipelineAsync
+            public override ValueTask ConfigurePipelineAsync(IApplicationBuilder app, IEndpointRouteBuilder routes, IWebHostEnvironment env)
             {
                 // configure application pipeline
+                return ValueTask.CompletedTask;
             }
 
-            // override OnShutdown
-            public override void OnShutdown(IServiceProvider serviceProvider, IWebHostEnvironment env)
+            // override ShutdownAsync
+            public override ValueTask ShutdownAsync(IServiceProvider serviceProvider, IWebHostEnvironment env)
             {
                 // release resources
+                return ValueTask.CompletedTask;
             }
         }
     }
@@ -48,6 +50,8 @@ The **Feature** attribute's arguments:
 - *Description*: describe your feature
 - *Dependencies*: an array of dependent features
 - *IncompatibleFeatures*: an array of incompatible features. The application will throw an exception on startup if incompatible features are registered, so you must try to solve.
+
+The **ModuleStartup** also has two optional ordering properties: *StartOrder* (default 10) and *ConfigureOrder* (default is *StartOrder*) to control the order in which modules are started and configured.
 
 Then in your **Program.cs**
 
@@ -68,6 +72,8 @@ Then in your **Program.cs**
     // app.UseRouting();
     ... 
     app.ConfigureDiscoveredModules();
+    // or, to await the modules' async pipeline configuration:
+    // await app.ConfigureDiscoveredModulesAsync();
 
     ...
     app.Run();

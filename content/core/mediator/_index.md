@@ -5,8 +5,9 @@ draft: false
 weight: 7
 ---
 
-MediatR provides three in-process messaging patterns. In Juice v9 all three can extend
-`MessageBase` so every message carries `MessageId`, `CreatedAt`, and `TenantId` automatically.
+The Juice mediator (package `Juice.MediatR`, namespace `Juice.MediatR`) provides three in-process messaging patterns. Requests and notifications
+extend `MessageBase` (they implement `IMessage`) so every message carries `MessageId`, `CreatedAt`, and `TenantId` automatically.
+Stream requests do not implement `IMessage`.
 
 | Pattern | Interface | Handler interface | Use when |
 |---|---|---|---|
@@ -20,7 +21,7 @@ MediatR provides three in-process messaging patterns. In Juice v9 all three can 
 
 | Package | Purpose |
 |---|---|
-| [MediatR](https://www.nuget.org/packages/MediatR) | Core MediatR library |
+| [Juice.MediatR](https://www.nuget.org/packages/Juice.MediatR) | The mediator: `IMediator`, handlers, pipeline behaviors |
 | [Juice.MediatR.Behaviors](https://www.nuget.org/packages/Juice.MediatR.Behaviors) | `IdempotencyRequestBehavior<,>`, `TransactionBehavior<,,>` |
 | [Juice.MediatR.Contracts](https://www.nuget.org/packages/Juice.MediatR.Contracts) | `IIdempotentRequest` interface |
 
@@ -54,11 +55,11 @@ public class CreateOrderCommandHandler : IRequestHandler<CreateOrderCommand, IOp
 
     public CreateOrderCommandHandler(AppDbContext db) => _db = db;
 
-    public async Task<IOperationResult> Handle(CreateOrderCommand cmd, CancellationToken ct)
+    public async ValueTask<IOperationResult> Handle(CreateOrderCommand cmd, CancellationToken ct)
     {
         _db.Orders.Add(new Order(cmd.OrderId, cmd.CustomerId));
         await _db.SaveChangesAsync(ct);
-        return OperationResult.Success();
+        return OperationResult.Success;
     }
 }
 ```
@@ -88,7 +89,7 @@ public record OrderStatusChangedNotification(string OrderId, string NewStatus)
 ```csharp {linenos=false,hl_lines=[1,10],linenostart=1}
 public class SendStatusEmailHandler : INotificationHandler<OrderStatusChangedNotification>
 {
-    public async Task Handle(OrderStatusChangedNotification n, CancellationToken ct)
+    public async ValueTask Handle(OrderStatusChangedNotification n, CancellationToken ct)
     {
         // send email ...
     }
@@ -96,7 +97,7 @@ public class SendStatusEmailHandler : INotificationHandler<OrderStatusChangedNot
 
 public class WriteAuditLogHandler : INotificationHandler<OrderStatusChangedNotification>
 {
-    public async Task Handle(OrderStatusChangedNotification n, CancellationToken ct)
+    public async ValueTask Handle(OrderStatusChangedNotification n, CancellationToken ct)
     {
         // write audit entry ...
     }
@@ -109,9 +110,11 @@ public class WriteAuditLogHandler : INotificationHandler<OrderStatusChangedNotif
 await mediator.Publish(new OrderStatusChangedNotification(orderId, "Shipped"));
 ```
 
-> **Sequential execution**: Handlers run one after another in registration order by default.
-> An exception in one handler stops the remaining handlers. For fire-and-forget or parallel
-> dispatch, implement a custom `INotificationPublisher` and register it with MediatR.
+> **Parallel execution**: By default the handlers of a notification run in parallel and are awaited together.
+> Implement the `ISequenceNotification` marker on the notification to run its handlers one after another in
+> registration order, or call `UseDefaultPublishStrategy(NotificationPublishStrategy.Sequential)` on the
+> `MediatorBuilder` to make that the default (for example when handlers share a scoped `DbContext`).
+> Implement `IFireAndForgetNotification` to publish without waiting for the handlers.
 
 ---
 
@@ -165,7 +168,7 @@ await foreach (var evt in mediator.CreateStream(new GetOrderEventsQuery(orderId)
 
 ## Registration
 
-Register MediatR once, scanning all handler types from your assembly:
+Register the mediator once, scanning all handler types from your assembly:
 
 ```csharp {linenos=false,hl_lines=[3,5,6],linenostart=1}
 services.AddMediatR(cfg =>
@@ -177,6 +180,9 @@ services.AddMediatR(cfg =>
 });
 ```
 
+Mediator telemetry (a span and the `juice.mediator.*` metrics) is opt-in: add `cfg.AddTelemetry()`
+(or `services.AddMediatorTelemetry()`), or call `AddJuiceOpenTelemetry()`, which adds it.
+
 `RegisterServicesFromAssembly` discovers and registers all three handler types automatically:
 
 | Handler interface | Discovered automatically | DI lifetime |
@@ -186,7 +192,7 @@ services.AddMediatR(cfg =>
 | `IStreamRequestHandler<T, R>` | Yes | Transient |
 
 Handlers support full constructor injection. Scoped services such as `DbContext` and
-repositories resolve correctly because MediatR resolves handlers within the active DI scope.
+repositories resolve correctly because the mediator resolves handlers within the active DI scope.
 
 `TransactionBehavior` begins its transaction after the handler returns. For locks and
 check-then-insert in a handler, see
