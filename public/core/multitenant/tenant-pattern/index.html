@@ -5,48 +5,48 @@
     <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
     <meta name="generator" content="Hugo 0.144.0">
     <meta name="generator" content="Relearn 7.6.1+4407b4364ab6f7477f7671fbd20c0494bade40ee">
-    <meta name="description" content="Status: Accepted, 24 November 2026. Applies to: the Juice framework (Juice.Extensions.MultiTenant, Juice.EF.MultiTenant), juice-tenants (services/multitenant), and every service built on Juice (Juice.Observability, Juice.Notifications, the services under services/).
+    <meta name="description" content="Status: Accepted, 24 November 2026. Applies to: the Juice framework (Juice.Extensions.MultiTenant, Juice.EF.MultiTenant), juice-tenants (services/multitenant), and every service built on Juice (Pavellis Observability, Juice.Notifications, the services under services/).
 Context Juice services identify tenants in three different ways today.
-How the request’s tenant is found Key used Checks the tenant exists and is active Juice framework and juice-tenants Finbuckle strategies: base path, header, route, per-tenant OIDC login The Identifier (the tenant’s name in URLs). The gRPC __tenant__ header carries the Identifier too Yes, through the tenant store Juice.Observability Each deployment serves one fixed tenant (JUICE_PLATFORM_TENANT_ID); the token’s platform_tenant claim must equal it The Id Its own platform_tenants table, provisioned at install Juice.Notifications The /tenants/{tenantId} route, which must match the token’s platform_tenant claim (TenantAccess) The Id (a GUID) No; only “is this application registered for the tenant” The differences cost us:">
+How the request’s tenant is found Key used Checks the tenant exists and is active Juice framework and juice-tenants Finbuckle strategies: base path, header, route, per-tenant OIDC login The Identifier (the tenant’s name in URLs). The gRPC __tenant__ header carries the Identifier too Yes, through the tenant store Pavellis Observability Each deployment serves one fixed tenant (JUICE_PLATFORM_TENANT_ID); the token’s platform_tenant claim must equal it The Id Its own platform_tenants table, provisioned at install Juice.Notifications The /tenants/{tenantId} route, which must match the token’s platform_tenant claim (TenantAccess) The Id (a GUID) No; only “is this application registered for the tenant” The differences cost us:">
     <meta name="author" content="">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Tenant pattern (decision record) :: Juice&#39;s documentation">
-    <meta name="twitter:description" content="Status: Accepted, 24 November 2026. Applies to: the Juice framework (Juice.Extensions.MultiTenant, Juice.EF.MultiTenant), juice-tenants (services/multitenant), and every service built on Juice (Juice.Observability, Juice.Notifications, the services under services/).
+    <meta name="twitter:description" content="Status: Accepted, 24 November 2026. Applies to: the Juice framework (Juice.Extensions.MultiTenant, Juice.EF.MultiTenant), juice-tenants (services/multitenant), and every service built on Juice (Pavellis Observability, Juice.Notifications, the services under services/).
 Context Juice services identify tenants in three different ways today.
-How the request’s tenant is found Key used Checks the tenant exists and is active Juice framework and juice-tenants Finbuckle strategies: base path, header, route, per-tenant OIDC login The Identifier (the tenant’s name in URLs). The gRPC __tenant__ header carries the Identifier too Yes, through the tenant store Juice.Observability Each deployment serves one fixed tenant (JUICE_PLATFORM_TENANT_ID); the token’s platform_tenant claim must equal it The Id Its own platform_tenants table, provisioned at install Juice.Notifications The /tenants/{tenantId} route, which must match the token’s platform_tenant claim (TenantAccess) The Id (a GUID) No; only “is this application registered for the tenant” The differences cost us:">
+How the request’s tenant is found Key used Checks the tenant exists and is active Juice framework and juice-tenants Finbuckle strategies: base path, header, route, per-tenant OIDC login The Identifier (the tenant’s name in URLs). The gRPC __tenant__ header carries the Identifier too Yes, through the tenant store Pavellis Observability Each deployment serves one fixed tenant (JUICE_PLATFORM_TENANT_ID); the token’s platform_tenant claim must equal it The Id Its own platform_tenants table, provisioned at install Juice.Notifications The /tenants/{tenantId} route, which must match the token’s platform_tenant claim (TenantAccess) The Id (a GUID) No; only “is this application registered for the tenant” The differences cost us:">
     <meta property="og:url" content="https://juice.pavellis.com/core/multitenant/tenant-pattern/index.html">
     <meta property="og:site_name" content="Juice&#39;s documentation">
     <meta property="og:title" content="Tenant pattern (decision record) :: Juice&#39;s documentation">
-    <meta property="og:description" content="Status: Accepted, 24 November 2026. Applies to: the Juice framework (Juice.Extensions.MultiTenant, Juice.EF.MultiTenant), juice-tenants (services/multitenant), and every service built on Juice (Juice.Observability, Juice.Notifications, the services under services/).
+    <meta property="og:description" content="Status: Accepted, 24 November 2026. Applies to: the Juice framework (Juice.Extensions.MultiTenant, Juice.EF.MultiTenant), juice-tenants (services/multitenant), and every service built on Juice (Pavellis Observability, Juice.Notifications, the services under services/).
 Context Juice services identify tenants in three different ways today.
-How the request’s tenant is found Key used Checks the tenant exists and is active Juice framework and juice-tenants Finbuckle strategies: base path, header, route, per-tenant OIDC login The Identifier (the tenant’s name in URLs). The gRPC __tenant__ header carries the Identifier too Yes, through the tenant store Juice.Observability Each deployment serves one fixed tenant (JUICE_PLATFORM_TENANT_ID); the token’s platform_tenant claim must equal it The Id Its own platform_tenants table, provisioned at install Juice.Notifications The /tenants/{tenantId} route, which must match the token’s platform_tenant claim (TenantAccess) The Id (a GUID) No; only “is this application registered for the tenant” The differences cost us:">
+How the request’s tenant is found Key used Checks the tenant exists and is active Juice framework and juice-tenants Finbuckle strategies: base path, header, route, per-tenant OIDC login The Identifier (the tenant’s name in URLs). The gRPC __tenant__ header carries the Identifier too Yes, through the tenant store Pavellis Observability Each deployment serves one fixed tenant (JUICE_PLATFORM_TENANT_ID); the token’s platform_tenant claim must equal it The Id Its own platform_tenants table, provisioned at install Juice.Notifications The /tenants/{tenantId} route, which must match the token’s platform_tenant claim (TenantAccess) The Id (a GUID) No; only “is this application registered for the tenant” The differences cost us:">
     <meta property="og:locale" content="en_us">
     <meta property="og:type" content="article">
     <meta property="article:section" content="Core features">
     <meta property="article:published_time" content="2026-11-24T10:00:00+07:00">
     <meta property="article:modified_time" content="2026-11-24T10:00:00+07:00">
     <meta itemprop="name" content="Tenant pattern (decision record) :: Juice&#39;s documentation">
-    <meta itemprop="description" content="Status: Accepted, 24 November 2026. Applies to: the Juice framework (Juice.Extensions.MultiTenant, Juice.EF.MultiTenant), juice-tenants (services/multitenant), and every service built on Juice (Juice.Observability, Juice.Notifications, the services under services/).
+    <meta itemprop="description" content="Status: Accepted, 24 November 2026. Applies to: the Juice framework (Juice.Extensions.MultiTenant, Juice.EF.MultiTenant), juice-tenants (services/multitenant), and every service built on Juice (Pavellis Observability, Juice.Notifications, the services under services/).
 Context Juice services identify tenants in three different ways today.
-How the request’s tenant is found Key used Checks the tenant exists and is active Juice framework and juice-tenants Finbuckle strategies: base path, header, route, per-tenant OIDC login The Identifier (the tenant’s name in URLs). The gRPC __tenant__ header carries the Identifier too Yes, through the tenant store Juice.Observability Each deployment serves one fixed tenant (JUICE_PLATFORM_TENANT_ID); the token’s platform_tenant claim must equal it The Id Its own platform_tenants table, provisioned at install Juice.Notifications The /tenants/{tenantId} route, which must match the token’s platform_tenant claim (TenantAccess) The Id (a GUID) No; only “is this application registered for the tenant” The differences cost us:">
+How the request’s tenant is found Key used Checks the tenant exists and is active Juice framework and juice-tenants Finbuckle strategies: base path, header, route, per-tenant OIDC login The Identifier (the tenant’s name in URLs). The gRPC __tenant__ header carries the Identifier too Yes, through the tenant store Pavellis Observability Each deployment serves one fixed tenant (JUICE_PLATFORM_TENANT_ID); the token’s platform_tenant claim must equal it The Id Its own platform_tenants table, provisioned at install Juice.Notifications The /tenants/{tenantId} route, which must match the token’s platform_tenant claim (TenantAccess) The Id (a GUID) No; only “is this application registered for the tenant” The differences cost us:">
     <meta itemprop="datePublished" content="2026-11-24T10:00:00+07:00">
     <meta itemprop="dateModified" content="2026-11-24T10:00:00+07:00">
-    <meta itemprop="wordCount" content="1570">
+    <meta itemprop="wordCount" content="1574">
     <title>Tenant pattern (decision record) :: Juice&#39;s documentation</title>
-    <link href="/images/favicon.svg?1796113933" rel="icon" type="image/svg+xml">
-    <link href="/images/favicon.png?1796113933" rel="icon" type="image/png">
-    <link href="/images/favicon.ico?1796113933" rel="icon" type="image/x-icon" sizes="any">
-    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796113933" rel="stylesheet">
-    <link href="/css/theme.min.css?1796113933" rel="stylesheet">
-    <link href="/css/format-html.min.css?1796113933" rel="stylesheet" id="R-format-style">
-    <link href="/css/auto-complete/auto-complete.min.css?1796113933" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.en.min.js?1796113933" defer></script>
-    <script src="/js/search.min.js?1796113933" defer></script>
+    <link href="/images/favicon.svg?1796869268" rel="icon" type="image/svg+xml">
+    <link href="/images/favicon.png?1796869268" rel="icon" type="image/png">
+    <link href="/images/favicon.ico?1796869268" rel="icon" type="image/x-icon" sizes="any">
+    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796869268" rel="stylesheet">
+    <link href="/css/theme.min.css?1796869268" rel="stylesheet">
+    <link href="/css/format-html.min.css?1796869268" rel="stylesheet" id="R-format-style">
+    <link href="/css/auto-complete/auto-complete.min.css?1796869268" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796869268" defer></script>
+    <script src="/js/search.min.js?1796869268" defer></script>
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -56,7 +56,7 @@ How the request’s tenant is found Key used Checks the tenant exists and is act
       window.relearn.relBaseUri='..\/..\/..';
       window.relearn.absBaseUri='https:\/\/juice.pavellis.com';
       window.relearn.contentLangs=['en'];
-      window.relearn.index_js_url="/searchindex.en.js?1796113933";
+      window.relearn.index_js_url="/searchindex.en.js?1796869268";
       window.relearn.disableAnchorCopy=false;
       window.relearn.disableAnchorScrolling=false;
       window.relearn.disableInlineCopyToClipboard=false;
@@ -171,7 +171,7 @@ How the request’s tenant is found Key used Checks the tenant exists and is act
 <h1 id="tenant-pattern-decision-record">Tenant pattern (decision record)</h1>
 
 <p><strong>Status:</strong> Accepted, 24 November 2026. <strong>Applies to:</strong> the Juice framework (<code>Juice.Extensions.MultiTenant</code>, <code>Juice.EF.MultiTenant</code>),
-juice-tenants (<code>services/multitenant</code>), and every service built on Juice (Juice.Observability, Juice.Notifications, the services under
+juice-tenants (<code>services/multitenant</code>), and every service built on Juice (Pavellis Observability, Juice.Notifications, the services under
 <code>services/</code>).</p>
 <h2 id="context">Context</h2>
 <p>Juice services identify tenants in three different ways today.</p>
@@ -192,7 +192,7 @@ juice-tenants (<code>services/multitenant</code>), and every service built on Ju
           <td>Yes, through the tenant store</td>
       </tr>
       <tr>
-          <td>Juice.Observability</td>
+          <td>Pavellis Observability</td>
           <td>Each deployment serves one fixed tenant (<code>JUICE_PLATFORM_TENANT_ID</code>); the token&rsquo;s <code>platform_tenant</code> claim must equal it</td>
           <td>The Id</td>
           <td>Its own <code>platform_tenants</code> table, provisioned at install</td>
@@ -224,7 +224,7 @@ service-to-service calls (REST and gRPC), and logs and telemetry.</li>
 <li>The <strong>Identifier</strong> (<code>acme</code> in <code>acme.example.com</code> or <code>/acme/...</code>) is for browser URLs and the UI only. It is turned into the Id once, where a
 browser request enters an app, and never sent further.</li>
 <li><strong>The Id never depends on a name</strong> (owner, 24 November 2026): not a hash of the tenant&rsquo;s name, and not a name-based UUID. A tenant known
-only by a name from before this pattern (a Juice.Observability deployment&rsquo;s <code>JUICE_PLATFORM_TENANT_ID</code>, such as <code>local-dev</code>) gets a
+only by a name from before this pattern (a Pavellis Observability deployment&rsquo;s <code>JUICE_PLATFORM_TENANT_ID</code>, such as <code>local-dev</code>) gets a
 random Id like any other, and keeps its old name only where it was already stored.</li>
 </ul>
 <h3 id="2-the-token-says-which-tenant-a-caller-belongs-to">2. The token says which tenant a caller belongs to</h3>
@@ -372,7 +372,7 @@ header for one major version.</li>
 <li>React to the lifecycle events.</li>
 </ul>
 </li>
-<li><strong>Juice.Observability:</strong> keep the single-tenant deployment, using the shared package&rsquo;s fixed-tenant mode for the claim check and the
+<li><strong>Pavellis Observability:</strong> keep the single-tenant deployment, using the shared package&rsquo;s fixed-tenant mode for the claim check and the
 tenant tests.
 <ul>
 <li><strong>Its tenant:</strong> until now a free-form name (<code>JUICE_PLATFORM_TENANT_ID</code>, such as <code>local-dev</code>), stamped on all its telemetry. It is
@@ -480,8 +480,8 @@ replaced by the tenant&rsquo;s Id (owner, 24 November 2026).</li>
 <div id="R-footer"><p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart"></i></a> by <a href="https://gohugo.io/">Hugo</a></p></div>
       </div>
     </aside>
-    <script src="/js/clipboard/clipboard.min.js?1796113933" defer></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796113933" defer></script>
-    <script src="/js/theme.min.js?1796113933" defer></script>
+    <script src="/js/clipboard/clipboard.min.js?1796869268" defer></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796869268" defer></script>
+    <script src="/js/theme.min.js?1796869268" defer></script>
   </body>
 </html>

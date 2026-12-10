@@ -3,7 +3,7 @@
   <channel>
     <title>CI-Ignore :: Juice&#39;s documentation</title>
     <link>https://juice.pavellis.com/core/xunit/ci_ignore/index.html</link>
-    <description>Some special tests require special conditions so we have to ignore them in the CI test. So we can add [IgnoreOnCIFact] or [IgnoreOnCITheory] attribute to specified tests to bypass.&#xA;using Juice.XUnit; public class EFTest { [IgnoreOnCIFact(TestPriority(99)] public async Task Shoud_run_first() { } [IgnoreOnCITheory(TestPriority(98)] [InlineData(&#34;SqlServer&#34;)] [InlineData(&#34;PostgreSQL&#34;)] public async Task Shoud_run_second(string provider) { } }&#xD;The library can be accessed via Nuget:</description>
+    <description>Some special tests require special conditions so we have to ignore them in the CI test. So we can add [IgnoreOnCIFact] or [IgnoreOnCITheory] attribute to specified tests to bypass.&#xA;using Juice.XUnit; public class EFTest { [IgnoreOnCIFact, TestPriority(99)] public async Task Shoud_run_first() { } [IgnoreOnCITheory, TestPriority(98)] [InlineData(&#34;SqlServer&#34;)] [InlineData(&#34;PostgreSQL&#34;)] public async Task Shoud_run_second(string provider) { } }&#xD;The library can be accessed via Nuget:</description>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate></lastBuildDate>

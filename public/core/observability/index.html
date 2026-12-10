@@ -7,44 +7,44 @@
     <meta name="generator" content="Relearn 7.6.1+4407b4364ab6f7477f7671fbd20c0494bade40ee">
     <meta name="description" content="Overview Juice records distributed traces and framework metrics with the standard .NET APIs (System.Diagnostics.ActivitySource and Meter). The core packages do not reference OpenTelemetry: the application host decides whether to collect them, which exporters to use (OTLP, Jaeger, Azure Monitor…) and how to sample.
 One request produces one connected trace, across processes:
-TraceId = 4bf92f3577b34da6a3ce929d0e0e4736POST /orders (ASP.NET Core server span, tagged with the Juice context)└─ mediator PlaceOrder Juice.OpenTelemetry└─ create OrderPlaced outbox save: the context is stored with the message├─ deliver rabbitmq one per delivery attempt, possibly hours later│ └─ send orders RabbitMQ / NATS producer└─ process orders-queue consumer, in another service└─ handle OrderPlacedHandlerThe trace context travels in the standard W3C traceparent / tracestate message headers. It is separate from the MessageContext: x-correlation-id and x-causation-id keep their meaning and are copied onto the spans as tags.">
+TraceId = 4bf92f3577b34da6a3ce929d0e0e4736POST /orders (ASP.NET Core server span, tagged with the Juice context)└─ mediator PlaceOrder Juice.MediatR└─ create OrderPlaced outbox save: the context is stored with the message├─ deliver rabbitmq one per delivery attempt, possibly hours later│ └─ send orders RabbitMQ / NATS producer└─ process orders-queue consumer, in another service└─ handle OrderPlacedHandlerThe trace context travels in the standard W3C traceparent / tracestate message headers. It is separate from the MessageContext: x-correlation-id and x-causation-id keep their meaning and are copied onto the spans as tags.">
     <meta name="author" content="">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Observability (OpenTelemetry) :: Juice&#39;s documentation">
     <meta name="twitter:description" content="Overview Juice records distributed traces and framework metrics with the standard .NET APIs (System.Diagnostics.ActivitySource and Meter). The core packages do not reference OpenTelemetry: the application host decides whether to collect them, which exporters to use (OTLP, Jaeger, Azure Monitor…) and how to sample.
 One request produces one connected trace, across processes:
-TraceId = 4bf92f3577b34da6a3ce929d0e0e4736POST /orders (ASP.NET Core server span, tagged with the Juice context)└─ mediator PlaceOrder Juice.OpenTelemetry└─ create OrderPlaced outbox save: the context is stored with the message├─ deliver rabbitmq one per delivery attempt, possibly hours later│ └─ send orders RabbitMQ / NATS producer└─ process orders-queue consumer, in another service└─ handle OrderPlacedHandlerThe trace context travels in the standard W3C traceparent / tracestate message headers. It is separate from the MessageContext: x-correlation-id and x-causation-id keep their meaning and are copied onto the spans as tags.">
+TraceId = 4bf92f3577b34da6a3ce929d0e0e4736POST /orders (ASP.NET Core server span, tagged with the Juice context)└─ mediator PlaceOrder Juice.MediatR└─ create OrderPlaced outbox save: the context is stored with the message├─ deliver rabbitmq one per delivery attempt, possibly hours later│ └─ send orders RabbitMQ / NATS producer└─ process orders-queue consumer, in another service└─ handle OrderPlacedHandlerThe trace context travels in the standard W3C traceparent / tracestate message headers. It is separate from the MessageContext: x-correlation-id and x-causation-id keep their meaning and are copied onto the spans as tags.">
     <meta property="og:url" content="https://juice.pavellis.com/core/observability/index.html">
     <meta property="og:site_name" content="Juice&#39;s documentation">
     <meta property="og:title" content="Observability (OpenTelemetry) :: Juice&#39;s documentation">
     <meta property="og:description" content="Overview Juice records distributed traces and framework metrics with the standard .NET APIs (System.Diagnostics.ActivitySource and Meter). The core packages do not reference OpenTelemetry: the application host decides whether to collect them, which exporters to use (OTLP, Jaeger, Azure Monitor…) and how to sample.
 One request produces one connected trace, across processes:
-TraceId = 4bf92f3577b34da6a3ce929d0e0e4736POST /orders (ASP.NET Core server span, tagged with the Juice context)└─ mediator PlaceOrder Juice.OpenTelemetry└─ create OrderPlaced outbox save: the context is stored with the message├─ deliver rabbitmq one per delivery attempt, possibly hours later│ └─ send orders RabbitMQ / NATS producer└─ process orders-queue consumer, in another service└─ handle OrderPlacedHandlerThe trace context travels in the standard W3C traceparent / tracestate message headers. It is separate from the MessageContext: x-correlation-id and x-causation-id keep their meaning and are copied onto the spans as tags.">
+TraceId = 4bf92f3577b34da6a3ce929d0e0e4736POST /orders (ASP.NET Core server span, tagged with the Juice context)└─ mediator PlaceOrder Juice.MediatR└─ create OrderPlaced outbox save: the context is stored with the message├─ deliver rabbitmq one per delivery attempt, possibly hours later│ └─ send orders RabbitMQ / NATS producer└─ process orders-queue consumer, in another service└─ handle OrderPlacedHandlerThe trace context travels in the standard W3C traceparent / tracestate message headers. It is separate from the MessageContext: x-correlation-id and x-causation-id keep their meaning and are copied onto the spans as tags.">
     <meta property="og:locale" content="en_us">
     <meta property="og:type" content="website">
     <meta itemprop="name" content="Observability (OpenTelemetry) :: Juice&#39;s documentation">
     <meta itemprop="description" content="Overview Juice records distributed traces and framework metrics with the standard .NET APIs (System.Diagnostics.ActivitySource and Meter). The core packages do not reference OpenTelemetry: the application host decides whether to collect them, which exporters to use (OTLP, Jaeger, Azure Monitor…) and how to sample.
 One request produces one connected trace, across processes:
-TraceId = 4bf92f3577b34da6a3ce929d0e0e4736POST /orders (ASP.NET Core server span, tagged with the Juice context)└─ mediator PlaceOrder Juice.OpenTelemetry└─ create OrderPlaced outbox save: the context is stored with the message├─ deliver rabbitmq one per delivery attempt, possibly hours later│ └─ send orders RabbitMQ / NATS producer└─ process orders-queue consumer, in another service└─ handle OrderPlacedHandlerThe trace context travels in the standard W3C traceparent / tracestate message headers. It is separate from the MessageContext: x-correlation-id and x-causation-id keep their meaning and are copied onto the spans as tags.">
+TraceId = 4bf92f3577b34da6a3ce929d0e0e4736POST /orders (ASP.NET Core server span, tagged with the Juice context)└─ mediator PlaceOrder Juice.MediatR└─ create OrderPlaced outbox save: the context is stored with the message├─ deliver rabbitmq one per delivery attempt, possibly hours later│ └─ send orders RabbitMQ / NATS producer└─ process orders-queue consumer, in another service└─ handle OrderPlacedHandlerThe trace context travels in the standard W3C traceparent / tracestate message headers. It is separate from the MessageContext: x-correlation-id and x-causation-id keep their meaning and are copied onto the spans as tags.">
     <meta itemprop="datePublished" content="2026-10-29T00:00:00+00:00">
     <meta itemprop="dateModified" content="2026-10-29T00:00:00+00:00">
-    <meta itemprop="wordCount" content="1268">
+    <meta itemprop="wordCount" content="1651">
     <title>Observability (OpenTelemetry) :: Juice&#39;s documentation</title>
     <link href="/core/observability/index.xml" rel="alternate" type="application/rss+xml" title="Observability (OpenTelemetry) :: Juice&#39;s documentation">
-    <link href="/images/favicon.svg?1796113933" rel="icon" type="image/svg+xml">
-    <link href="/images/favicon.png?1796113933" rel="icon" type="image/png">
-    <link href="/images/favicon.ico?1796113933" rel="icon" type="image/x-icon" sizes="any">
-    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796113933" rel="stylesheet">
-    <link href="/css/theme.min.css?1796113933" rel="stylesheet">
-    <link href="/css/format-html.min.css?1796113933" rel="stylesheet" id="R-format-style">
-    <link href="/css/auto-complete/auto-complete.min.css?1796113933" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.en.min.js?1796113933" defer></script>
-    <script src="/js/search.min.js?1796113933" defer></script>
+    <link href="/images/favicon.svg?1796869268" rel="icon" type="image/svg+xml">
+    <link href="/images/favicon.png?1796869268" rel="icon" type="image/png">
+    <link href="/images/favicon.ico?1796869268" rel="icon" type="image/x-icon" sizes="any">
+    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796869268" rel="stylesheet">
+    <link href="/css/theme.min.css?1796869268" rel="stylesheet">
+    <link href="/css/format-html.min.css?1796869268" rel="stylesheet" id="R-format-style">
+    <link href="/css/auto-complete/auto-complete.min.css?1796869268" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796869268" defer></script>
+    <script src="/js/search.min.js?1796869268" defer></script>
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -54,7 +54,7 @@ TraceId = 4bf92f3577b34da6a3ce929d0e0e4736POST /orders (ASP.NET Core server spa
       window.relearn.relBaseUri='..\/..';
       window.relearn.absBaseUri='https:\/\/juice.pavellis.com';
       window.relearn.contentLangs=['en'];
-      window.relearn.index_js_url="/searchindex.en.js?1796113933";
+      window.relearn.index_js_url="/searchindex.en.js?1796869268";
       window.relearn.disableAnchorCopy=false;
       window.relearn.disableAnchorScrolling=false;
       window.relearn.disableInlineCopyToClipboard=false;
@@ -124,6 +124,7 @@ TraceId = 4bf92f3577b34da6a3ce929d0e0e4736POST /orders (ASP.NET Core server spa
     <li><a href="#spans">Spans</a></li>
     <li><a href="#metrics">Metrics</a>
       <ul>
+        <li><a href="#polling-workers">Polling workers</a></li>
         <li><a href="#delivery-and-broker-meters">Delivery and broker meters</a></li>
       </ul>
     </li>
@@ -177,7 +178,7 @@ and how to sample.</p>
 <div class="highlight wrap-code" dir="auto"><pre tabindex="0"><code>TraceId = 4bf92f3577b34da6a3ce929d0e0e4736
 
 POST /orders                         (ASP.NET Core server span, tagged with the Juice context)
- └─ mediator PlaceOrder              Juice.OpenTelemetry
+ └─ mediator PlaceOrder              Juice.MediatR
      └─ create OrderPlaced           outbox save: the context is stored with the message
          ├─ deliver rabbitmq         one per delivery attempt, possibly hours later
          │   └─ send orders          RabbitMQ / NATS producer
@@ -208,7 +209,7 @@ It is separate from the <a href="https://juice.pavellis.com/core/messaging/messa
       </tr>
       <tr>
           <td><code>ITimeTracker</code></td>
-          <td>Detailed local timing inside one execution</td>
+          <td>Detailed local timing inside one execution. <code>AddExecutionTimeMeasurement(enabled: true, rootSpans: false)</code> (10.17) starts a scope span only inside a request, so background work records no root trace</td>
       </tr>
       <tr>
           <td>Audit</td>
@@ -276,6 +277,7 @@ or <code>AddMeter(&quot;delivery.metrics&quot;, &quot;infra.rabbitmq.metrics&quo
 </span></span><span style="display:flex;"><span>    options.EnableNotificationInstrumentation = <span style="color:#66d9ef">true</span>;  <span style="color:#75715e">// IMediator.Publish, default</span>
 </span></span><span style="display:flex;"><span>    options.Filter = type =&gt; type != <span style="color:#66d9ef">typeof</span>(GetDashboardQuery); <span style="color:#75715e">// skip a chatty request</span>
 </span></span><span style="display:flex;"><span>});</span></span></code></pre></div>
+<p><code>AddJuiceOpenTelemetry</code> also adds the resource attributes <code>service.instance.id</code> (a Guid per process), <code>process.pid</code> and, under IIS, <code>juice.instance.slot.id</code>. Whatever the host sets itself wins.</p>
 <p>Exporter endpoints and sampling are <strong>not</strong> Juice options: configure them on the OpenTelemetry SDK
 (<code>AlwaysOn</code>, <code>ParentBased</code>, <code>TraceIdRatioBased</code>, tail sampling in a collector&hellip;).</p>
 <hr>
@@ -293,7 +295,7 @@ or <code>AddMeter(&quot;delivery.metrics&quot;, &quot;infra.rabbitmq.metrics&quo
       <tr>
           <td><code>mediator {RequestType}</code></td>
           <td>Internal</td>
-          <td>every mediator request or notification (<code>Juice.OpenTelemetry</code>); outermost behavior, covers idempotency and the transaction</td>
+          <td>every mediator request or notification (<code>Juice.MediatR</code>, opt-in with <code>AddMediatorTelemetry()</code> / <code>AddMediatR(b =&gt; b.AddTelemetry())</code>; <code>AddJuiceOpenTelemetry</code> adds it); outermost behavior, covers idempotency and the transaction</td>
       </tr>
       <tr>
           <td><code>create {MessageType}</code></td>
@@ -344,19 +346,37 @@ span status to <code>Error</code> with an <code>exception</code> event.</p>
           <td><code>juice.mediator.requests</code></td>
           <td>Counter</td>
           <td><code>{request}</code></td>
-          <td><code>juice.operation</code>, <code>juice.mediator.kind</code>, <code>error.type</code></td>
+          <td><code>juice.operation</code>, <code>juice.mediator.kind</code>, <code>juice.outcome</code> (<code>success</code>, <code>failed</code>, <code>error</code>), <code>error.type</code></td>
       </tr>
       <tr>
           <td><code>juice.mediator.errors</code></td>
           <td>Counter</td>
           <td><code>{error}</code></td>
-          <td><code>juice.operation</code>, <code>juice.mediator.kind</code>, <code>error.type</code></td>
+          <td><code>juice.operation</code>, <code>juice.mediator.kind</code>, <code>juice.outcome</code>, <code>error.type</code></td>
       </tr>
       <tr>
           <td><code>juice.mediator.request.duration</code></td>
           <td>Histogram</td>
           <td><code>s</code></td>
-          <td><code>juice.operation</code>, <code>juice.mediator.kind</code>, <code>error.type</code></td>
+          <td><code>juice.operation</code>, <code>juice.mediator.kind</code>, <code>juice.outcome</code>, <code>error.type</code></td>
+      </tr>
+      <tr>
+          <td><code>juice.mediator.identified_commands.received</code> / <code>.duplicated</code> / <code>.processed</code> / <code>.failed</code></td>
+          <td>Counter</td>
+          <td><code>{command}</code></td>
+          <td><code>command</code></td>
+      </tr>
+      <tr>
+          <td><code>juice.mediator.identified_commands.duration</code></td>
+          <td>Histogram</td>
+          <td><code>s</code></td>
+          <td><code>command</code></td>
+      </tr>
+      <tr>
+          <td><code>juice.instance.stopping</code></td>
+          <td>Counter</td>
+          <td></td>
+          <td>none; recorded once when the host starts stopping</td>
       </tr>
       <tr>
           <td><code>juice.messaging.published</code></td>
@@ -392,7 +412,25 @@ span status to <code>Error</code> with an <code>exception</code> event.</p>
           <td><code>juice.outbox.errors</code></td>
           <td>Counter</td>
           <td><code>{error}</code></td>
-          <td><code>juice.publisher</code>, <code>juice.message_type</code>, <code>error.type</code></td>
+          <td><code>juice.publisher</code>, <code>juice.message_type</code>, <code>error.type</code>, <code>juice.delivery.dead_lettered</code> (10.17.0, only <code>true</code>: the last attempt)</td>
+      </tr>
+      <tr>
+          <td><code>juice.outbox.lag</code></td>
+          <td>Histogram</td>
+          <td><code>s</code></td>
+          <td><code>juice.worker</code> (10.17.0)</td>
+      </tr>
+      <tr>
+          <td><code>juice.messaging.poll.cycles</code></td>
+          <td>Counter</td>
+          <td><code>{cycle}</code></td>
+          <td><code>juice.worker</code>, <code>result</code> (<code>empty</code>, <code>work</code>, <code>error</code>), <code>error.type</code> (10.17.0)</td>
+      </tr>
+      <tr>
+          <td><code>juice.messaging.poll.duration</code></td>
+          <td>Histogram</td>
+          <td><code>s</code></td>
+          <td>as <code>poll.cycles</code> (10.17.0)</td>
       </tr>
       <tr>
           <td><code>juice.delivery.attempts</code></td>
@@ -423,6 +461,48 @@ span status to <code>Error</code> with an <code>exception</code> event.</p>
 <p>The <code>juice.delivery.*</code> instruments are the <code>delivery_*</code> ones below under prefixed names, recorded at the same points:
 outbox delivery, <code>local</code> and <code>local-channel</code>, each its own <code>juice.publisher</code>. They differ from <code>juice.outbox.*</code>, which
 count outbox deliveries only, not the local channel&rsquo;s in-process dispatch.</p>
+<h3 id="polling-workers">Polling workers</h3>
+<p>An idle poll is not a trace: it is measured. The outbox workers (one per publisher and intent) run their fetch through
+<code>Polling.PollAsync</code> (10.17.0), which records <code>juice.messaging.poll.cycles</code> and <code>.duration</code> by <code>juice.worker</code>
+(<code>{DbContext}/{publisher}/{intent}</code>, for example <code>ContentDbContext/rabbitmq/send-pending</code>) and <code>result</code>. A failed poll is one
+error span <code>poll {worker}</code>; a cancelled poll records nothing.</p>
+<p><code>juice.outbox.lag</code> is the age of the oldest delivery of each batch that found work, so an idle worker reports nothing. It
+counts from creation, so it includes retry backoff and deferral: tell the intents apart by <code>juice.worker</code>. A stuck worker
+shows as <code>poll.cycles{result=error}</code>.</p>
+<p>Your own polling loop can use the same method:</p>
+<div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cs" data-lang="cs"><span style="display:flex;"><span><span style="color:#66d9ef">var</span> batch = <span style="color:#66d9ef">await</span> Polling.PollAsync(<span style="color:#e6db74">&#34;billing/outbox-sweep&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">async</span> ct =&gt; <span style="color:#66d9ef">await</span> db.Invoices.Where(i =&gt; i.Pending).Take(<span style="color:#ae81ff">50</span>).ToListAsync(ct),   <span style="color:#75715e">// materialize inside the fetch</span>
+</span></span><span style="display:flex;"><span>    batch =&gt; batch.Count &gt; <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>    stoppingToken);
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// process the batch here, outside PollAsync, so its spans keep their own traces</span></span></span></code></pre></div>
+<p>Outside an activity, the fetch runs under an unrecorded one, so its database spans do not become a root trace per poll.
+What happens to them depends on the sampler:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Sampler</th>
+          <th>Database spans of an idle poll</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>ParentBased</code> (the OpenTelemetry SDK default)</td>
+          <td>dropped</td>
+      </tr>
+      <tr>
+          <td><code>AlwaysOn</code>, not parent-based</td>
+          <td>recorded as before, with a parent that is never exported (they show as orphan spans): the volume is unchanged</td>
+      </tr>
+      <tr>
+          <td><code>TraceIdRatioBased</code>, not parent-based</td>
+          <td>the same ratio as before</td>
+      </tr>
+  </tbody>
+</table>
+<p>Inside a request or any recorded activity nothing changes: the fetch runs under it.</p>
+<p>A delivery whose last attempt failed (no retry left, or abandoned) adds the span event <code>juice.delivery.dead_lettered</code> to its
+<code>deliver</code> span and the attribute of the same name to <code>juice.outbox.errors</code>: per-series dashboards see one new series, sums
+are unchanged.</p>
 <h3 id="delivery-and-broker-meters">Delivery and broker meters</h3>
 <p>The earlier meters are still recorded for existing dashboards. They are collected only when the host adds them:
 <code>AddJuiceDeliveryMetrics()</code> (10.8) adds all three. A meter whose package is not installed records nothing.</p>
@@ -496,7 +576,7 @@ count outbox deliveries only, not the local channel&rsquo;s in-process dispatch.
       </tr>
       <tr>
           <td><code>delivery.metrics</code></td>
-          <td><code>identified_commands_received</code> / <code>_duplicated</code> / <code>_processed</code> / <code>_failed</code></td>
+          <td><code>identified_commands_received</code> / <code>_duplicated</code> / <code>_processed</code> / <code>_failed</code> (obsolete, use <code>juice.mediator.identified_commands.*</code>)</td>
           <td>Counter</td>
           <td></td>
           <td><code>command</code></td>
@@ -504,7 +584,7 @@ count outbox deliveries only, not the local channel&rsquo;s in-process dispatch.
       </tr>
       <tr>
           <td><code>delivery.metrics</code></td>
-          <td><code>identified_commands_latency_ms</code></td>
+          <td><code>identified_commands_latency_ms</code> (obsolete, use <code>juice.mediator.identified_commands.duration</code>)</td>
           <td>Histogram</td>
           <td><code>ms</code></td>
           <td><code>command</code></td>
@@ -704,8 +784,8 @@ with <code>AddSource(&quot;Juice&quot;)</code> / <code>AddMeter(&quot;Juice&quot
 <div id="R-footer"><p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart"></i></a> by <a href="https://gohugo.io/">Hugo</a></p></div>
       </div>
     </aside>
-    <script src="/js/clipboard/clipboard.min.js?1796113933" defer></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796113933" defer></script>
-    <script src="/js/theme.min.js?1796113933" defer></script>
+    <script src="/js/clipboard/clipboard.min.js?1796869268" defer></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796869268" defer></script>
+    <script src="/js/theme.min.js?1796869268" defer></script>
   </body>
 </html>

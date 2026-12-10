@@ -6,45 +6,45 @@
     <meta name="generator" content="Hugo 0.144.0">
     <meta name="generator" content="Relearn 7.6.1+4407b4364ab6f7477f7671fbd20c0494bade40ee">
     <meta name="description" content="MultiTenant This core feature is useful to verify other core features that we have built because it is developed as a microservice. It’s integrated with Finbuckle to identity the tenant. We provide multiple choices for tenant data store:
-File store EFCore store gRPC store We also provide the gRPC API to manage tenant information and tenant settings, so MultiTenant itself is a service with the full implementation of:
-MultiTenant DBContext UnitOfWork pattern Audit gRPC API DDD/CQRS and Domain Events pattern Integration with event bus Per-tenant configuration/options xUnit helper To use multi-tenant, we must register services with Tenant type">
+File store EFCore store gRPC store Since 10.15.0 there is also a lighter tenant pattern (AddJuiceTenancy) for services that do not need the tenant service.
+We also provide the gRPC API to manage tenant information and tenant settings, so MultiTenant itself is a service with the full implementation of:">
     <meta name="author" content="">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Multi-tenant :: Juice&#39;s documentation">
     <meta name="twitter:description" content="MultiTenant This core feature is useful to verify other core features that we have built because it is developed as a microservice. It’s integrated with Finbuckle to identity the tenant. We provide multiple choices for tenant data store:
-File store EFCore store gRPC store We also provide the gRPC API to manage tenant information and tenant settings, so MultiTenant itself is a service with the full implementation of:
-MultiTenant DBContext UnitOfWork pattern Audit gRPC API DDD/CQRS and Domain Events pattern Integration with event bus Per-tenant configuration/options xUnit helper To use multi-tenant, we must register services with Tenant type">
+File store EFCore store gRPC store Since 10.15.0 there is also a lighter tenant pattern (AddJuiceTenancy) for services that do not need the tenant service.
+We also provide the gRPC API to manage tenant information and tenant settings, so MultiTenant itself is a service with the full implementation of:">
     <meta property="og:url" content="https://juice.pavellis.com/core/multitenant/index.html">
     <meta property="og:site_name" content="Juice&#39;s documentation">
     <meta property="og:title" content="Multi-tenant :: Juice&#39;s documentation">
     <meta property="og:description" content="MultiTenant This core feature is useful to verify other core features that we have built because it is developed as a microservice. It’s integrated with Finbuckle to identity the tenant. We provide multiple choices for tenant data store:
-File store EFCore store gRPC store We also provide the gRPC API to manage tenant information and tenant settings, so MultiTenant itself is a service with the full implementation of:
-MultiTenant DBContext UnitOfWork pattern Audit gRPC API DDD/CQRS and Domain Events pattern Integration with event bus Per-tenant configuration/options xUnit helper To use multi-tenant, we must register services with Tenant type">
+File store EFCore store gRPC store Since 10.15.0 there is also a lighter tenant pattern (AddJuiceTenancy) for services that do not need the tenant service.
+We also provide the gRPC API to manage tenant information and tenant settings, so MultiTenant itself is a service with the full implementation of:">
     <meta property="og:locale" content="en_us">
     <meta property="og:type" content="website">
     <meta itemprop="name" content="Multi-tenant :: Juice&#39;s documentation">
     <meta itemprop="description" content="MultiTenant This core feature is useful to verify other core features that we have built because it is developed as a microservice. It’s integrated with Finbuckle to identity the tenant. We provide multiple choices for tenant data store:
-File store EFCore store gRPC store We also provide the gRPC API to manage tenant information and tenant settings, so MultiTenant itself is a service with the full implementation of:
-MultiTenant DBContext UnitOfWork pattern Audit gRPC API DDD/CQRS and Domain Events pattern Integration with event bus Per-tenant configuration/options xUnit helper To use multi-tenant, we must register services with Tenant type">
+File store EFCore store gRPC store Since 10.15.0 there is also a lighter tenant pattern (AddJuiceTenancy) for services that do not need the tenant service.
+We also provide the gRPC API to manage tenant information and tenant settings, so MultiTenant itself is a service with the full implementation of:">
     <meta itemprop="datePublished" content="2023-04-03T20:24:21+07:00">
     <meta itemprop="dateModified" content="2023-04-03T20:24:21+07:00">
-    <meta itemprop="wordCount" content="514">
+    <meta itemprop="wordCount" content="579">
     <title>Multi-tenant :: Juice&#39;s documentation</title>
     <link href="/core/multitenant/index.xml" rel="alternate" type="application/rss+xml" title="Multi-tenant :: Juice&#39;s documentation">
-    <link href="/images/favicon.svg?1796113933" rel="icon" type="image/svg+xml">
-    <link href="/images/favicon.png?1796113933" rel="icon" type="image/png">
-    <link href="/images/favicon.ico?1796113933" rel="icon" type="image/x-icon" sizes="any">
-    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796113933" rel="stylesheet">
-    <link href="/css/theme.min.css?1796113933" rel="stylesheet">
-    <link href="/css/format-html.min.css?1796113933" rel="stylesheet" id="R-format-style">
-    <link href="/css/auto-complete/auto-complete.min.css?1796113933" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.en.min.js?1796113933" defer></script>
-    <script src="/js/search.min.js?1796113933" defer></script>
+    <link href="/images/favicon.svg?1796869268" rel="icon" type="image/svg+xml">
+    <link href="/images/favicon.png?1796869268" rel="icon" type="image/png">
+    <link href="/images/favicon.ico?1796869268" rel="icon" type="image/x-icon" sizes="any">
+    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796869268" rel="stylesheet">
+    <link href="/css/theme.min.css?1796869268" rel="stylesheet">
+    <link href="/css/format-html.min.css?1796869268" rel="stylesheet" id="R-format-style">
+    <link href="/css/auto-complete/auto-complete.min.css?1796869268" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796869268" defer></script>
+    <script src="/js/search.min.js?1796869268" defer></script>
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -54,7 +54,7 @@ MultiTenant DBContext UnitOfWork pattern Audit gRPC API DDD/CQRS and Domain Even
       window.relearn.relBaseUri='..\/..';
       window.relearn.absBaseUri='https:\/\/juice.pavellis.com';
       window.relearn.contentLangs=['en'];
-      window.relearn.index_js_url="/searchindex.en.js?1796113933";
+      window.relearn.index_js_url="/searchindex.en.js?1796869268";
       window.relearn.disableAnchorCopy=false;
       window.relearn.disableAnchorScrolling=false;
       window.relearn.disableInlineCopyToClipboard=false;
@@ -167,6 +167,7 @@ It&rsquo;s integrated with <a href="https://www.finbuckle.com/MultiTenant" rel="
 <li>EFCore store</li>
 <li>gRPC store</li>
 </ul>
+<p>Since 10.15.0 there is also a lighter <a href="https://juice.pavellis.com/core/multitenant/tenant-pattern/">tenant pattern</a> (<code>AddJuiceTenancy</code>) for services that do not need the tenant service.</p>
 <p>We also provide the gRPC API to manage tenant information and tenant settings, so MultiTenant itself is a service with the full implementation of:</p>
 <ul>
 <li>MultiTenant DBContext</li>
@@ -194,7 +195,7 @@ It&rsquo;s integrated with <a href="https://www.finbuckle.com/MultiTenant" rel="
 </ol>
 <p>So we will register services for tenant host inside tenant microservice.</p>
 <div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;display:grid;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span>    ...
-</span></span><span style="display:flex; background-color:#3c3d38"><span>    <span style="color:#66d9ef">using</span> Juice.MultiTenant.Api.DependencyInjection;
+</span></span><span style="display:flex; background-color:#3c3d38"><span>    <span style="color:#66d9ef">using</span> Juice.MultiTenant.Api;
 </span></span><span style="display:flex;"><span>    ...
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    tenantBuilder.ConfigureTenantHost(builder.Configuration, options =&gt;
@@ -205,7 +206,7 @@ It&rsquo;s integrated with <a href="https://www.finbuckle.com/MultiTenant" rel="
 </span></span><span style="display:flex;"><span>        });</span></span></code></pre></div>
 <p>Then register services for tenant client inside other microservices.</p>
 <div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;display:grid;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span>    ...
-</span></span><span style="display:flex; background-color:#3c3d38"><span>    <span style="color:#66d9ef">using</span> Juice.MultiTenant.Grpc.Finbuckle.DependencyInjection;
+</span></span><span style="display:flex; background-color:#3c3d38"><span>    <span style="color:#66d9ef">using</span> Juice.MultiTenant.Grpc;
 </span></span><span style="display:flex;"><span>    ...
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    tenantBuilder.ConfigureTenantClient(builder.Configuration, builder.Environment.EnvironmentName);</span></span></code></pre></div>
@@ -216,7 +217,7 @@ It&rsquo;s integrated with <a href="https://www.finbuckle.com/MultiTenant" rel="
 <li>Default EF store build</li>
 </ul>
 <div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;display:grid;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span>    ...
-</span></span><span style="display:flex; background-color:#3c3d38"><span>    <span style="color:#66d9ef">using</span> Juice.MultiTenant.EF.DependencyInjection;
+</span></span><span style="display:flex; background-color:#3c3d38"><span>    <span style="color:#66d9ef">using</span> Microsoft.Extensions.DependencyInjection;
 </span></span><span style="display:flex;"><span>    ...
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    tenantBuilder.ConfigureTenantEFDirectly(builder.Configuration, options =&gt;
@@ -229,22 +230,24 @@ It&rsquo;s integrated with <a href="https://www.finbuckle.com/MultiTenant" rel="
 <li>Or manually build tenant service with multiple store options.</li>
 </ul>
 <div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;display:grid;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span>    ...
-</span></span><span style="display:flex; background-color:#3c3d38"><span>    <span style="color:#66d9ef">using</span> Juice.MultiTenant.Finbuckle.DependencyInjection;
+</span></span><span style="display:flex; background-color:#3c3d38"><span>    <span style="color:#66d9ef">using</span> Juice.MultiTenant.Grpc;
 </span></span><span style="display:flex;"><span>    ...
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex; background-color:#3c3d38"><span>    tenantBuilder.JuiceIntegration()
-</span></span><span style="display:flex; background-color:#3c3d38"><span>        .WithGprcStore(tenantGrpcEndpoint)
-</span></span><span style="display:flex; background-color:#3c3d38"><span>        .WithDistributedCacheStore()
+</span></span><span style="display:flex; background-color:#3c3d38"><span>    tenantBuilder
+</span></span><span style="display:flex; background-color:#3c3d38"><span>        .WithGprcStore(grpc =&gt; grpc.ConfigureHttpClient(client =&gt;
+</span></span><span style="display:flex; background-color:#3c3d38"><span>            client.BaseAddress = <span style="color:#66d9ef">new</span> Uri(tenantGrpcEndpoint)))
+</span></span><span style="display:flex;"><span>        .WithDistributedCacheStore()
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">// .WithEFStore(...)</span>
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">// you can add many stores at the same time</span>
 </span></span><span style="display:flex;"><span>        ;</span></span></code></pre></div>
 <h4 id="per-tenant-authentication">Per-tenant Authentication</h4>
 <p>We provide a custom <em>WithPerTenantAuthenticationConventions</em> extension beside the original <em>WithPerTenantAuthenticationConventions</em> from Finbuckle.
-It allows you to handle cross-tenant authorization yourself.</p>
-<div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cs" data-lang="cs"><span style="display:flex;"><span><span style="color:#66d9ef">using</span> Juice.MultiTenant.AspNetCore;
+It allows you to handle cross-tenant authorization yourself. The tenant type must implement <em>IDynamic</em> (like <em>TenantInfo</em>), the <em>configOidc</em> parameter is required (pass <code>null</code> to skip it) and the extension lives in the <code>Finbuckle.MultiTenant</code> namespace.</p>
+<div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cs" data-lang="cs"><span style="display:flex;"><span><span style="color:#66d9ef">using</span> Finbuckle.MultiTenant;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">using</span> Juice.Extensions.MultiTenant;
 </span></span><span style="display:flex;"><span>...
 </span></span><span style="display:flex;"><span> services
-</span></span><span style="display:flex;"><span>    .AddMultiTenant()
+</span></span><span style="display:flex;"><span>    .AddMultiTenant&lt;TenantInfo&gt;()
 </span></span><span style="display:flex;"><span>    .WithBasePathStrategy(options =&gt; options.RebaseAspNetCorePathBase = <span style="color:#66d9ef">true</span>)
 </span></span><span style="display:flex;"><span>    .ConfigureTenantEFDirectly(configuration, options =&gt;
 </span></span><span style="display:flex;"><span>    {
@@ -252,7 +255,7 @@ It allows you to handle cross-tenant authorization yourself.</p>
 </span></span><span style="display:flex;"><span>        options.ConnectionName = <span style="color:#e6db74">&#34;TenantDbConnection&#34;</span>;
 </span></span><span style="display:flex;"><span>        options.Schema = <span style="color:#e6db74">&#34;App&#34;</span>;
 </span></span><span style="display:flex;"><span>    }, environment.EnvironmentName)
-</span></span><span style="display:flex;"><span>    .WithPerTenantOptions&lt;OpenIdConnectOptions&gt;((options, tc) =&gt;
+</span></span><span style="display:flex;"><span>    .ConfigureAllPerTenant&lt;OpenIdConnectOptions, TenantInfo&gt;((options, tc) =&gt;
 </span></span><span style="display:flex;"><span>    {
 </span></span><span style="display:flex;"><span>        options.Authority = authority + <span style="color:#e6db74">$&#34;/{tc.Identifier}&#34;</span>;
 </span></span><span style="display:flex;"><span>    })
@@ -260,13 +263,15 @@ It allows you to handle cross-tenant authorization yourself.</p>
 </span></span><span style="display:flex;"><span>    .WithPerTenantAuthenticationConventions(crossTenantAuthorize: (authTenant, currentTenant, principal) =&gt;
 </span></span><span style="display:flex;"><span>        authTenant == <span style="color:#66d9ef">null</span> <span style="color:#75715e">// root tenant</span>
 </span></span><span style="display:flex;"><span>        &amp;&amp; (principal?.Identity?.IsAuthenticated ?? <span style="color:#66d9ef">false</span>) <span style="color:#75715e">// authenticated</span>
-</span></span><span style="display:flex;"><span>        &amp;&amp; principal.IsInRole(<span style="color:#e6db74">&#34;admin&#34;</span>))
+</span></span><span style="display:flex;"><span>        &amp;&amp; principal.IsInRole(<span style="color:#e6db74">&#34;admin&#34;</span>),
+</span></span><span style="display:flex;"><span>        configOidc: <span style="color:#66d9ef">null</span>)
 </span></span><span style="display:flex;"><span>    .WithRemoteAuthenticationCallbackStrategy()
 </span></span><span style="display:flex;"><span>    ;</span></span></code></pre></div>
 <p>The library can be accessed via Nuget and npmjs:</p>
 <ul>
 <li><a href="https://www.nuget.org/packages/Juice.MultiTenant" rel="external" target="_blank">Juice.MultiTenant</a></li>
-<li><a href="https://www.nuget.org/packages/Juice.MultiTenant.AspNetCore" rel="external" target="_blank">Juice.MultiTenant.AspNetCore</a></li>
+<li><a href="https://www.nuget.org/packages/Juice.Extensions.MultiTenant.AspNetCore" rel="external" target="_blank">Juice.Extensions.MultiTenant.AspNetCore</a> (per-tenant authentication conventions)</li>
+<li><a href="https://www.nuget.org/packages/Juice.MultiTenant.AspNetCore" rel="external" target="_blank">Juice.MultiTenant.AspNetCore</a> (the <a href="https://juice.pavellis.com/core/multitenant/tenant-pattern/">tenant pattern</a>, <code>AddJuiceTenancy</code>)</li>
 <li><a href="https://www.nuget.org/packages/Juice.MultiTenant.EF" rel="external" target="_blank">Juice.MultiTenant.EF</a></li>
 <li><a href="https://www.nuget.org/packages/Juice.MultiTenant.EF.SqlServer" rel="external" target="_blank">Juice.MultiTenant.EF.SqlServer</a></li>
 <li><a href="https://www.nuget.org/packages/Juice.MultiTenant.EF.PostgreSQL" rel="external" target="_blank">Juice.MultiTenant.EF.PostgreSQL</a></li>
@@ -276,7 +281,7 @@ It allows you to handle cross-tenant authorization yourself.</p>
 <li><a href="https://www.npmjs.com/package/@juice-js/tenants" rel="external" target="_blank">@juice-js/tenants</a></li>
 </ul>
 <h3 id="multitenant-dbcontext">MultiTenant DBContext</h3>
-<p>Please follow up on <a href="https://www.finbuckle.com/MultiTenant/Docs/v6.10.0/EFCore" rel="external" target="_blank">Data Isolation with Entity Framework Core</a> to understand this section.</p>
+<p>Please follow up on <a href="https://www.finbuckle.com/MultiTenant/Docs/EFCore" rel="external" target="_blank">Data Isolation with Entity Framework Core</a> to understand this section.</p>
 <p>We usually have two options for storing per-tenant application data:</p>
 <ul>
 <li>Separate DB with different DB connection strings, it can be done by per-tenant setting</li>
@@ -414,8 +419,8 @@ So we provide a <strong>MultiTenantDbContext</strong> abstraction class that imp
 <div id="R-footer"><p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart"></i></a> by <a href="https://gohugo.io/">Hugo</a></p></div>
       </div>
     </aside>
-    <script src="/js/clipboard/clipboard.min.js?1796113933" defer></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796113933" defer></script>
-    <script src="/js/theme.min.js?1796113933" defer></script>
+    <script src="/js/clipboard/clipboard.min.js?1796869268" defer></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796869268" defer></script>
+    <script src="/js/theme.min.js?1796869268" defer></script>
   </body>
 </html>

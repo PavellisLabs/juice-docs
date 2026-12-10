@@ -24,23 +24,23 @@ Purposes Provides a web API for large file uploads and a javascript library to w
 Purposes Provides a web API for large file uploads and a javascript library to working on web client Resumeable upload process Easily integrated with MAM system Multiple file transfer protocols on the backend Multiple storages on the same backend Concept File storage sequence diagram IStorageResolver This service will resolves Storage according to its identity (it is storage’s web endpoint by default).">
     <meta itemprop="datePublished" content="2023-03-31T10:58:47+07:00">
     <meta itemprop="dateModified" content="2023-03-31T10:58:47+07:00">
-    <meta itemprop="wordCount" content="775">
+    <meta itemprop="wordCount" content="805">
     <title>File storage :: Juice&#39;s documentation</title>
     <link href="/other_services/file_storage/index.xml" rel="alternate" type="application/rss+xml" title="File storage :: Juice&#39;s documentation">
-    <link href="/images/favicon.svg?1796113933" rel="icon" type="image/svg+xml">
-    <link href="/images/favicon.png?1796113933" rel="icon" type="image/png">
-    <link href="/images/favicon.ico?1796113933" rel="icon" type="image/x-icon" sizes="any">
-    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796113933" rel="stylesheet">
-    <link href="/css/theme.min.css?1796113933" rel="stylesheet">
-    <link href="/css/format-html.min.css?1796113933" rel="stylesheet" id="R-format-style">
-    <link href="/css/auto-complete/auto-complete.min.css?1796113933" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.en.min.js?1796113933" defer></script>
-    <script src="/js/search.min.js?1796113933" defer></script>
+    <link href="/images/favicon.svg?1796869268" rel="icon" type="image/svg+xml">
+    <link href="/images/favicon.png?1796869268" rel="icon" type="image/png">
+    <link href="/images/favicon.ico?1796869268" rel="icon" type="image/x-icon" sizes="any">
+    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796869268" rel="stylesheet">
+    <link href="/css/theme.min.css?1796869268" rel="stylesheet">
+    <link href="/css/format-html.min.css?1796869268" rel="stylesheet" id="R-format-style">
+    <link href="/css/auto-complete/auto-complete.min.css?1796869268" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796869268" defer></script>
+    <script src="/js/search.min.js?1796869268" defer></script>
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -50,7 +50,7 @@ Purposes Provides a web API for large file uploads and a javascript library to w
       window.relearn.relBaseUri='..\/..';
       window.relearn.absBaseUri='https:\/\/juice.pavellis.com';
       window.relearn.contentLangs=['en'];
-      window.relearn.index_js_url="/searchindex.en.js?1796113933";
+      window.relearn.index_js_url="/searchindex.en.js?1796869268";
       window.relearn.disableAnchorCopy=false;
       window.relearn.disableAnchorScrolling=false;
       window.relearn.disableInlineCopyToClipboard=false;
@@ -212,7 +212,6 @@ Purposes Provides a web API for large file uploads and a javascript library to w
 </span></span><span style="display:flex;"><span>app.UseStorage(options =&gt;
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    options.Endpoints = <span style="color:#66d9ef">new</span> <span style="color:#66d9ef">string</span>[] { <span style="color:#e6db74">&#34;/storage&#34;</span>, <span style="color:#e6db74">&#34;/storage1&#34;</span> };
-</span></span><span style="display:flex;"><span>    options.SupportDownloadByPath = <span style="color:#66d9ef">true</span>;
 </span></span><span style="display:flex;"><span>});
 </span></span><span style="display:flex;"><span>app.Run();</span></span></code></pre></div>
 <h4 id="configuration">Configuration</h4>
@@ -271,8 +270,9 @@ Purposes Provides a web API for large file uploads and a javascript library to w
 <p>We can configure <em>StorageMiddlewareOptions</em> directly using configure action.</p>
 <ul>
 <li><em>Endpoints</em>: web path matches the storage identity</li>
-<li><em>SupportDownloadByPath</em>: if enabled, clients can download the file if the correct file path is provided</li>
+<li><em>RewritePath</em>: rewrite the request path to the part after the matched endpoint</li>
 </ul>
+<p>Download by path is not a middleware option: set <em>IsSupportDownloadByPath</em> on <em>DownloadOptions</em> (if enabled, clients can download the file if the correct file path is provided), using a configuration section or the configure action of <em>AddDefaultDownloadManager<!-- raw HTML omitted -->()</em>.</p>
 <ol start="4">
 <li>
 <h5 id="upload-options">Upload Options</h5>
@@ -331,7 +331,7 @@ Purposes Provides a web API for large file uploads and a javascript library to w
 <li><strong>When the client reports completion</strong>: check the file with <em>ExistsAsync</em> / <em>FileSizeAsync</em>, then record it and publish your events.</li>
 </ol>
 <p>Downloads work the same way with <em>GetDownloadUrlAsync</em>. On Azure, signed urls need the storage account key as the endpoint credential.</p>
-<p>The sample source code is available on <a href="https://github.com/PavellisLabs/Juice/tree/master/services/storage/src/Juice.Storage.App" rel="external" target="_blank">github</a>.</p>
+<p>The sample source code is available on <a href="https://github.com/PavellisLabs/Juice.Storage/" rel="external" target="_blank">github</a>.</p>
 <p>The library can be accessed via Nuget and npmjs:</p>
 <ul>
 <li><a href="https://www.nuget.org/packages/Juice.Storage" rel="external" target="_blank">Juice.Storage</a></li>
@@ -419,8 +419,8 @@ Purposes Provides a web API for large file uploads and a javascript library to w
 <div id="R-footer"><p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart"></i></a> by <a href="https://gohugo.io/">Hugo</a></p></div>
       </div>
     </aside>
-    <script src="/js/clipboard/clipboard.min.js?1796113933" defer></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796113933" defer></script>
-    <script src="/js/theme.min.js?1796113933" defer></script>
+    <script src="/js/clipboard/clipboard.min.js?1796869268" defer></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796869268" defer></script>
+    <script src="/js/theme.min.js?1796869268" defer></script>
   </body>
 </html>

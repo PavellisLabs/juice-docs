@@ -20,7 +20,7 @@
       <link>https://juice.pavellis.com/other_services/logging/breaking/index.html</link>
       <pubDate>Mon, 03 Apr 2023 20:23:30 +0700</pubDate>
       <guid>https://juice.pavellis.com/other_services/logging/breaking/index.html</guid>
-      <description>Quick access Moved file logging provider Default service name Moved file logging provider The FileLoggerProvider is not included in Juice.BgService.ServiceBase but moved to new Juice.Extensions.Logging.File package.&#xA;Default service name The default service name has been changed from Default to General, but it can be configured using the GeneralName option.&#xA;Change the scope property name JobId changed to TraceId JobDescription changed to Operation JobState changed to OprationState</description>
+      <description>Quick access Moved file logging provider Default service name Moved file logging provider The FileLoggerProvider is not included in Juice.BgService.ServiceBase but moved to new Juice.Extensions.Logging.File package.&#xA;Default service name The default service name has been changed from Default to General, but it can be configured using the GeneralName option.&#xA;Change the scope property name JobId changed to TraceId JobDescription changed to Operation JobState changed to OperationState</description>
     </item>
     <item>
       <title>Logging</title>

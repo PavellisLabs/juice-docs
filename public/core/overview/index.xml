@@ -3,7 +3,7 @@
   <channel>
     <title>Overview :: Juice&#39;s documentation</title>
     <link>https://juice.pavellis.com/core/overview/index.html</link>
-    <description>In this chapter, we will look at common components and extensions:&#xA;Logging Options Configuration Swagger MediatR Event bus Integration service Multi-tenant Audit XUnit Modular We implemented these extensions and services to resolved common problems that were specified in Application models section. To achieve more value out of this document, please go through .NET Microservices: Architecture for Containerized .NET Applications.&#xA;NOTE: Juice is currently in beta, so you must select the Include prerelease checkbox in the Nuget packages window to browse its packages.</description>
+    <description>In this chapter, we will look at common components and extensions:&#xA;Logging Options Configuration Swagger Mediator Event bus Integration service Multi-tenant Audit XUnit Modular We implemented these extensions and services to resolved common problems that were specified in Application models section. To achieve more value out of this document, please go through .NET Microservices: Architecture for Containerized .NET Applications.&#xA;NOTE: Stable Juice 10.x versions are published on Nuget. Select the Include prerelease checkbox in the Nuget packages window to also browse the alpha builds.</description>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate></lastBuildDate>
