@@ -6,7 +6,7 @@ weight: 20
 ---
 
 **Status:** Accepted, 24 November 2026. **Applies to:** the Juice framework (`Juice.Extensions.MultiTenant`, `Juice.EF.MultiTenant`),
-juice-tenants (`services/multitenant`), and every service built on Juice (Juice.Observability, Juice.Notifications, the services under
+juice-tenants (`services/multitenant`), and every service built on Juice (Pavellis Observability, Juice.Notifications, the services under
 `services/`).
 
 ## Context
@@ -16,7 +16,7 @@ Juice services identify tenants in three different ways today.
 | | How the request's tenant is found | Key used | Checks the tenant exists and is active |
 |---|---|---|---|
 | Juice framework and juice-tenants | Finbuckle strategies: base path, header, route, per-tenant OIDC login | The **Identifier** (the tenant's name in URLs). The gRPC `__tenant__` header carries the Identifier too | Yes, through the tenant store |
-| Juice.Observability | Each deployment serves one fixed tenant (`JUICE_PLATFORM_TENANT_ID`); the token's `platform_tenant` claim must equal it | The Id | Its own `platform_tenants` table, provisioned at install |
+| Pavellis Observability | Each deployment serves one fixed tenant (`JUICE_PLATFORM_TENANT_ID`); the token's `platform_tenant` claim must equal it | The Id | Its own `platform_tenants` table, provisioned at install |
 | Juice.Notifications | The `/tenants/{tenantId}` route, which must match the token's `platform_tenant` claim (`TenantAccess`) | The Id (a GUID) | No; only "is this application registered for the tenant" |
 
 The differences cost us:
@@ -39,7 +39,7 @@ The differences cost us:
 - The **Identifier** (`acme` in `acme.example.com` or `/acme/...`) is for browser URLs and the UI only. It is turned into the Id once, where a
   browser request enters an app, and never sent further.
 - **The Id never depends on a name** (owner, 24 November 2026): not a hash of the tenant's name, and not a name-based UUID. A tenant known
-  only by a name from before this pattern (a Juice.Observability deployment's `JUICE_PLATFORM_TENANT_ID`, such as `local-dev`) gets a
+  only by a name from before this pattern (a Pavellis Observability deployment's `JUICE_PLATFORM_TENANT_ID`, such as `local-dev`) gets a
   random Id like any other, and keeps its old name only where it was already stored.
 
 ### 2. The token says which tenant a caller belongs to
@@ -147,7 +147,7 @@ juice-tenants' gRPC store plugs into it. It holds:
    - Replace `TenantAccess` with the shared `ITenantAccess`. Its rules already match section 3.
    - Add the tenant-status check (403 `tenant_inactive`), and skip deliveries for inactive tenants.
    - React to the lifecycle events.
-4. **Juice.Observability:** keep the single-tenant deployment, using the shared package's fixed-tenant mode for the claim check and the
+4. **Pavellis Observability:** keep the single-tenant deployment, using the shared package's fixed-tenant mode for the claim check and the
    tenant tests.
    - **Its tenant:** until now a free-form name (`JUICE_PLATFORM_TENANT_ID`, such as `local-dev`), stamped on all its telemetry. It is
      replaced by the tenant's Id (owner, 24 November 2026).

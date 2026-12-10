@@ -12,6 +12,8 @@ It's integrated with [Finbuckle](https://www.finbuckle.com/MultiTenant) to ident
 - EFCore store
 - gRPC store
 
+Since 10.15.0 there is also a lighter [tenant pattern]({{< ref "core/multitenant/tenant-pattern.md" >}}) (`AddJuiceTenancy`) for services that do not need the tenant service.
+
 We also provide the gRPC API to manage tenant information and tenant settings, so MultiTenant itself is a service with the full implementation of:
 - MultiTenant DBContext
 - UnitOfWork pattern
@@ -43,7 +45,7 @@ So we will register services for tenant host inside tenant microservice.
 
 ```csharp {linenos=false,hl_lines=[2],linenostart=1}
     ...
-    using Juice.MultiTenant.Api.DependencyInjection;
+    using Juice.MultiTenant.Api;
     ...
 
     tenantBuilder.ConfigureTenantHost(builder.Configuration, options =>
@@ -58,7 +60,7 @@ Then register services for tenant client inside other microservices.
 
 ```csharp {linenos=false,hl_lines=[2],linenostart=1}
     ...
-    using Juice.MultiTenant.Grpc.Finbuckle.DependencyInjection;
+    using Juice.MultiTenant.Grpc;
     ...
 
     tenantBuilder.ConfigureTenantClient(builder.Configuration, builder.Environment.EnvironmentName);
@@ -70,7 +72,7 @@ Then register services for tenant client inside other microservices.
 
 ```csharp {linenos=false,hl_lines=[2],linenostart=1}
     ...
-    using Juice.MultiTenant.EF.DependencyInjection;
+    using Microsoft.Extensions.DependencyInjection;
     ...
 
     tenantBuilder.ConfigureTenantEFDirectly(builder.Configuration, options =>
@@ -85,11 +87,12 @@ Then register services for tenant client inside other microservices.
 
 ```csharp {linenos=false,hl_lines=[2,"5-7"],linenostart=1}
     ...
-    using Juice.MultiTenant.Finbuckle.DependencyInjection;
+    using Juice.MultiTenant.Grpc;
     ...
 
-    tenantBuilder.JuiceIntegration()
-        .WithGprcStore(tenantGrpcEndpoint)
+    tenantBuilder
+        .WithGprcStore(grpc => grpc.ConfigureHttpClient(client =>
+            client.BaseAddress = new Uri(tenantGrpcEndpoint)))
         .WithDistributedCacheStore()
         // .WithEFStore(...)
         // you can add many stores at the same time
@@ -99,13 +102,14 @@ Then register services for tenant client inside other microservices.
 #### Per-tenant Authentication
 
 We provide a custom *WithPerTenantAuthenticationConventions* extension beside the original *WithPerTenantAuthenticationConventions* from Finbuckle.
-It allows you to handle cross-tenant authorization yourself.
+It allows you to handle cross-tenant authorization yourself. The tenant type must implement *IDynamic* (like *TenantInfo*), the *configOidc* parameter is required (pass `null` to skip it) and the extension lives in the `Finbuckle.MultiTenant` namespace.
 
 ```cs
-using Juice.MultiTenant.AspNetCore;
+using Finbuckle.MultiTenant;
+using Juice.Extensions.MultiTenant;
 ...
  services
-    .AddMultiTenant()
+    .AddMultiTenant<TenantInfo>()
     .WithBasePathStrategy(options => options.RebaseAspNetCorePathBase = true)
     .ConfigureTenantEFDirectly(configuration, options =>
     {
@@ -113,7 +117,7 @@ using Juice.MultiTenant.AspNetCore;
         options.ConnectionName = "TenantDbConnection";
         options.Schema = "App";
     }, environment.EnvironmentName)
-    .WithPerTenantOptions<OpenIdConnectOptions>((options, tc) =>
+    .ConfigureAllPerTenant<OpenIdConnectOptions, TenantInfo>((options, tc) =>
     {
         options.Authority = authority + $"/{tc.Identifier}";
     })
@@ -121,7 +125,8 @@ using Juice.MultiTenant.AspNetCore;
     .WithPerTenantAuthenticationConventions(crossTenantAuthorize: (authTenant, currentTenant, principal) =>
         authTenant == null // root tenant
         && (principal?.Identity?.IsAuthenticated ?? false) // authenticated
-        && principal.IsInRole("admin"))
+        && principal.IsInRole("admin"),
+        configOidc: null)
     .WithRemoteAuthenticationCallbackStrategy()
     ;
 
@@ -130,7 +135,8 @@ using Juice.MultiTenant.AspNetCore;
 
 The library can be accessed via Nuget and npmjs:
 - [Juice.MultiTenant](https://www.nuget.org/packages/Juice.MultiTenant)
-- [Juice.MultiTenant.AspNetCore](https://www.nuget.org/packages/Juice.MultiTenant.AspNetCore)
+- [Juice.Extensions.MultiTenant.AspNetCore](https://www.nuget.org/packages/Juice.Extensions.MultiTenant.AspNetCore) (per-tenant authentication conventions)
+- [Juice.MultiTenant.AspNetCore](https://www.nuget.org/packages/Juice.MultiTenant.AspNetCore) (the [tenant pattern]({{< ref "core/multitenant/tenant-pattern.md" >}}), `AddJuiceTenancy`)
 - [Juice.MultiTenant.EF](https://www.nuget.org/packages/Juice.MultiTenant.EF)
 - [Juice.MultiTenant.EF.SqlServer](https://www.nuget.org/packages/Juice.MultiTenant.EF.SqlServer)
 - [Juice.MultiTenant.EF.PostgreSQL](https://www.nuget.org/packages/Juice.MultiTenant.EF.PostgreSQL)
@@ -141,7 +147,7 @@ The library can be accessed via Nuget and npmjs:
 
 ### MultiTenant DBContext
 
-Please follow up on [Data Isolation with Entity Framework Core](https://www.finbuckle.com/MultiTenant/Docs/v6.10.0/EFCore) to understand this section.
+Please follow up on [Data Isolation with Entity Framework Core](https://www.finbuckle.com/MultiTenant/Docs/EFCore) to understand this section.
 
 We usually have two options for storing per-tenant application data:
 - Separate DB with different DB connection strings, it can be done by per-tenant setting
