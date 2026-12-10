@@ -57,7 +57,7 @@ services.AddMessaging(builder =>
 services.AddMediatR(cfg =>
 {
     cfg.RegisterServicesFromAssembly(typeof(MyHandler).Assembly);
-    cfg.AddOpenBehavior(typeof(TransactionBehavior<,,>));  // must subclass — see below
+    cfg.AddOpenBehavior(typeof(AppTransactionBehavior<,>));  // your TransactionBehavior subclass — see below
 });
 ```
 
@@ -83,16 +83,15 @@ public class CreateOrderCommandHandler : IRequestHandler<CreateOrderCommand, IOp
         _outbox = outbox;
     }
 
-    public async Task<IOperationResult> Handle(CreateOrderCommand cmd, CancellationToken ct)
+    public async ValueTask<IOperationResult> Handle(CreateOrderCommand cmd, CancellationToken ct)
     {
         var order = new Order(cmd.OrderId, cmd.CustomerId);
         _db.Orders.Add(order);
 
-        // Stage message — TransactionBehavior commits both together
-        await _outbox.AddEventAsync(new OrderCreatedEvent(order.Id), ct);
-        await _outbox.SaveEventsAsync(ct);
+        // Stage message — TransactionBehavior saves the outbox events and commits both together
+        await _outbox.AddEventAsync(new OrderCreatedEvent(order.Id));
 
-        return OperationResult.Success();
+        return OperationResult.Success;
     }
 }
 ```
@@ -101,7 +100,7 @@ public class CreateOrderCommandHandler : IRequestHandler<CreateOrderCommand, IOp
 
 | v8.5.0 | v9 |
 |---|---|
-| `IIntegrationEventService.AddAndSaveEventAsync(evt)` | `IOutboxService.AddEventAsync(evt)` + `SaveEventsAsync()` |
+| `IIntegrationEventService.AddAndSaveEventAsync(evt)` | `IOutboxService.AddEventAsync(evt)` (`TransactionBehavior` calls `SaveEventsAsync`) |
 | `IIntegrationEventLogService.SaveEventAsync(evt, transaction)` | `IOutboxService.AddEventAsync(evt)` (transaction managed by `TransactionBehavior`) |
 | `MarkEventAsInProgressAsync` / `MarkEventAsPublishedAsync` / `MarkEventAsFailedAsync` | Handled automatically by `DeliveryHostedService` — no application code needed |
 
@@ -117,8 +116,7 @@ domain event without wrapping it in an integration event type.
 public record OrderShippedEvent(Guid OrderId, DateTimeOffset ShippedAt) : MessageBase;
 
 // In handler — stage without any conversion
-await _outbox.AddEventAsync(new OrderShippedEvent(order.Id, DateTimeOffset.UtcNow), ct);
-await _outbox.SaveEventsAsync(ct);
+await _outbox.AddEventAsync(new OrderShippedEvent(order.Id, DateTimeOffset.UtcNow));
 
 // IIntegrationEvent is only needed if ANOTHER SERVICE wants to consume this event via broker
 ```
@@ -132,7 +130,7 @@ await _outbox.SaveEventsAsync(ct);
 
 ## IMessagePublishingPolicy — Routing Configuration
 
-Publishing policies tell the delivery worker **where** to route each message type.
+Publishing policies tell the outbox **where** to route each message. They are resolved when the event is staged, and one `OutboxDelivery` is created per route.
 Configure them in `appsettings.json`:
 
 ```json {linenos=false,linenostart=1}
@@ -216,8 +214,8 @@ Configure them in `appsettings.json`:
 }
 ```
 
-Policies are resolved by event type name. The `"default"` policy applies to any event
-without a specific match.
+A rule matches on `Event`, `Domain`, `TenantIdentifier` and `TenantTier`; the rule with the highest `Priority` is tried first.
+The `"default"` policy applies to any event without a specific match.
 
 ---
 
@@ -225,12 +223,12 @@ without a specific match.
 
 `TransactionBehavior<TRequest, TResponse, TContext>` is **abstract** and must be subclassed
 for your DbContext. It runs at pipeline order `int.MaxValue - 20` (after validation behaviors,
-before the actual handler) and:
+closest to the handler) and:
 
-1. Begins a resilient database transaction
-2. Processes the MediatR `IRequest` command
-3. Commits the transaction (domain changes + outbox events atomically)
-4. Returns the command result
+1. Calls the handler (see [Handlers run outside the transaction](#handlers-run-outside-the-transaction))
+2. Begins a resilient database transaction
+3. Saves the changes, dispatches the domain events and saves the outbox events
+4. Commits the transaction (domain changes + outbox events atomically) and returns the command result
 
 ```csharp {linenos=false,hl_lines=[1,2,8],linenostart=1}
 // In Juice.MediatR.Behaviors (package: Juice.MediatR.Behaviors)
@@ -241,8 +239,10 @@ internal class AppTransactionBehavior<T, R>
     public AppTransactionBehavior(
         AppDbContext db,
         IOutboxService<AppDbContext> outboxService,
-        ILogger<AppTransactionBehavior<T, R>> logger)
-        : base(db, outboxService, logger) { }
+        IMediator mediator,
+        ILogger<AppTransactionBehavior<T, R>> logger,
+        IPostCommitActions? postCommitActions = null)
+        : base(db, outboxService, mediator, logger, postCommitActions) { }
 }
 
 // Registration — use open generic to cover all commands:
@@ -304,17 +304,17 @@ error with a Juice message that names the command and links here, keeping EF's a
 
 ---
 
-## OutboxEvent + OutboxDelivery Tables
+## OutboxEvents + OutboxDeliveries Tables
 
-The **AppDbContext** must be inherited from *IOutboxContext* to improve the transaction execution time.
+The **AppDbContext** may also inherit from *IOutboxContext* to improve the transaction execution time. Without it, the outbox shares the connection and transaction through `SetDbConnection` / `UseTransaction`.
 
 The outbox uses a **two-table model**, replacing the single `IntegrationEventLog` table
 from v8.5.0:
 
 | Table | Purpose |
 |---|---|
-| `OutboxEvent` | Stores the staged message payload and metadata |
-| `OutboxDelivery` | Tracks delivery state per publisher key (`NotPublished → InProgress → Published/Failed`) |
+| `OutboxEvents` | Stores the staged message payload and metadata |
+| `OutboxDeliveries` | Tracks delivery state per publisher key (`NotPublished → InProgress → Published/Failed/Skipped`) |
 
 Run EF migrations after adding `Juice.Messaging.Outbox.EF` to generate these tables:
 

@@ -53,10 +53,10 @@ in this exact sequence:
    outbox configuration during its construction
 3. **`AddIdempotency*()`** — must come before `AddDelivery()` because `IntegrationEventDispatcher`
    (created inside delivery) resolves `IIdempotencyService` at startup
-4. **`AddDelivery()`** — creates `EventBusBuilder` internally via its constructor; therefore
-   `services.AddEventBus()` must **not** be called separately
-5. **RabbitMQ** — configured inside `delivery.EventBus.AddRabbitMQ()` because the
-   `EventBusBuilder` is owned by `DeliveryBuilder`
+4. **`AddDelivery()`** — creates an `EventBusBuilder` internally via its constructor, so RabbitMQ can be
+   configured through `delivery.EventBus.AddRabbitMQ()`
+5. **RabbitMQ** — configured inside the `EventBusBuilder`: either `delivery.EventBus.AddRabbitMQ()` or, as in the
+   example below, `builder.AddEventBus()...AddRabbitMQ()`; both are supported
 
 ---
 
@@ -85,14 +85,15 @@ services.AddMessaging(builder =>
     // 3. Idempotency backend (before EventBus dispatcher is created)
     builder.AddIdempotencyRedis(opts =>
     {
-        opts.Configuration = configuration.GetConnectionString("Redis");
+        opts.ConnectionString = configuration.GetConnectionString("Redis");
     });
 
     // 4. Local transport — IMessageService<TContext> + in-process publishers
-    builder.AddMessageService<AppDbContext>();    // registers IMessageService<AppDbContext> + local channel
+    builder.AddMessageService<AppDbContext>();    // registers IMessageService<AppDbContext> (not the local channel)
+    builder.AddLocalChannel();                    // needed for "local-channel" routes, they throw without it
     builder.AddLocalPublisher();                  // registers LocalTransportPublisher keyed "local"
 
-    // 5. Delivery (creates EventBusBuilder internally — do not call AddEventBus() separately)
+    // 5. Delivery (creates EventBusBuilder internally)
     builder.AddDelivery(delivery =>
     {
         // "local" publisher key for durable in-process dispatch
@@ -146,8 +147,8 @@ services.AddHealthChecks()
 | v8.5.0 Concept | Package (v8.5.0) | v9 Replacement | Package (v9) |
 |---|---|---|---|
 | `IEventBus` interface | `Juice.EventBus` | `IOutboxService<T>` for staging; `IEventBus` (CompositeEventPublisher) remains as a publish façade | `Juice.Messaging` / `Juice.EventBus` |
-| `IEventBus.PublishAsync()` direct call | `Juice.EventBus` | `IOutboxService.AddEventAsync()` + `SaveEventsAsync()` inside transaction | `Juice.Messaging.Outbox.EF` |
-| `IntegrationEventLog` table (single-table) | `Juice.EventBus.IntegrationEventLog.EF` | `OutboxEvent` + `OutboxDelivery` two-table model | `Juice.Messaging.Outbox.EF` |
+| `IEventBus.PublishAsync()` direct call | `Juice.EventBus` | `IOutboxService.AddEventAsync()` inside a command (`TransactionBehavior` saves the events with the transaction) | `Juice.Messaging.Outbox.EF` |
+| `IntegrationEventLog` table (single-table) | `Juice.EventBus.IntegrationEventLog.EF` | `OutboxEvents` + `OutboxDeliveries` two-table model | `Juice.Messaging.Outbox.EF` |
 | `IIntegrationEventLogService` | `Juice.EventBus.IntegrationEventLog.EF` | `IOutboxService<T>` | `Juice.Messaging` |
 | `IIntegrationEventLogService.SaveEventAsync()` | — | `IOutboxService.AddEventAsync()` + `SaveEventsAsync(transactionId)` | — |
 | `IIntegrationEventLogService.MarkEventAsInProgressAsync()` | — | Handled automatically by `DeliveryHostedService` | — |
@@ -158,10 +159,10 @@ services.AddHealthChecks()
 | `IIntegrationEventService.PublishEventsThroughEventBusAsync()` | — | Removed — `DeliveryHostedService` publishes automatically | — |
 | `TransactionBehavior` (v8, in `Juice.Integrations.MediatR`) | `Juice.Integrations` | `TransactionBehavior<T,R,TContext>` (abstract, in `Juice.MediatR.Behaviors`) | `Juice.MediatR.Behaviors` |
 | `services.RegisterRabbitMQEventBus()` | `Juice.EventBus.RabbitMQ` | `builder.AddMessaging().AddDelivery(d => d.EventBus.AddRabbitMQ(...))` | `Juice.Messaging` + `Juice.EventBus.RabbitMQ` |
-| `IRequestManager` (command deduplication) | `Juice.MediatR` | `IIdempotentRequest` + `IdempotencyBehavior` | `Juice.MediatR.Contracts` + `Juice.MediatR.Behaviors` |
+| `IRequestManager` (command deduplication) | `Juice.MediatR` | `IIdempotentRequest` + `IdempotencyRequestBehavior` | `Juice.MediatR.Contracts` + `Juice.MediatR.Behaviors` |
 | `IIdentifiedCommand<T>` wrapper | `Juice.MediatR` | Removed — mark command directly with `IIdempotentRequest` | `Juice.MediatR.Contracts` |
-| `requestManager.ExistAsync(id)` in handler | — | Removed — `IdempotencyBehavior` handles it automatically | — |
-| `IntegrationEvent` record (v8) | `Juice.EventBus` | `IntegrationEvent` record still exists; now extends `MessageBase` (carries `MessageId`, `CreatedAt`, `TenantId`) | `Juice.EventBus.Contracts` |
+| `requestManager.ExistAsync(id)` in handler | — | Removed — `IdempotencyRequestBehavior` handles it automatically | — |
+| `IntegrationEvent` record (v8) | `Juice.EventBus` | `Juice.EventBus.IntegrationEvent` is `[Obsolete]`; use `Juice.Messaging.IntegrationEvent`, which extends `MessageBase` (carries `MessageId`, `CreatedAt`, `TenantId`) | `Juice.Messaging.Contracts` |
 | `IIntegrationEventHandler<T>.HandleAsync()` | `Juice.EventBus` | Unchanged | `Juice.EventBus` |
 | RabbitMQ `SubscriptionClientName` config | `Juice.EventBus.RabbitMQ` | `AddConsumer(key, queueName, connectionName)` | `Juice.EventBus.RabbitMQ` |
 | N/A (new in v9) | — | `IMessageService` / `IMessageService<TContext>` — unified publishing interface with config-driven routing to `"local-channel"`, `"local"`, or broker | `Juice.Messaging.Local` |
@@ -171,20 +172,20 @@ services.AddHealthChecks()
 
 These v8.5.0 concepts carry forward to v9 without replacement:
 
-- `IntegrationEvent` abstract record (still the base for integration events)
+- `IntegrationEvent` abstract record as the base for integration events (now `Juice.Messaging.IntegrationEvent`)
 - `IIntegrationEventHandler<T>` interface (handlers unchanged)
 - `IIntegrationEvent` interface (still required on the consuming side)
 - `RabbitMQ.Client` as the broker transport
 - `Finbuckle.MultiTenant` for tenant resolution
-- MediatR `IRequest<T>`, `INotification` patterns (MediatR itself unchanged)
-- `IAggregrateRoot<TNotification>` domain pattern
-- `IUnitOfWork` interface
+- `IRequest<T>`, `INotification` patterns (v9 replaced the MediatR package with the Juice mediator, `Juice.MediatR`; handlers now return `ValueTask`)
+- `IAggregateRoot<TNotification>` domain pattern
+- `IUnitOfWork` interface (still exists, but its members changed: see [Entity Framework]({{< ref "core/entityframework/_index.md" >}}))
 
 ---
 
 ## See also
 
-- [Internal Messaging Setup]({{< ref "core/messaging/_index.md" >}}) — MediatR + `IdempotencyBehavior` standalone
+- [Internal Messaging Setup]({{< ref "core/messaging/_index.md" >}}) — mediator + `IdempotencyRequestBehavior` standalone
 - [Outbox Setup]({{< ref "core/messaging/outbox/_index.md" >}}) — transactional outbox standalone
 - [Local Transport]({{< ref "core/messaging/local-transport/_index.md" >}}) — in-process dispatch with `IMessageService`
 - [Delivery Setup]({{< ref "core/messaging/delivery/_index.md" >}}) — delivery worker standalone

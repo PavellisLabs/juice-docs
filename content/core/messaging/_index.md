@@ -177,7 +177,7 @@ None. This is the simplest, self-contained setup.
 | [Juice.MediatR.Contracts](https://www.nuget.org/packages/Juice.MediatR.Contracts) | `IIdempotentRequest` interface |
 | [Juice.Messaging.Idempotency.Redis](https://www.nuget.org/packages/Juice.Messaging.Idempotency.Redis) | Redis idempotency backend (recommended for production) |
 | [Juice.Messaging.Idempotency.Caching](https://www.nuget.org/packages/Juice.Messaging.Idempotency.Caching) | In-memory or distributed cache backend |
-| [Juice.Messaging.Idempotency.EF](https://www.nuget.org/packages/Juice.Messaging.Idempotency.EF) | EF idempotency backend (auditable / SQL-required) |
+| [Juice.Messaging.Idempotency.EF](https://www.nuget.org/packages/Juice.Messaging.Idempotency.EF) | EF idempotency backend (auditable; SQL Server or PostgreSQL) |
 
 ### DI Registration
 
@@ -186,7 +186,7 @@ services.AddMessaging(builder =>
 {
     builder.AddIdempotencyRedis(opts =>
     {
-        opts.Configuration = configuration.GetConnectionString("Redis");
+        opts.ConnectionString = configuration.GetConnectionString("Redis");
     });
 });
 
@@ -202,7 +202,7 @@ services.AddMediatR(cfg =>
 ### IIdempotentRequest (replaces IRequestManager)
 
 `IIdempotentRequest` is the v9 replacement for the v8.5.0 `IRequestManager` + `IIdentifiedCommand<T>` pattern.
-Mark your command with `IIdempotentRequest` and the `IdempotencyBehavior` handles deduplication automatically.
+Mark your command with `IIdempotentRequest` and the `IdempotencyRequestBehavior` handles deduplication automatically.
 
 ```csharp {linenos=false,hl_lines=[1,5],linenostart=1}
 // In Juice.MediatR.Contracts (package: Juice.MediatR.Contracts)
@@ -231,25 +231,26 @@ public record CreateOrderCommand(string OrderId, string CustomerId)
 |---|---|
 | Wrap command: `new IdentifiedCommand<T>(cmd, id)` | Mark command directly with `IIdempotentRequest` |
 | Inject `IRequestManager` into handler | No injection needed |
-| Call `requestManager.ExistAsync(id)` manually | `IdempotencyBehavior` calls `IIdempotencyService` automatically |
+| Call `requestManager.ExistAsync(id)` manually | `IdempotencyRequestBehavior` calls `IIdempotencyService` automatically |
 | Register `IIdentifiedCommand<T>` handler | Register your command handler directly |
 
 ---
 
-### IdempotencyBehavior Pipeline
+### IdempotencyRequestBehavior Pipeline
 
 `IdempotencyRequestBehavior<TRequest, TResponse>` intercepts any `IRequest<T>` that also
-implements `IIdempotentRequest`. It runs at pipeline order `int.MinValue` — before all
+implements `IIdempotentRequest`. It runs at pipeline order `int.MinValue + 10` — right inside the tracing behavior and before all
 other behaviors — so duplicate commands are rejected before any handler logic executes.
 
 **How it works:**
 
-1. Behavior checks `IIdempotencyService.TryCreateRequestAsync(key, typeName)`
-2. If the key already exists → returns the cached result immediately (no handler invoked)
+1. Behavior calls `IIdempotencyService.TryBeginRequestAsync(scope, key, requestHash)`. The scope is partitioned by tenant.
+2. If the key already completed → returns the stored result immediately (no handler invoked)
 3. If the key is new → proceeds through the pipeline, then stores the result
+4. If the same key is still in flight, it throws `DuplicateRequestInProgressException`; if the same key arrives with a different payload, it throws `IdempotencyKeyConflictException`
 
 > **Shared registration**: One `IIdempotencyService` registration serves both
-> `IdempotencyBehavior` (MediatR pipeline) and `IntegrationEventDispatcher` (consumer side).
+> `IdempotencyRequestBehavior` (mediator pipeline) and `IntegrationEventDispatcher` (consumer side).
 > No separate registration is needed for each.
 
 ---
@@ -261,7 +262,7 @@ other behaviors — so duplicate commands are rejected before any handler logic 
 | In-memory | `builder.AddIdempotencyInMemory()` | `Juice.Messaging.Idempotency.Caching` | Tests and development only |
 | Distributed cache | `builder.AddIdempotencyDistributedCache()` | `Juice.Messaging.Idempotency.Caching` | Simple, non-critical workloads |
 | **Redis** | `builder.AddIdempotencyRedis(opts => { ... })` | `Juice.Messaging.Idempotency.Redis` | **Production (recommended)** |
-| EF | `builder.AddIdempotencyEF(config, opts => { ... })` | `Juice.Messaging.Idempotency.EF` | Auditable / SQL Server required |
+| EF | `builder.AddIdempotencyEF(config, opts => { ... })` | `Juice.Messaging.Idempotency.EF` | Auditable; needs SQL Server or PostgreSQL (`Juice.Messaging.Idempotency.EF.PostgreSQL`) |
 
 ---
 

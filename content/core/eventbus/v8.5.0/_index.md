@@ -55,7 +55,7 @@ To use RabbitMQ broker as an event bus backend, we register RabbitMQEventBus ser
 
 ```csharp {linenos=false,hl_lines=[2,5],linenostart=1}
     ...
-    using Juice.EventBus.RabbitMQ.DependencyInjection
+    using Microsoft.Extensions.DependencyInjection;
     ...
     // Register IEventBus service
     services.RegisterRabbitMQEventBus(configuration.GetSection("RabbitMQ"));
@@ -79,9 +79,10 @@ To use RabbitMQ broker as an event bus backend, we register RabbitMQEventBus ser
     //      "VirtualHost": null,
     //      "UserName": null,
     //      "Password": null,
-    //      "ExchangeType: null,
+    //      "ExchangeType": null,
     //      "QueueType": null,
-    //      "AckOnProcessed": null
+    //      "ProcessMaxRetries": 5,
+    //      "ProcessRetryDelayMs": 5000
     // }
 ```
 
