@@ -18,7 +18,7 @@ One request produces one connected trace, across processes:
 TraceId = 4bf92f3577b34da6a3ce929d0e0e4736
 
 POST /orders                         (ASP.NET Core server span, tagged with the Juice context)
- └─ mediator PlaceOrder              Juice.OpenTelemetry
+ └─ mediator PlaceOrder              Juice.MediatR
      └─ create OrderPlaced           outbox save: the context is stored with the message
          ├─ deliver rabbitmq         one per delivery attempt, possibly hours later
          │   └─ send orders          RabbitMQ / NATS producer
@@ -113,6 +113,8 @@ builder.Services.AddJuiceOpenTelemetry(options =>
 });
 ```
 
+`AddJuiceOpenTelemetry` also adds the resource attributes `service.instance.id` (a Guid per process), `process.pid` and, under IIS, `juice.instance.slot.id`. Whatever the host sets itself wins.
+
 Exporter endpoints and sampling are **not** Juice options: configure them on the OpenTelemetry SDK
 (`AlwaysOn`, `ParentBased`, `TraceIdRatioBased`, tail sampling in a collector...).
 
@@ -124,7 +126,7 @@ All spans are on the `Juice` source. Payloads, request values and secrets are ne
 
 | Span | Kind | Where |
 |---|---|---|
-| `mediator {RequestType}` | Internal | every mediator request or notification (`Juice.OpenTelemetry`); outermost behavior, covers idempotency and the transaction |
+| `mediator {RequestType}` | Internal | every mediator request or notification (`Juice.MediatR`, opt-in with `AddMediatorTelemetry()` / `AddMediatR(b => b.AddTelemetry())`; `AddJuiceOpenTelemetry` adds it); outermost behavior, covers idempotency and the transaction |
 | `create {MessageType}` | Producer | the outbox saves a message; its context is stored in the outbox row |
 | `deliver {publisherKey}` | Internal | one outbox delivery attempt (retry count, outcome) |
 | `send {exchange \| subject \| MessageType}` | Producer | RabbitMQ / NATS producer, `local-channel` enqueue |
@@ -146,9 +148,12 @@ All instruments are on the `Juice` meter. Dimensions are bounded: message, tenan
 
 | Instrument | Type | Unit | Dimensions |
 |---|---|---|---|
-| `juice.mediator.requests` | Counter | `{request}` | `juice.operation`, `juice.mediator.kind`, `error.type` |
-| `juice.mediator.errors` | Counter | `{error}` | `juice.operation`, `juice.mediator.kind`, `error.type` |
-| `juice.mediator.request.duration` | Histogram | `s` | `juice.operation`, `juice.mediator.kind`, `error.type` |
+| `juice.mediator.requests` | Counter | `{request}` | `juice.operation`, `juice.mediator.kind`, `juice.outcome` (`success`, `failed`, `error`), `error.type` |
+| `juice.mediator.errors` | Counter | `{error}` | `juice.operation`, `juice.mediator.kind`, `juice.outcome`, `error.type` |
+| `juice.mediator.request.duration` | Histogram | `s` | `juice.operation`, `juice.mediator.kind`, `juice.outcome`, `error.type` |
+| `juice.mediator.identified_commands.received` / `.duplicated` / `.processed` / `.failed` | Counter | `{command}` | `command` |
+| `juice.mediator.identified_commands.duration` | Histogram | `s` | `command` |
+| `juice.instance.stopping` | Counter | | none; recorded once when the host starts stopping |
 | `juice.messaging.published` | Counter | `{message}` | `messaging.system`, `messaging.destination.name`, `juice.message_type` |
 | `juice.messaging.consumed` | Counter | `{message}` | `messaging.system`, `messaging.consumer.group.name`, `juice.message_type`, `juice.dispatch.result` |
 | `juice.messaging.process.duration` | Histogram | `s` | as `consumed` (or `error.type`) |
@@ -217,8 +222,8 @@ The earlier meters are still recorded for existing dashboards. They are collecte
 | `delivery.metrics` | `channel_dropped_total` | Counter | | `publisher`, `message_type` | `local-channel` (channel full) |
 | `delivery.metrics` | `local_delivery_phase1_fallback_total` | Counter | | `publisher` | `local` |
 | `delivery.metrics` | `channel_queue_depth` | Gauge | | | `local-channel` |
-| `delivery.metrics` | `identified_commands_received` / `_duplicated` / `_processed` / `_failed` | Counter | | `command` | idempotency behavior |
-| `delivery.metrics` | `identified_commands_latency_ms` | Histogram | `ms` | `command` | idempotency behavior |
+| `delivery.metrics` | `identified_commands_received` / `_duplicated` / `_processed` / `_failed` (obsolete, use `juice.mediator.identified_commands.*`) | Counter | | `command` | idempotency behavior |
+| `delivery.metrics` | `identified_commands_latency_ms` (obsolete, use `juice.mediator.identified_commands.duration`) | Histogram | `ms` | `command` | idempotency behavior |
 | `infra.rabbitmq.metrics` | `rabbitmq_channel_error_total` | Counter | | `channel` | RabbitMQ |
 | `infra.nats.metrics` | `jetstream_publish_error_total` | Counter | | `destination` (before 10.8: `subject`) | NATS JetStream producer |
 | `infra.nats.metrics` | `jetstream_consume_retry_total` | Counter | | `destination` | NATS JetStream consumer |

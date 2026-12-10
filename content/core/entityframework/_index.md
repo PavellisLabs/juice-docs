@@ -9,7 +9,7 @@ weight: 9
 We resolved **Audit**, **UnitOfWork** and **dynamic schema** problems with an abstract DbContext that implemented these interfaces:
 - **IAuditableDbContext**
 - **IUnitOfWork**
-- **IScehmaDbContext**
+- **ISchemaDbContext**
 
 We'll explain these interfaces below, but remember to call `ConfigureServices( serviceProvider )` for your legacy DbContext in two ways:
 
@@ -90,8 +90,8 @@ Database context classes derived from **DbContextBase** will:
     - Set basic audit info (CreatedUser/ModifiedUser/CreatedDate/ModifiedDate) into **ICreationInfo** and **IModificationInfo** entity model
 - Call **base.SaveChanges()** or **base.SaveChangesAsync()**
 - After call base methods
-    - Send domain events collected from entities that inherit **IAggregrateRoot** interface
-    - Dispatch **PendingAuditEntries** to notice **DataEvent** through **MediatR**
+    - Send domain events collected from entities that inherit **IAggregateRoot<TNotification>** interface
+    - Dispatch **PendingAuditEntries** to notice **DataEvent** through the Juice mediator
 
 ### IAuditableDbContext
 
@@ -99,9 +99,24 @@ We provide **IAuditableDbContext** interface and its extensions to track changes
 ```cs
     public interface IAuditableDbContext
     {
-        List<AuditEntry>? PendingAuditEntries { get; }
+        string? TenantId { get; }
+
+        // the event type to publish for "Inserted", "Modified" or "Deleted", null to not publish
+        Type? DataEventType(string name);
+
+        List<DataEvent> PendingDataEvents { get; set; }
+
+        Type? AuditEventType { get; }
+
+        List<AuditEntry> PendingAuditEntries { get; set; }
 
         string? User { get; }
+
+        ClaimsPrincipal? UserPrincipal { get; }
+
+        ITimeTracker? TimeTracker { get; }
+
+        void SetUser(ClaimsPrincipal? user);
     }
 ```
 
@@ -110,7 +125,7 @@ Database context classes derived from IAuditableDbContext will:
 - Before call **SaveChanges** or **SaveChangesAsync** of original **DbContext** class
     - Track changes and update to **PendingAuditEntries**
     - Set basic audit info (CreatedUser/ModifiedUser/CreatedDate/ModifiedDate) into auditable entity model
-- Dispatch **PendingAuditEntries** to notice **DataEvent** through **MediatR** after called **SaveChanges** or **SaveChangesAsync**, so you can handle **DataEvent** to process audit records.
+- Dispatch **PendingAuditEntries** to notice **DataEvent** through the Juice mediator after called **SaveChanges** or **SaveChangesAsync**, so you can handle **DataEvent** to process audit records.
 
 There are two ways to designate an entity type as auditable:
 
@@ -191,17 +206,25 @@ You can read more about [Unit of Work](https://learn.microsoft.com/en-us/dotnet/
 We define an **IUnitOfWork** interface to easy to work with DbContext transaction.
 
 ```csharp
-    public interface IUnitOfWork
+    // namespace Juice.Domain
+    public interface IUnitOfWork : IManagable
     {
-        IDbContextTransaction? GetCurrentTransaction();
-
         bool HasActiveTransaction { get; }
 
-        Task<IDbContextTransaction?> BeginTransactionAsync();
+        // begin/end managing the context from outside (e.g. by a transaction behavior)
+        void BeginManage();
+        void EndManage();
 
-        Task CommitTransactionAsync(IDbContextTransaction transaction);
+        // true when this call committed the transaction, false when it was already committed
+        Task<bool> CommitTransactionAsync(Guid transactionId, CancellationToken cancellationToken = default);
 
-        void RollbackTransaction();
+        Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
+
+        Task AddAsync<T>(T entity, CancellationToken cancellationToken = default) where T : class;
+        Task AddRangeAsync<T>(IEnumerable<T> entities, CancellationToken cancellationToken = default) where T : class;
+        Task<IOperationResult> DeleteAsync<T>(T entity, CancellationToken cancellationToken = default) where T : class;
+        Task<T?> FindAsync<T>(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default) where T : class;
+        IQueryable<T> Query<T>() where T : class;
     }
 ```
 
