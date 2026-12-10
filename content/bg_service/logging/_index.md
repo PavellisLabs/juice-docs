@@ -18,14 +18,14 @@ version: latest
 #### Usage
 
 1. ##### Configure log builder
-Call *AddBgServiceFileLogger()* on the logging builder to add a customized file logger provider.
+Call *AddFileLogger()* on the logging builder to add a customized file logger provider.
 ```cs
-using Juice.BgService.Extensions.Logging;
+using Juice.Extensions.Logging;
 ...
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Logging.AddBgServiceFileLogger(builder.Configuration.GetSection("Logging:File"));
+builder.Logging.AddFileLogger(builder.Configuration.GetSection("Logging:File"));
 
 ```
 
@@ -116,7 +116,7 @@ logger.LogInformation("Log outside scope");
 ```
 
 The library can be accessed via Nuget:
-- [Juice.BgService.Extensions.Logging.File](https://www.nuget.org/packages/Juice.BgService.Extensions.Logging.File)
+- [Juice.Extensions.Logging.File](https://www.nuget.org/packages/Juice.Extensions.Logging.File)
 
 ### SignalR logger provider
 
@@ -129,14 +129,14 @@ The library can be accessed via Nuget:
 #### Usage
 
 1. ##### Configure log builder
-Call *AddBgServiceFileLogger()* on the logging builder to add a customized file logger provider.
+Call *AddSignalRLogger()* on the logging builder to add a customized SignalR logger provider.
 ```cs
-using Juice.BgService.Extensions.Logging;
+using Juice.Extensions.Logging;
 ...
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Logging.AddBgServiceSignalRLogger(builder.Configuration.GetSection("Logging:SignalR"));
+builder.Logging.AddSignalRLogger(builder.Configuration.GetSection("Logging:SignalR"));
 
 ```
 

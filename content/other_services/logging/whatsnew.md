@@ -116,4 +116,4 @@ Supported logging to SignalR hub [here]({{<ref "./#signalr-logger-provider" >}})
 
 ### Db logger provider
 
-Supported logging to SignalR hub [here]({{<ref "./#db-logger-provider" >}}).
+Supported logging to database [here]({{<ref "./#db-logger-provider" >}}).

@@ -20,4 +20,4 @@ The default service name has been changed from *Default* to *General*, but it ca
 #### Change the scope property name
 - *JobId* changed to *TraceId*
 - *JobDescription* changed to *Operation*
-- *JobState* changed to *OprationState*
+- *JobState* changed to *OperationState*

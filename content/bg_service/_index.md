@@ -8,6 +8,6 @@ draft = false
 +++
 
 
-[Logging]({{< ref "bg_service/logging/_index.md" >}})
+[Logging]({{< ref "other_services/logging/_index.md" >}})
 
 [Managed service]({{< ref "bg_service/managed_service/_index.md" >}})

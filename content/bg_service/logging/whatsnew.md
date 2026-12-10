@@ -105,8 +105,8 @@ Correcting file name patterns:
 
 #### Configurable write interval
 
-You can now configure the [BufferTime]({{<ref "./#configure-log-builder" >}}) to decide how long to buffer before log entries are written to the file
+You can now configure the [BufferTime]({{<ref "other_services/logging/_index.md#configure-log-builder" >}}) to decide how long to buffer before log entries are written to the file
 
 ### SignalR logger provider
 
-Supported logging to SignalR hub [here]({{<ref "./#signalr-logger-provider" >}}).
+Supported logging to SignalR hub [here]({{<ref "other_services/logging/_index.md#signalr-logger-provider" >}}).
