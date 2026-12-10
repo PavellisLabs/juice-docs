@@ -27,11 +27,12 @@ The project tree will look like this:
 ```
 
 In the tree above:
-- **Abc** is an aggregarte model that implement **IAggregrateRoot<TNotification>**.
+- **Abc** is an aggregarte model that implement **IAggregateRoot<TNotification>**.
 
-```csharp {linenos=false,hl_lines=[1,2,21],linenostart=1}
+```csharp {linenos=false,hl_lines=[1,3,26],linenostart=1}
     using Juice.Domain;
-    public class Abc: IAggregrateRoot<INotification>{   // INotification is an interface of MediatR
+    using Juice.MediatR;
+    public class Abc: IAggregateRoot<INotification>{   // INotification is an interface of Juice.MediatR
         public Abc() { } // parameterless constructor is needed for EF
 
         public Abc(string name, string correlationId)
@@ -44,6 +45,10 @@ In the tree above:
         public Guid Id { get; init; }
         public string Name { get; init; }
         public string CorrelationId { get; init; }
+
+        // domain events collected by the aggregate, dispatched when changes are saved
+        [NotMapped]
+        public IList<INotification> DomainEvents { get; } = new List<INotification>();
 
         public void UpdateName(string newName){
             var originName = Name;

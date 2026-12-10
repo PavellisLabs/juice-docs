@@ -38,7 +38,7 @@ These are steps to separete migrations:
 
     public class AbcDbContextFactory : IDesignTimeDbContextFactory<AbcDbContext>
     {
-        public WorkflowDbContext CreateDbContext(string[] args)
+        public AbcDbContext CreateDbContext(string[] args)
         {
             Environment.SetEnvironmentVariable("ASPNETCORE_ENVIRONMENT", "Development");
             var resolver = new DependencyResolver
