@@ -62,7 +62,7 @@ The library can be accessed via Nuget:
 This attribute is useful to Swagger skip generate API for specified properties when combined with the above **SwaggerIgnoreFilter**.
 
 ```csharp {linenos=false,hl_lines=[1,3],linenostart=1}
-    using Juice.CompnentModel;
+    using Juice.ComponentModel;
     public class ViewMode{
         [ApiIgnore]
         public int OnlyAppearInJSON { get; set; }
@@ -70,4 +70,4 @@ This attribute is useful to Swagger skip generate API for specified properties w
 ```
 
 The library can be accessed via Nuget:
-- [Juice](https://www.nuget.org/packages/Juice.AspNetCore)
+- [Juice](https://www.nuget.org/packages/Juice)

@@ -11,16 +11,16 @@ First, we add the **[TestCaseOrderer]** attribute to the xUnit test class then a
 
 ```csharp {linenos=false,hl_lines=[1,2,5,11],linenostart=1}
     using Juice.XUnit;
-    [TestCaseOrderer("Juice.XUnit.PriorityOrderer", "Juice.XUnit")]
+    [TestCaseOrderer(typeof(PriorityOrderer))]
     public class EFTest
     {
-        [Fact(TestPriority(99)]
+        [Fact, TestPriority(99)]
         public async Task Shoud_run_first()
         {
             
         }
 
-        [Fact(TestPriority(98)]
+        [Fact, TestPriority(98)]
         public async Task Shoud_run_second()
         {
             

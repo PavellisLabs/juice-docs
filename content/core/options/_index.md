@@ -21,7 +21,7 @@ To use *IOptionsMutable\<T\>* we must also register some required services.
 
 ```csharp {linenos=false,hl_lines=[2,5,11],linenostart=1}
     ...
-    using Juice.Extensions.Options.DependencyInjection;
+    using Microsoft.Extensions.DependencyInjection;
     ...
     // your changed options will be write to {WorkingDirectory}/appsettings.Development.json
     services.UseOptionsMutableFileStore("appsettings.Development.json");
@@ -46,62 +46,49 @@ We can also call *UpdateAsync* method to update options.
 
 #### Per-tenant Options
 
-Use *ITenantsOptions\<T\>* to access per-tenant configured options.
-
-```cs
-    // Per-tenant options snapshot
-    public interface ITenantsOptions<T> : IOptionsSnapshot<T> where T : class, new()
-    {
-    }
-```
+Use *ConfigurePerTenant\<T\>* to configure per-tenant options, then read them through *IOptionsSnapshot\<T\>*.
 
 We will register tenant configuration services to use per-tenant options accessor.
 ```csharp {linenos=false,hl_lines=[2,6, 9],linenostart=1}
     ...
-    using Juice.Extensions.Options.DependencyInjection;
+    using Microsoft.Extensions.DependencyInjection;
     ...
 
     // register tenant configuration services
-    services.AddTenantsConfiguration().AddTenantsJsonFile("appsettings.Development.json");
+    services.AddTenantConfiguration().AddTenantJsonFile("appsettings.Development.json");
 
     // configure typed options
-    services.ConfigureTenantsOptions<Options>("Options");
+    services.ConfigurePerTenant<Options>("Options");
 
     ...
 
-    // use ITenantsOptions like IOptionsSnapshot
-    var options = serviceProvider.GetRequiredService<ITenantsOptions<Options>>();
+    // use IOptionsSnapshot as usual, values come from the current tenant
+    var options = serviceProvider.GetRequiredService<IOptionsSnapshot<Options>>();
 
 ```
-NOTE: It requires [ITenant service]({{< ref "core/multitenant/_index.md" >}})
+NOTE: It requires *ITenantAccessor*, see [multi-tenant]({{< ref "core/multitenant/_index.md" >}})
 #### Per-tenant Mutable Options
 
-This is combined of per-tenant options and mutable options.
-```cs
-    public interface ITenantsOptionsMutable<T> : ITenantsOptions<T>, IOptionsMutable<T>
-        where T : class, new()
-    {
-    }
-```
+This is combined of per-tenant options and mutable options. *ConfigureMutablePerTenant<T>* registers a scoped *IOptionsMutable<T>*.
 
 ```csharp {linenos=false,hl_lines=[2,6, 9, 12],linenostart=1}
     ...
-    using Juice.Extensions.Options.DependencyInjection;
+    using Microsoft.Extensions.DependencyInjection;
     ...
 
     // register tenant configuration services
-    services.AddTenantsConfiguration().AddTenantsJsonFile("appsettings.Development.json");
+    services.AddTenantConfiguration().AddTenantJsonFile("appsettings.Development.json");
 
     // register multi-tenant mutable configuration source
-    services.UseTenantsOptionsMutableFileStore("appsettings.Development.json");
+    services.UseTenantOptionsMutableFileStore("appsettings.Development.json");
 
     // configure multi-tenant mutable options
-    services.ConfigureTenantsOptionsMutable<Options>("Options");
+    services.ConfigureMutablePerTenant<Options>("Options");
 
     ...
 
-    // use ITenantsOptionsMutable like IOptionsSnapshot
-    var options = serviceProvider.GetRequiredService<ITenantsOptionsMutable<Options>>();
+    // use IOptionsMutable like IOptionsSnapshot
+    var options = serviceProvider.GetRequiredService<IOptionsMutable<Options>>();
 
     // now we can update Options
     await options.UpdateAsync(o => {
@@ -109,7 +96,7 @@ This is combined of per-tenant options and mutable options.
     });
 
 ```
-NOTE: It requires [ITenant service]({{< ref "core/multitenant/_index.md" >}})
+NOTE: It requires *ITenantAccessor*, see [multi-tenant]({{< ref "core/multitenant/_index.md" >}})
 
 The library can be accessed via Nuget:
 - [Juice.Extensions.Options](https://www.nuget.org/packages/Juice.Extensions.Options)

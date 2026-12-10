@@ -12,24 +12,21 @@ However, if you wish to customize logging system for special purpose,
 then you can inherit the *LoggerProvider* abstract class:
 
 ```csharp {linenos=false,linenostart=1}
-    public abstract class LoggerProvider : IDisposable,
-        ILoggerProvider, ISupportExternalScope
+    public abstract class LoggerProvider : IDisposable, ILoggerProvider
     {
         ...
-
-        public IExternalScopeProvider ScopeProvider { get; }
 
         /// <summary>
         /// Writes the specified log information to a log file.
         /// </summary>
-        public abstract void WriteLog<TState>(LogEntry<TState> entry, string formattedMessage);
+        public abstract void WriteLog<TState>(LogEntry<TState> entry, string formattedMessage, IExternalScopeProvider? scopeProvider);
 
         #region IDisposable Support
 
         /// <summary>
-        /// Cleanup resources on disposing.
+        /// Cleanup resources on disposing, override it to release your own resources.
         /// </summary>
-        protected abstract void Cleanup();
+        protected virtual void Dispose(bool disposing) { ... }
 
         ...
 

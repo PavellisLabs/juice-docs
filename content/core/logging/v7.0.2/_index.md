@@ -66,7 +66,7 @@ Or register to existing application logging builder:
 ```
 
 
-See [Background service logging]({{<ref "bg_service/logging/_index.md" >}}) and [XUnit output logging]({{<ref "core/xunit/logging/_index.md" >}}) for example.
+See [Logging services]({{<ref "other_services/logging/_index.md" >}}) and [XUnit output logging]({{<ref "core/xunit/logging/_index.md" >}}) for example.
 
 The library can be accessed via Nuget:
 - [Juice.Extensions.Logging](https://www.nuget.org/packages/Juice.Extensions.Logging)
