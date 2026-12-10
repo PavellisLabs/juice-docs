@@ -12,13 +12,13 @@ So we can add **[IgnoreOnCIFact]** or **[IgnoreOnCITheory]** attribute to specif
     using Juice.XUnit;
     public class EFTest
     {
-        [IgnoreOnCIFact(TestPriority(99)]
+        [IgnoreOnCIFact, TestPriority(99)]
         public async Task Shoud_run_first()
         {
             
         }
 
-        [IgnoreOnCITheory(TestPriority(98)]
+        [IgnoreOnCITheory, TestPriority(98)]
         [InlineData("SqlServer")]
         [InlineData("PostgreSQL")]
         public async Task Shoud_run_second(string provider)

@@ -7,7 +7,7 @@ weight: 2
 ---
 
 #### Quick access
-- [ExternalScopeLoggerProvider](#use-externalscopeloggerprovider-to-share-scopes)
+- [ExternalScopeLoggerProvider](#use-externalscopeloggerprovider-to-share-scopes-since-703)
 
 #### Use ExternalScopeLoggerProvider to share scopes (since 7.0.3)
 The abstract class *LoggerProvider* should no longer inherit the interface *ISupportExternalScope* but use the *ExternalScopeLoggerProvider* instead.
