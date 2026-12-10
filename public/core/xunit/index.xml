@@ -27,14 +27,14 @@
       <link>https://juice.pavellis.com/core/xunit/priority/index.html</link>
       <pubDate>Tue, 11 Apr 2023 17:20:57 +0700</pubDate>
       <guid>https://juice.pavellis.com/core/xunit/priority/index.html</guid>
-      <description>Here is an approach for in-order testing.&#xA;First, we add the [TestCaseOrderer] attribute to the xUnit test class then add the [TestPriority] attribute to the test method. The test method with higher Priority will run first.&#xA;using Juice.XUnit; [TestCaseOrderer(&#34;Juice.XUnit.PriorityOrderer&#34;, &#34;Juice.XUnit&#34;)] public class EFTest { [Fact(TestPriority(99)] public async Task Shoud_run_first() { } [Fact(TestPriority(98)] public async Task Shoud_run_second() { } }&#xD;The library can be accessed via Nuget:</description>
+      <description>Here is an approach for in-order testing.&#xA;First, we add the [TestCaseOrderer] attribute to the xUnit test class then add the [TestPriority] attribute to the test method. The test method with higher Priority will run first.&#xA;using Juice.XUnit; [TestCaseOrderer(typeof(PriorityOrderer))] public class EFTest { [Fact, TestPriority(99)] public async Task Shoud_run_first() { } [Fact, TestPriority(98)] public async Task Shoud_run_second() { } }&#xD;The library can be accessed via Nuget:</description>
     </item>
     <item>
       <title>CI-Ignore</title>
       <link>https://juice.pavellis.com/core/xunit/ci_ignore/index.html</link>
       <pubDate>Tue, 11 Apr 2023 17:21:32 +0700</pubDate>
       <guid>https://juice.pavellis.com/core/xunit/ci_ignore/index.html</guid>
-      <description>Some special tests require special conditions so we have to ignore them in the CI test. So we can add [IgnoreOnCIFact] or [IgnoreOnCITheory] attribute to specified tests to bypass.&#xA;using Juice.XUnit; public class EFTest { [IgnoreOnCIFact(TestPriority(99)] public async Task Shoud_run_first() { } [IgnoreOnCITheory(TestPriority(98)] [InlineData(&#34;SqlServer&#34;)] [InlineData(&#34;PostgreSQL&#34;)] public async Task Shoud_run_second(string provider) { } }&#xD;The library can be accessed via Nuget:</description>
+      <description>Some special tests require special conditions so we have to ignore them in the CI test. So we can add [IgnoreOnCIFact] or [IgnoreOnCITheory] attribute to specified tests to bypass.&#xA;using Juice.XUnit; public class EFTest { [IgnoreOnCIFact, TestPriority(99)] public async Task Shoud_run_first() { } [IgnoreOnCITheory, TestPriority(98)] [InlineData(&#34;SqlServer&#34;)] [InlineData(&#34;PostgreSQL&#34;)] public async Task Shoud_run_second(string provider) { } }&#xD;The library can be accessed via Nuget:</description>
     </item>
   </channel>
 </rss>

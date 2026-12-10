@@ -7,44 +7,44 @@
     <meta name="generator" content="Relearn 7.6.1+4407b4364ab6f7477f7671fbd20c0494bade40ee">
     <meta name="description" content="Mutable Options To change options in the application, we can use IOptionsMutable&lt;T&gt; interface:
 public interface IOptionsMutable&lt;out T&gt; : IOptionsSnapshot&lt;T&gt; where T : class, new() { // Update T field by field Task&lt;bool&gt; UpdateAsync(Action&lt;T&gt; applyChanges); }To use IOptionsMutable&lt;T&gt; we must also register some required services.
-... using Juice.Extensions.Options.DependencyInjection; ... // your changed options will be write to {WorkingDirectory}/appsettings.Development.json services.UseOptionsMutableFileStore(&#34;appsettings.Development.json&#34;); // OR separated appsettings file for strongly typed // services.UseOptionsMutableFileStore&lt;Options&gt;($&#34;appsettings.Separated.Development.json&#34;); // configure your Options class before use services.ConfigureMutable&lt;Options&gt;(configuration.GetSection(&#34;Options&#34;));After that, we can inject IOptionsMutable&lt;Options&gt; and use it like IOptionsSnapshot&lt;Options&gt;. We can also call UpdateAsync method to update options.">
+... using Microsoft.Extensions.DependencyInjection; ... // your changed options will be write to {WorkingDirectory}/appsettings.Development.json services.UseOptionsMutableFileStore(&#34;appsettings.Development.json&#34;); // OR separated appsettings file for strongly typed // services.UseOptionsMutableFileStore&lt;Options&gt;($&#34;appsettings.Separated.Development.json&#34;); // configure your Options class before use services.ConfigureMutable&lt;Options&gt;(configuration.GetSection(&#34;Options&#34;));After that, we can inject IOptionsMutable&lt;Options&gt; and use it like IOptionsSnapshot&lt;Options&gt;. We can also call UpdateAsync method to update options.">
     <meta name="author" content="">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Options :: Juice&#39;s documentation">
     <meta name="twitter:description" content="Mutable Options To change options in the application, we can use IOptionsMutable&lt;T&gt; interface:
 public interface IOptionsMutable&lt;out T&gt; : IOptionsSnapshot&lt;T&gt; where T : class, new() { // Update T field by field Task&lt;bool&gt; UpdateAsync(Action&lt;T&gt; applyChanges); }To use IOptionsMutable&lt;T&gt; we must also register some required services.
-... using Juice.Extensions.Options.DependencyInjection; ... // your changed options will be write to {WorkingDirectory}/appsettings.Development.json services.UseOptionsMutableFileStore(&#34;appsettings.Development.json&#34;); // OR separated appsettings file for strongly typed // services.UseOptionsMutableFileStore&lt;Options&gt;($&#34;appsettings.Separated.Development.json&#34;); // configure your Options class before use services.ConfigureMutable&lt;Options&gt;(configuration.GetSection(&#34;Options&#34;));After that, we can inject IOptionsMutable&lt;Options&gt; and use it like IOptionsSnapshot&lt;Options&gt;. We can also call UpdateAsync method to update options.">
+... using Microsoft.Extensions.DependencyInjection; ... // your changed options will be write to {WorkingDirectory}/appsettings.Development.json services.UseOptionsMutableFileStore(&#34;appsettings.Development.json&#34;); // OR separated appsettings file for strongly typed // services.UseOptionsMutableFileStore&lt;Options&gt;($&#34;appsettings.Separated.Development.json&#34;); // configure your Options class before use services.ConfigureMutable&lt;Options&gt;(configuration.GetSection(&#34;Options&#34;));After that, we can inject IOptionsMutable&lt;Options&gt; and use it like IOptionsSnapshot&lt;Options&gt;. We can also call UpdateAsync method to update options.">
     <meta property="og:url" content="https://juice.pavellis.com/core/options/index.html">
     <meta property="og:site_name" content="Juice&#39;s documentation">
     <meta property="og:title" content="Options :: Juice&#39;s documentation">
     <meta property="og:description" content="Mutable Options To change options in the application, we can use IOptionsMutable&lt;T&gt; interface:
 public interface IOptionsMutable&lt;out T&gt; : IOptionsSnapshot&lt;T&gt; where T : class, new() { // Update T field by field Task&lt;bool&gt; UpdateAsync(Action&lt;T&gt; applyChanges); }To use IOptionsMutable&lt;T&gt; we must also register some required services.
-... using Juice.Extensions.Options.DependencyInjection; ... // your changed options will be write to {WorkingDirectory}/appsettings.Development.json services.UseOptionsMutableFileStore(&#34;appsettings.Development.json&#34;); // OR separated appsettings file for strongly typed // services.UseOptionsMutableFileStore&lt;Options&gt;($&#34;appsettings.Separated.Development.json&#34;); // configure your Options class before use services.ConfigureMutable&lt;Options&gt;(configuration.GetSection(&#34;Options&#34;));After that, we can inject IOptionsMutable&lt;Options&gt; and use it like IOptionsSnapshot&lt;Options&gt;. We can also call UpdateAsync method to update options.">
+... using Microsoft.Extensions.DependencyInjection; ... // your changed options will be write to {WorkingDirectory}/appsettings.Development.json services.UseOptionsMutableFileStore(&#34;appsettings.Development.json&#34;); // OR separated appsettings file for strongly typed // services.UseOptionsMutableFileStore&lt;Options&gt;($&#34;appsettings.Separated.Development.json&#34;); // configure your Options class before use services.ConfigureMutable&lt;Options&gt;(configuration.GetSection(&#34;Options&#34;));After that, we can inject IOptionsMutable&lt;Options&gt; and use it like IOptionsSnapshot&lt;Options&gt;. We can also call UpdateAsync method to update options.">
     <meta property="og:locale" content="en_us">
     <meta property="og:type" content="website">
     <meta itemprop="name" content="Options :: Juice&#39;s documentation">
     <meta itemprop="description" content="Mutable Options To change options in the application, we can use IOptionsMutable&lt;T&gt; interface:
 public interface IOptionsMutable&lt;out T&gt; : IOptionsSnapshot&lt;T&gt; where T : class, new() { // Update T field by field Task&lt;bool&gt; UpdateAsync(Action&lt;T&gt; applyChanges); }To use IOptionsMutable&lt;T&gt; we must also register some required services.
-... using Juice.Extensions.Options.DependencyInjection; ... // your changed options will be write to {WorkingDirectory}/appsettings.Development.json services.UseOptionsMutableFileStore(&#34;appsettings.Development.json&#34;); // OR separated appsettings file for strongly typed // services.UseOptionsMutableFileStore&lt;Options&gt;($&#34;appsettings.Separated.Development.json&#34;); // configure your Options class before use services.ConfigureMutable&lt;Options&gt;(configuration.GetSection(&#34;Options&#34;));After that, we can inject IOptionsMutable&lt;Options&gt; and use it like IOptionsSnapshot&lt;Options&gt;. We can also call UpdateAsync method to update options.">
+... using Microsoft.Extensions.DependencyInjection; ... // your changed options will be write to {WorkingDirectory}/appsettings.Development.json services.UseOptionsMutableFileStore(&#34;appsettings.Development.json&#34;); // OR separated appsettings file for strongly typed // services.UseOptionsMutableFileStore&lt;Options&gt;($&#34;appsettings.Separated.Development.json&#34;); // configure your Options class before use services.ConfigureMutable&lt;Options&gt;(configuration.GetSection(&#34;Options&#34;));After that, we can inject IOptionsMutable&lt;Options&gt; and use it like IOptionsSnapshot&lt;Options&gt;. We can also call UpdateAsync method to update options.">
     <meta itemprop="datePublished" content="2023-04-03T20:22:57+07:00">
     <meta itemprop="dateModified" content="2023-04-03T20:22:57+07:00">
-    <meta itemprop="wordCount" content="262">
+    <meta itemprop="wordCount" content="250">
     <title>Options :: Juice&#39;s documentation</title>
     <link href="/core/options/index.xml" rel="alternate" type="application/rss+xml" title="Options :: Juice&#39;s documentation">
-    <link href="/images/favicon.svg?1796113933" rel="icon" type="image/svg+xml">
-    <link href="/images/favicon.png?1796113933" rel="icon" type="image/png">
-    <link href="/images/favicon.ico?1796113933" rel="icon" type="image/x-icon" sizes="any">
-    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796113933" rel="stylesheet">
-    <link href="/css/theme.min.css?1796113933" rel="stylesheet">
-    <link href="/css/format-html.min.css?1796113933" rel="stylesheet" id="R-format-style">
-    <link href="/css/auto-complete/auto-complete.min.css?1796113933" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.en.min.js?1796113933" defer></script>
-    <script src="/js/search.min.js?1796113933" defer></script>
+    <link href="/images/favicon.svg?1796869268" rel="icon" type="image/svg+xml">
+    <link href="/images/favicon.png?1796869268" rel="icon" type="image/png">
+    <link href="/images/favicon.ico?1796869268" rel="icon" type="image/x-icon" sizes="any">
+    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796869268" rel="stylesheet">
+    <link href="/css/theme.min.css?1796869268" rel="stylesheet">
+    <link href="/css/format-html.min.css?1796869268" rel="stylesheet" id="R-format-style">
+    <link href="/css/auto-complete/auto-complete.min.css?1796869268" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796869268" defer></script>
+    <script src="/js/search.min.js?1796869268" defer></script>
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -54,7 +54,7 @@ public interface IOptionsMutable&lt;out T&gt; : IOptionsSnapshot&lt;T&gt; where 
       window.relearn.relBaseUri='..\/..';
       window.relearn.absBaseUri='https:\/\/juice.pavellis.com';
       window.relearn.contentLangs=['en'];
-      window.relearn.index_js_url="/searchindex.en.js?1796113933";
+      window.relearn.index_js_url="/searchindex.en.js?1796869268";
       window.relearn.disableAnchorCopy=false;
       window.relearn.disableAnchorScrolling=false;
       window.relearn.disableInlineCopyToClipboard=false;
@@ -158,7 +158,7 @@ public interface IOptionsMutable&lt;out T&gt; : IOptionsSnapshot&lt;T&gt; where 
 </span></span><span style="display:flex;"><span>    }</span></span></code></pre></div>
 <p>To use <em>IOptionsMutable&lt;T&gt;</em> we must also register some required services.</p>
 <div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;display:grid;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span>    ...
-</span></span><span style="display:flex; background-color:#3c3d38"><span>    <span style="color:#66d9ef">using</span> Juice.Extensions.Options.DependencyInjection;
+</span></span><span style="display:flex; background-color:#3c3d38"><span>    <span style="color:#66d9ef">using</span> Microsoft.Extensions.DependencyInjection;
 </span></span><span style="display:flex;"><span>    ...
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">// your changed options will be write to {WorkingDirectory}/appsettings.Development.json</span>
 </span></span><span style="display:flex; background-color:#3c3d38"><span>    services.UseOptionsMutableFileStore(<span style="color:#e6db74">&#34;appsettings.Development.json&#34;</span>);
@@ -175,56 +175,48 @@ We can also call <em>UpdateAsync</em> method to update options.</p>
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">//o.Something = &#34;something else&#34;;</span>
 </span></span><span style="display:flex;"><span>    });</span></span></code></pre></div>
 <h4 id="per-tenant-options">Per-tenant Options</h4>
-<p>Use <em>ITenantsOptions&lt;T&gt;</em> to access per-tenant configured options.</p>
-<div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cs" data-lang="cs"><span style="display:flex;"><span>    <span style="color:#75715e">// Per-tenant options snapshot</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">ITenantsOptions</span>&lt;T&gt; : IOptionsSnapshot&lt;T&gt; <span style="color:#66d9ef">where</span> T : class, <span style="color:#66d9ef">new</span>()
-</span></span><span style="display:flex;"><span>    {
-</span></span><span style="display:flex;"><span>    }</span></span></code></pre></div>
+<p>Use <em>ConfigurePerTenant&lt;T&gt;</em> to configure per-tenant options, then read them through <em>IOptionsSnapshot&lt;T&gt;</em>.</p>
 <p>We will register tenant configuration services to use per-tenant options accessor.</p>
 <div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;display:grid;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span>    ...
-</span></span><span style="display:flex; background-color:#3c3d38"><span>    <span style="color:#66d9ef">using</span> Juice.Extensions.Options.DependencyInjection;
+</span></span><span style="display:flex; background-color:#3c3d38"><span>    <span style="color:#66d9ef">using</span> Microsoft.Extensions.DependencyInjection;
 </span></span><span style="display:flex;"><span>    ...
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">// register tenant configuration services</span>
-</span></span><span style="display:flex; background-color:#3c3d38"><span>    services.AddTenantsConfiguration().AddTenantsJsonFile(<span style="color:#e6db74">&#34;appsettings.Development.json&#34;</span>);
+</span></span><span style="display:flex; background-color:#3c3d38"><span>    services.AddTenantConfiguration().AddTenantJsonFile(<span style="color:#e6db74">&#34;appsettings.Development.json&#34;</span>);
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">// configure typed options</span>
-</span></span><span style="display:flex; background-color:#3c3d38"><span>    services.ConfigureTenantsOptions&lt;Options&gt;(<span style="color:#e6db74">&#34;Options&#34;</span>);
+</span></span><span style="display:flex; background-color:#3c3d38"><span>    services.ConfigurePerTenant&lt;Options&gt;(<span style="color:#e6db74">&#34;Options&#34;</span>);
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    ...
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// use ITenantsOptions like IOptionsSnapshot</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">var</span> options = serviceProvider.GetRequiredService&lt;ITenantsOptions&lt;Options&gt;&gt;();</span></span></code></pre></div>
-<p>NOTE: It requires <a href="https://juice.pavellis.com/core/multitenant/">ITenant service</a></p>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// use IOptionsSnapshot as usual, values come from the current tenant</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">var</span> options = serviceProvider.GetRequiredService&lt;IOptionsSnapshot&lt;Options&gt;&gt;();</span></span></code></pre></div>
+<p>NOTE: It requires <em>ITenantAccessor</em>, see <a href="https://juice.pavellis.com/core/multitenant/">multi-tenant</a></p>
 <h4 id="per-tenant-mutable-options">Per-tenant Mutable Options</h4>
-<p>This is combined of per-tenant options and mutable options.</p>
-<div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cs" data-lang="cs"><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">ITenantsOptionsMutable</span>&lt;T&gt; : ITenantsOptions&lt;T&gt;, IOptionsMutable&lt;T&gt;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">where</span> T : class, <span style="color:#66d9ef">new</span>()
-</span></span><span style="display:flex;"><span>    {
-</span></span><span style="display:flex;"><span>    }</span></span></code></pre></div>
+<p>This is combined of per-tenant options and mutable options. <em>ConfigureMutablePerTenant<!-- raw HTML omitted --></em> registers a scoped <em>IOptionsMutable<!-- raw HTML omitted --></em>.</p>
 <div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;display:grid;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span>    ...
-</span></span><span style="display:flex; background-color:#3c3d38"><span>    <span style="color:#66d9ef">using</span> Juice.Extensions.Options.DependencyInjection;
+</span></span><span style="display:flex; background-color:#3c3d38"><span>    <span style="color:#66d9ef">using</span> Microsoft.Extensions.DependencyInjection;
 </span></span><span style="display:flex;"><span>    ...
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">// register tenant configuration services</span>
-</span></span><span style="display:flex; background-color:#3c3d38"><span>    services.AddTenantsConfiguration().AddTenantsJsonFile(<span style="color:#e6db74">&#34;appsettings.Development.json&#34;</span>);
+</span></span><span style="display:flex; background-color:#3c3d38"><span>    services.AddTenantConfiguration().AddTenantJsonFile(<span style="color:#e6db74">&#34;appsettings.Development.json&#34;</span>);
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">// register multi-tenant mutable configuration source</span>
-</span></span><span style="display:flex; background-color:#3c3d38"><span>    services.UseTenantsOptionsMutableFileStore(<span style="color:#e6db74">&#34;appsettings.Development.json&#34;</span>);
+</span></span><span style="display:flex; background-color:#3c3d38"><span>    services.UseTenantOptionsMutableFileStore(<span style="color:#e6db74">&#34;appsettings.Development.json&#34;</span>);
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">// configure multi-tenant mutable options</span>
-</span></span><span style="display:flex; background-color:#3c3d38"><span>    services.ConfigureTenantsOptionsMutable&lt;Options&gt;(<span style="color:#e6db74">&#34;Options&#34;</span>);
+</span></span><span style="display:flex; background-color:#3c3d38"><span>    services.ConfigureMutablePerTenant&lt;Options&gt;(<span style="color:#e6db74">&#34;Options&#34;</span>);
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    ...
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// use ITenantsOptionsMutable like IOptionsSnapshot</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">var</span> options = serviceProvider.GetRequiredService&lt;ITenantsOptionsMutable&lt;Options&gt;&gt;();
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// use IOptionsMutable like IOptionsSnapshot</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">var</span> options = serviceProvider.GetRequiredService&lt;IOptionsMutable&lt;Options&gt;&gt;();
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">// now we can update Options</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">await</span> options.UpdateAsync(o =&gt; {
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">//o.Something = &#34;something else&#34;;</span>
 </span></span><span style="display:flex;"><span>    });</span></span></code></pre></div>
-<p>NOTE: It requires <a href="https://juice.pavellis.com/core/multitenant/">ITenant service</a></p>
+<p>NOTE: It requires <em>ITenantAccessor</em>, see <a href="https://juice.pavellis.com/core/multitenant/">multi-tenant</a></p>
 <p>The library can be accessed via Nuget:</p>
 <ul>
 <li><a href="https://www.nuget.org/packages/Juice.Extensions.Options" rel="external" target="_blank">Juice.Extensions.Options</a></li>
@@ -317,8 +309,8 @@ We can also call <em>UpdateAsync</em> method to update options.</p>
 <div id="R-footer"><p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart"></i></a> by <a href="https://gohugo.io/">Hugo</a></p></div>
       </div>
     </aside>
-    <script src="/js/clipboard/clipboard.min.js?1796113933" defer></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796113933" defer></script>
-    <script src="/js/theme.min.js?1796113933" defer></script>
+    <script src="/js/clipboard/clipboard.min.js?1796869268" defer></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796869268" defer></script>
+    <script src="/js/theme.min.js?1796869268" defer></script>
   </body>
 </html>

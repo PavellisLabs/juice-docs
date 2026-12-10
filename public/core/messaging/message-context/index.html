@@ -24,23 +24,23 @@ MessageContext must be initialized at every entry point — HTTP requests, backg
 MessageContext must be initialized at every entry point — HTTP requests, background consumers, test methods, and hosted services. If not initialized, any code that reads MessageContext.Current will throw InvalidOperationException.">
     <meta itemprop="datePublished" content="2026-03-14T00:00:00+00:00">
     <meta itemprop="dateModified" content="2026-03-14T00:00:00+00:00">
-    <meta itemprop="wordCount" content="1877">
+    <meta itemprop="wordCount" content="1898">
     <title>MessageContext :: Juice&#39;s documentation</title>
     <link href="/core/messaging/message-context/index.xml" rel="alternate" type="application/rss+xml" title="MessageContext :: Juice&#39;s documentation">
-    <link href="/images/favicon.svg?1796113933" rel="icon" type="image/svg+xml">
-    <link href="/images/favicon.png?1796113933" rel="icon" type="image/png">
-    <link href="/images/favicon.ico?1796113933" rel="icon" type="image/x-icon" sizes="any">
-    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796113933" rel="stylesheet">
-    <link href="/css/theme.min.css?1796113933" rel="stylesheet">
-    <link href="/css/format-html.min.css?1796113933" rel="stylesheet" id="R-format-style">
-    <link href="/css/auto-complete/auto-complete.min.css?1796113933" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.en.min.js?1796113933" defer></script>
-    <script src="/js/search.min.js?1796113933" defer></script>
+    <link href="/images/favicon.svg?1796869268" rel="icon" type="image/svg+xml">
+    <link href="/images/favicon.png?1796869268" rel="icon" type="image/png">
+    <link href="/images/favicon.ico?1796869268" rel="icon" type="image/x-icon" sizes="any">
+    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796869268" rel="stylesheet">
+    <link href="/css/theme.min.css?1796869268" rel="stylesheet">
+    <link href="/css/format-html.min.css?1796869268" rel="stylesheet" id="R-format-style">
+    <link href="/css/auto-complete/auto-complete.min.css?1796869268" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796869268" defer></script>
+    <script src="/js/search.min.js?1796869268" defer></script>
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -50,7 +50,7 @@ MessageContext must be initialized at every entry point — HTTP requests, backg
       window.relearn.relBaseUri='..\/..\/..';
       window.relearn.absBaseUri='https:\/\/juice.pavellis.com';
       window.relearn.contentLangs=['en'];
-      window.relearn.index_js_url="/searchindex.en.js?1796113933";
+      window.relearn.index_js_url="/searchindex.en.js?1796869268";
       window.relearn.disableAnchorCopy=false;
       window.relearn.disableAnchorScrolling=false;
       window.relearn.disableInlineCopyToClipboard=false;
@@ -314,7 +314,7 @@ unrelated work.</p>
     Note over ServiceB: MessageContext.Clear()</pre>
 <blockquote>
 <p><strong>CorrelationId</strong> stays the same across the entire chain — enabling end-to-end tracing.
-<strong>CausationId</strong> links each step to its parent, creating a causal chain.
+<strong>CausationId</strong> links each step to its parent message (the consumer sets it to the incoming message id), creating a causal chain.
 <strong>Source</strong> identifies which service/entry point produced each message.</p></blockquote>
 <hr>
 <h2 id="initialization-methods">Initialization Methods</h2>
@@ -590,12 +590,12 @@ manual setup needed:</p>
   <tbody>
       <tr>
           <td><code>RabbitMQConsumerEngine</code></td>
-          <td>From incoming message headers (<code>x-correlation-id</code>, <code>x-causation-id</code>)</td>
+          <td>From incoming message headers (<code>x-correlation-id</code>, <code>x-message-id</code>); <code>CausationId</code> is the incoming message id</td>
           <td>Consumer service key</td>
       </tr>
       <tr>
           <td><code>LocalTransportPublisher</code></td>
-          <td>Restored from outbox headers when <code>MessageContext</code> is not initialized</td>
+          <td>Restored from the outbox headers whenever they are present</td>
           <td><code>x-source</code> header value, or <code>&quot;local&quot;</code> fallback</td>
       </tr>
   </tbody>
@@ -649,13 +649,13 @@ full story of any request across services.</p>
     subgraph CAU[&#34;CausationId&#34;]
         direction LR
         C2[&#34;&#39;What directly caused this step?&#39;&#34;]
-        C3[&#34;Points to the ExecutionId of the parent step&lt;br/&gt;Forms a parent → child chain&#34;]
+        C3[&#34;Points to the MessageId of the message being handled&lt;br/&gt;Forms a parent → child chain&#34;]
     end
 
     subgraph EXE[&#34;ExecutionId&#34;]
         direction LR
         C4[&#34;&#39;Which specific handler ran?&#39;&#34;]
-        C5[&#34;Unique per entry point execution&lt;br/&gt;Becomes the CausationId of downstream messages&#34;]
+        C5[&#34;Unique per entry point execution&lt;br/&gt;Written to the outbox x-causation-id header&#34;]
     end
 
     subgraph SRC[&#34;Source&#34;]
@@ -677,19 +677,19 @@ services. Here is what <code>MessageContext</code> captures at each step:</p>
     Note over Orders: CorrelationId = cor-001&lt;br/&gt;ExecutionId = exec-A&lt;br/&gt;Source = &#34;orders-api&#34;
 
     Orders-&gt;&gt;Inventory: OrderCreatedEvent
-    Note right of Orders: Headers:&lt;br/&gt;x-correlation-id: cor-001&lt;br/&gt;x-causation-id: exec-A
+    Note right of Orders: Headers:&lt;br/&gt;x-correlation-id: cor-001&lt;br/&gt;x-message-id: msg-1
 
-    Note over Inventory: CorrelationId = cor-001 ✓&lt;br/&gt;CausationId = exec-A&lt;br/&gt;ExecutionId = exec-B&lt;br/&gt;Source = &#34;inventory&#34;
+    Note over Inventory: CorrelationId = cor-001 ✓&lt;br/&gt;CausationId = msg-1&lt;br/&gt;ExecutionId = exec-B&lt;br/&gt;Source = &#34;inventory&#34;
 
     Inventory-&gt;&gt;Shipping: StockReservedEvent
-    Note right of Inventory: Headers:&lt;br/&gt;x-correlation-id: cor-001&lt;br/&gt;x-causation-id: exec-B
+    Note right of Inventory: Headers:&lt;br/&gt;x-correlation-id: cor-001&lt;br/&gt;x-message-id: msg-2
 
-    Note over Shipping: CorrelationId = cor-001 ✓&lt;br/&gt;CausationId = exec-B&lt;br/&gt;ExecutionId = exec-C&lt;br/&gt;Source = &#34;shipping&#34;
+    Note over Shipping: CorrelationId = cor-001 ✓&lt;br/&gt;CausationId = msg-2&lt;br/&gt;ExecutionId = exec-C&lt;br/&gt;Source = &#34;shipping&#34;
 
     Shipping-&gt;&gt;Notify: ShipmentScheduledEvent
-    Note right of Shipping: Headers:&lt;br/&gt;x-correlation-id: cor-001&lt;br/&gt;x-causation-id: exec-C
+    Note right of Shipping: Headers:&lt;br/&gt;x-correlation-id: cor-001&lt;br/&gt;x-message-id: msg-3
 
-    Note over Notify: CorrelationId = cor-001 ✓&lt;br/&gt;CausationId = exec-C&lt;br/&gt;ExecutionId = exec-D&lt;br/&gt;Source = &#34;notifications&#34;</pre>
+    Note over Notify: CorrelationId = cor-001 ✓&lt;br/&gt;CausationId = msg-3&lt;br/&gt;ExecutionId = exec-D&lt;br/&gt;Source = &#34;notifications&#34;</pre>
 <h3 id="querying-logs-with-messagecontext">Querying logs with MessageContext</h3>
 <p>Every step in the chain shares <code>CorrelationId = cor-001</code>. With structured logging, you
 can reconstruct the full request flow:</p>
@@ -699,24 +699,24 @@ can reconstruct the full request flow:</p>
 |-----------|-------------|----------------|--------------|--------------------------------|
 | 10:00:01  | orders-api  | cor-001        | null         | POST /orders received          |
 | 10:00:02  | orders-api  | cor-001        | null         | OrderCreatedEvent published    |
-| 10:00:03  | inventory   | cor-001        | exec-A       | OrderCreatedEvent handled      |
-| 10:00:03  | inventory   | cor-001        | exec-A       | StockReservedEvent published   |
-| 10:00:04  | shipping    | cor-001        | exec-B       | StockReservedEvent handled     |
-| 10:00:05  | shipping    | cor-001        | exec-B       | ShipmentScheduledEvent published|
-| 10:00:06  | notifications| cor-001       | exec-C       | Email sent to customer         |</code></pre></div>
+| 10:00:03  | inventory   | cor-001        | msg-1        | OrderCreatedEvent handled      |
+| 10:00:03  | inventory   | cor-001        | msg-1        | StockReservedEvent published   |
+| 10:00:04  | shipping    | cor-001        | msg-2        | StockReservedEvent handled     |
+| 10:00:05  | shipping    | cor-001        | msg-2        | ShipmentScheduledEvent published|
+| 10:00:06  | notifications| cor-001       | msg-3        | Email sent to customer         |</code></pre></div>
 <h3 id="building-a-causation-tree">Building a causation tree</h3>
 <p>Using <code>CausationId</code>, you can reconstruct the exact causal chain — which event triggered
 which downstream event:</p>
 <pre class="mermaid align-center ">flowchart TD
-    A[&#34;POST /orders&lt;br/&gt;&lt;small&gt;exec-A | orders-api&lt;/small&gt;&#34;]
-    B[&#34;OrderCreatedEvent&lt;br/&gt;&lt;small&gt;exec-B | inventory&lt;br/&gt;caused by: exec-A&lt;/small&gt;&#34;]
-    C[&#34;StockReservedEvent&lt;br/&gt;&lt;small&gt;exec-C | shipping&lt;br/&gt;caused by: exec-B&lt;/small&gt;&#34;]
-    D[&#34;ShipmentScheduledEvent&lt;br/&gt;&lt;small&gt;exec-D | notifications&lt;br/&gt;caused by: exec-C&lt;/small&gt;&#34;]
+    A[&#34;POST /orders&lt;br/&gt;&lt;small&gt;orders-api&lt;/small&gt;&#34;]
+    B[&#34;OrderCreatedEvent&lt;br/&gt;&lt;small&gt;msg-1 | handled by inventory&lt;br/&gt;CausationId = msg-1&lt;/small&gt;&#34;]
+    C[&#34;StockReservedEvent&lt;br/&gt;&lt;small&gt;msg-2 | handled by shipping&lt;br/&gt;CausationId = msg-2&lt;/small&gt;&#34;]
+    D[&#34;ShipmentScheduledEvent&lt;br/&gt;&lt;small&gt;msg-3 | handled by notifications&lt;br/&gt;CausationId = msg-3&lt;/small&gt;&#34;]
 
     A --&gt;|&#34;causation&#34;| B --&gt;|&#34;causation&#34;| C --&gt;|&#34;causation&#34;| D</pre>
-<p>This tree answers: <em>&ldquo;The customer got a shipping notification (exec-D) because shipping
-scheduled a shipment (exec-C) because inventory reserved stock (exec-B) because the
-user placed an order (exec-A).&rdquo;</em></p>
+<p>This tree answers: <em>&ldquo;The customer got a shipping notification (msg-3) because shipping
+scheduled a shipment (msg-2) because inventory reserved stock (msg-1) because the
+user placed an order.&rdquo;</em></p>
 <h3 id="practical-uses">Practical uses</h3>
 <table>
   <thead>
@@ -754,8 +754,8 @@ user placed an order (exec-A).&rdquo;</em></p>
       </tr>
       <tr>
           <td><strong>&ldquo;Fan-out: what did this event trigger?&rdquo;</strong></td>
-          <td><code>ExecutionId</code> as parent</td>
-          <td>Find all messages where <code>CausationId</code> = this <code>ExecutionId</code></td>
+          <td><code>MessageId</code> as parent</td>
+          <td>Find all steps where <code>CausationId</code> = this message&rsquo;s <code>MessageId</code></td>
       </tr>
   </tbody>
 </table>
@@ -876,22 +876,22 @@ logging of correlation IDs needed.</p></blockquote>
 <div id="R-footer"><p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart"></i></a> by <a href="https://gohugo.io/">Hugo</a></p></div>
       </div>
     </aside>
-    <script src="/js/clipboard/clipboard.min.js?1796113933" defer></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796113933" defer></script>
-    <script src="/js/js-yaml/js-yaml.min.js?1796113933" defer></script>
-    <script src="/js/d3/d3-color.min.js?1796113933" defer></script>
-    <script src="/js/d3/d3-dispatch.min.js?1796113933" defer></script>
-    <script src="/js/d3/d3-drag.min.js?1796113933" defer></script>
-    <script src="/js/d3/d3-ease.min.js?1796113933" defer></script>
-    <script src="/js/d3/d3-interpolate.min.js?1796113933" defer></script>
-    <script src="/js/d3/d3-selection.min.js?1796113933" defer></script>
-    <script src="/js/d3/d3-timer.min.js?1796113933" defer></script>
-    <script src="/js/d3/d3-transition.min.js?1796113933" defer></script>
-    <script src="/js/d3/d3-zoom.min.js?1796113933" defer></script>
-    <script src="/js/mermaid/mermaid.min.js?1796113933" defer></script>
+    <script src="/js/clipboard/clipboard.min.js?1796869268" defer></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796869268" defer></script>
+    <script src="/js/js-yaml/js-yaml.min.js?1796869268" defer></script>
+    <script src="/js/d3/d3-color.min.js?1796869268" defer></script>
+    <script src="/js/d3/d3-dispatch.min.js?1796869268" defer></script>
+    <script src="/js/d3/d3-drag.min.js?1796869268" defer></script>
+    <script src="/js/d3/d3-ease.min.js?1796869268" defer></script>
+    <script src="/js/d3/d3-interpolate.min.js?1796869268" defer></script>
+    <script src="/js/d3/d3-selection.min.js?1796869268" defer></script>
+    <script src="/js/d3/d3-timer.min.js?1796869268" defer></script>
+    <script src="/js/d3/d3-transition.min.js?1796869268" defer></script>
+    <script src="/js/d3/d3-zoom.min.js?1796869268" defer></script>
+    <script src="/js/mermaid/mermaid.min.js?1796869268" defer></script>
     <script>
       window.relearn.themeUseMermaid = JSON.parse("{}");
     </script>
-    <script src="/js/theme.min.js?1796113933" defer></script>
+    <script src="/js/theme.min.js?1796869268" defer></script>
   </body>
 </html>

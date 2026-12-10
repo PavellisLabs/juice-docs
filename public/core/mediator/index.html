@@ -5,42 +5,42 @@
     <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
     <meta name="generator" content="Hugo 0.144.0">
     <meta name="generator" content="Relearn 7.6.1+4407b4364ab6f7477f7671fbd20c0494bade40ee">
-    <meta name="description" content="MediatR provides three in-process messaging patterns. In Juice v9 all three can extend MessageBase so every message carries MessageId, CreatedAt, and TenantId automatically.
-Pattern Interface Handler interface Use when Request/Response IRequest&lt;TResponse&gt; IRequestHandler&lt;T, TResponse&gt; Command or query — exactly one handler, returns a result Notification INotification INotificationHandler&lt;T&gt; In-process fan-out — multiple handlers, no return value Stream Request IStreamRequest&lt;TResponse&gt; IStreamRequestHandler&lt;T, TResponse&gt; Async streaming — handler yields items one at a time NuGet Package Package Purpose MediatR Core MediatR library Juice.MediatR.Behaviors IdempotencyRequestBehavior&lt;,&gt;, TransactionBehavior&lt;,,&gt; Juice.MediatR.Contracts IIdempotentRequest interface Request / Response — Commands and Queries A request routes to exactly one handler and always returns a result. Use it for commands (state-changing operations) and queries (read-only operations).">
+    <meta name="description" content="The Juice mediator (package Juice.MediatR, namespace Juice.MediatR) provides three in-process messaging patterns. Requests and notifications extend MessageBase (they implement IMessage) so every message carries MessageId, CreatedAt, and TenantId automatically. Stream requests do not implement IMessage.
+Pattern Interface Handler interface Use when Request/Response IRequest&lt;TResponse&gt; IRequestHandler&lt;T, TResponse&gt; Command or query — exactly one handler, returns a result Notification INotification INotificationHandler&lt;T&gt; In-process fan-out — multiple handlers, no return value Stream Request IStreamRequest&lt;TResponse&gt; IStreamRequestHandler&lt;T, TResponse&gt; Async streaming — handler yields items one at a time NuGet Package Package Purpose Juice.MediatR The mediator: IMediator, handlers, pipeline behaviors Juice.MediatR.Behaviors IdempotencyRequestBehavior&lt;,&gt;, TransactionBehavior&lt;,,&gt; Juice.MediatR.Contracts IIdempotentRequest interface Request / Response — Commands and Queries A request routes to exactly one handler and always returns a result. Use it for commands (state-changing operations) and queries (read-only operations).">
     <meta name="author" content="">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Mediator :: Juice&#39;s documentation">
-    <meta name="twitter:description" content="MediatR provides three in-process messaging patterns. In Juice v9 all three can extend MessageBase so every message carries MessageId, CreatedAt, and TenantId automatically.
-Pattern Interface Handler interface Use when Request/Response IRequest&lt;TResponse&gt; IRequestHandler&lt;T, TResponse&gt; Command or query — exactly one handler, returns a result Notification INotification INotificationHandler&lt;T&gt; In-process fan-out — multiple handlers, no return value Stream Request IStreamRequest&lt;TResponse&gt; IStreamRequestHandler&lt;T, TResponse&gt; Async streaming — handler yields items one at a time NuGet Package Package Purpose MediatR Core MediatR library Juice.MediatR.Behaviors IdempotencyRequestBehavior&lt;,&gt;, TransactionBehavior&lt;,,&gt; Juice.MediatR.Contracts IIdempotentRequest interface Request / Response — Commands and Queries A request routes to exactly one handler and always returns a result. Use it for commands (state-changing operations) and queries (read-only operations).">
+    <meta name="twitter:description" content="The Juice mediator (package Juice.MediatR, namespace Juice.MediatR) provides three in-process messaging patterns. Requests and notifications extend MessageBase (they implement IMessage) so every message carries MessageId, CreatedAt, and TenantId automatically. Stream requests do not implement IMessage.
+Pattern Interface Handler interface Use when Request/Response IRequest&lt;TResponse&gt; IRequestHandler&lt;T, TResponse&gt; Command or query — exactly one handler, returns a result Notification INotification INotificationHandler&lt;T&gt; In-process fan-out — multiple handlers, no return value Stream Request IStreamRequest&lt;TResponse&gt; IStreamRequestHandler&lt;T, TResponse&gt; Async streaming — handler yields items one at a time NuGet Package Package Purpose Juice.MediatR The mediator: IMediator, handlers, pipeline behaviors Juice.MediatR.Behaviors IdempotencyRequestBehavior&lt;,&gt;, TransactionBehavior&lt;,,&gt; Juice.MediatR.Contracts IIdempotentRequest interface Request / Response — Commands and Queries A request routes to exactly one handler and always returns a result. Use it for commands (state-changing operations) and queries (read-only operations).">
     <meta property="og:url" content="https://juice.pavellis.com/core/mediator/index.html">
     <meta property="og:site_name" content="Juice&#39;s documentation">
     <meta property="og:title" content="Mediator :: Juice&#39;s documentation">
-    <meta property="og:description" content="MediatR provides three in-process messaging patterns. In Juice v9 all three can extend MessageBase so every message carries MessageId, CreatedAt, and TenantId automatically.
-Pattern Interface Handler interface Use when Request/Response IRequest&lt;TResponse&gt; IRequestHandler&lt;T, TResponse&gt; Command or query — exactly one handler, returns a result Notification INotification INotificationHandler&lt;T&gt; In-process fan-out — multiple handlers, no return value Stream Request IStreamRequest&lt;TResponse&gt; IStreamRequestHandler&lt;T, TResponse&gt; Async streaming — handler yields items one at a time NuGet Package Package Purpose MediatR Core MediatR library Juice.MediatR.Behaviors IdempotencyRequestBehavior&lt;,&gt;, TransactionBehavior&lt;,,&gt; Juice.MediatR.Contracts IIdempotentRequest interface Request / Response — Commands and Queries A request routes to exactly one handler and always returns a result. Use it for commands (state-changing operations) and queries (read-only operations).">
+    <meta property="og:description" content="The Juice mediator (package Juice.MediatR, namespace Juice.MediatR) provides three in-process messaging patterns. Requests and notifications extend MessageBase (they implement IMessage) so every message carries MessageId, CreatedAt, and TenantId automatically. Stream requests do not implement IMessage.
+Pattern Interface Handler interface Use when Request/Response IRequest&lt;TResponse&gt; IRequestHandler&lt;T, TResponse&gt; Command or query — exactly one handler, returns a result Notification INotification INotificationHandler&lt;T&gt; In-process fan-out — multiple handlers, no return value Stream Request IStreamRequest&lt;TResponse&gt; IStreamRequestHandler&lt;T, TResponse&gt; Async streaming — handler yields items one at a time NuGet Package Package Purpose Juice.MediatR The mediator: IMediator, handlers, pipeline behaviors Juice.MediatR.Behaviors IdempotencyRequestBehavior&lt;,&gt;, TransactionBehavior&lt;,,&gt; Juice.MediatR.Contracts IIdempotentRequest interface Request / Response — Commands and Queries A request routes to exactly one handler and always returns a result. Use it for commands (state-changing operations) and queries (read-only operations).">
     <meta property="og:locale" content="en_us">
     <meta property="og:type" content="website">
     <meta itemprop="name" content="Mediator :: Juice&#39;s documentation">
-    <meta itemprop="description" content="MediatR provides three in-process messaging patterns. In Juice v9 all three can extend MessageBase so every message carries MessageId, CreatedAt, and TenantId automatically.
-Pattern Interface Handler interface Use when Request/Response IRequest&lt;TResponse&gt; IRequestHandler&lt;T, TResponse&gt; Command or query — exactly one handler, returns a result Notification INotification INotificationHandler&lt;T&gt; In-process fan-out — multiple handlers, no return value Stream Request IStreamRequest&lt;TResponse&gt; IStreamRequestHandler&lt;T, TResponse&gt; Async streaming — handler yields items one at a time NuGet Package Package Purpose MediatR Core MediatR library Juice.MediatR.Behaviors IdempotencyRequestBehavior&lt;,&gt;, TransactionBehavior&lt;,,&gt; Juice.MediatR.Contracts IIdempotentRequest interface Request / Response — Commands and Queries A request routes to exactly one handler and always returns a result. Use it for commands (state-changing operations) and queries (read-only operations).">
+    <meta itemprop="description" content="The Juice mediator (package Juice.MediatR, namespace Juice.MediatR) provides three in-process messaging patterns. Requests and notifications extend MessageBase (they implement IMessage) so every message carries MessageId, CreatedAt, and TenantId automatically. Stream requests do not implement IMessage.
+Pattern Interface Handler interface Use when Request/Response IRequest&lt;TResponse&gt; IRequestHandler&lt;T, TResponse&gt; Command or query — exactly one handler, returns a result Notification INotification INotificationHandler&lt;T&gt; In-process fan-out — multiple handlers, no return value Stream Request IStreamRequest&lt;TResponse&gt; IStreamRequestHandler&lt;T, TResponse&gt; Async streaming — handler yields items one at a time NuGet Package Package Purpose Juice.MediatR The mediator: IMediator, handlers, pipeline behaviors Juice.MediatR.Behaviors IdempotencyRequestBehavior&lt;,&gt;, TransactionBehavior&lt;,,&gt; Juice.MediatR.Contracts IIdempotentRequest interface Request / Response — Commands and Queries A request routes to exactly one handler and always returns a result. Use it for commands (state-changing operations) and queries (read-only operations).">
     <meta itemprop="datePublished" content="2023-04-03T20:23:50+07:00">
     <meta itemprop="dateModified" content="2023-04-03T20:23:50+07:00">
-    <meta itemprop="wordCount" content="553">
+    <meta itemprop="wordCount" content="637">
     <title>Mediator :: Juice&#39;s documentation</title>
     <link href="/core/mediator/index.xml" rel="alternate" type="application/rss+xml" title="Mediator :: Juice&#39;s documentation">
-    <link href="/images/favicon.svg?1796113933" rel="icon" type="image/svg+xml">
-    <link href="/images/favicon.png?1796113933" rel="icon" type="image/png">
-    <link href="/images/favicon.ico?1796113933" rel="icon" type="image/x-icon" sizes="any">
-    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796113933" rel="stylesheet">
-    <link href="/css/theme.min.css?1796113933" rel="stylesheet">
-    <link href="/css/format-html.min.css?1796113933" rel="stylesheet" id="R-format-style">
-    <link href="/css/auto-complete/auto-complete.min.css?1796113933" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.en.min.js?1796113933" defer></script>
-    <script src="/js/search.min.js?1796113933" defer></script>
+    <link href="/images/favicon.svg?1796869268" rel="icon" type="image/svg+xml">
+    <link href="/images/favicon.png?1796869268" rel="icon" type="image/png">
+    <link href="/images/favicon.ico?1796869268" rel="icon" type="image/x-icon" sizes="any">
+    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796869268" rel="stylesheet">
+    <link href="/css/theme.min.css?1796869268" rel="stylesheet">
+    <link href="/css/format-html.min.css?1796869268" rel="stylesheet" id="R-format-style">
+    <link href="/css/auto-complete/auto-complete.min.css?1796869268" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796869268" defer></script>
+    <script src="/js/search.min.js?1796869268" defer></script>
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -50,7 +50,7 @@ Pattern Interface Handler interface Use when Request/Response IRequest&lt;TRespo
       window.relearn.relBaseUri='..\/..';
       window.relearn.absBaseUri='https:\/\/juice.pavellis.com';
       window.relearn.contentLangs=['en'];
-      window.relearn.index_js_url="/searchindex.en.js?1796113933";
+      window.relearn.index_js_url="/searchindex.en.js?1796869268";
       window.relearn.disableAnchorCopy=false;
       window.relearn.disableAnchorScrolling=false;
       window.relearn.disableInlineCopyToClipboard=false;
@@ -155,8 +155,9 @@ Pattern Interface Handler interface Use when Request/Response IRequest&lt;TRespo
 
 <h1 id="mediator">Mediator</h1>
 
-<p>MediatR provides three in-process messaging patterns. In Juice v9 all three can extend
-<code>MessageBase</code> so every message carries <code>MessageId</code>, <code>CreatedAt</code>, and <code>TenantId</code> automatically.</p>
+<p>The Juice mediator (package <code>Juice.MediatR</code>, namespace <code>Juice.MediatR</code>) provides three in-process messaging patterns. Requests and notifications
+extend <code>MessageBase</code> (they implement <code>IMessage</code>) so every message carries <code>MessageId</code>, <code>CreatedAt</code>, and <code>TenantId</code> automatically.
+Stream requests do not implement <code>IMessage</code>.</p>
 <table>
   <thead>
       <tr>
@@ -198,8 +199,8 @@ Pattern Interface Handler interface Use when Request/Response IRequest&lt;TRespo
   </thead>
   <tbody>
       <tr>
-          <td><a href="https://www.nuget.org/packages/MediatR" rel="external" target="_blank">MediatR</a></td>
-          <td>Core MediatR library</td>
+          <td><a href="https://www.nuget.org/packages/Juice.MediatR" rel="external" target="_blank">Juice.MediatR</a></td>
+          <td>The mediator: <code>IMediator</code>, handlers, pipeline behaviors</td>
       </tr>
       <tr>
           <td><a href="https://www.nuget.org/packages/Juice.MediatR.Behaviors" rel="external" target="_blank">Juice.MediatR.Behaviors</a></td>
@@ -232,11 +233,11 @@ Pattern Interface Handler interface Use when Request/Response IRequest&lt;TRespo
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex; background-color:#3c3d38"><span>    <span style="color:#66d9ef">public</span> CreateOrderCommandHandler(AppDbContext db) =&gt; _db = db;
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">async</span> Task&lt;IOperationResult&gt; Handle(CreateOrderCommand cmd, CancellationToken ct)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">async</span> ValueTask&lt;IOperationResult&gt; Handle(CreateOrderCommand cmd, CancellationToken ct)
 </span></span><span style="display:flex; background-color:#3c3d38"><span>    {
 </span></span><span style="display:flex;"><span>        _db.Orders.Add(<span style="color:#66d9ef">new</span> Order(cmd.OrderId, cmd.CustomerId));
 </span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">await</span> _db.SaveChangesAsync(ct);
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> OperationResult.Success();
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> OperationResult.Success;
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>}</span></span></code></pre></div>
 <p><strong>Dispatch:</strong></p>
@@ -251,7 +252,7 @@ broadcast a domain event to multiple in-process listeners without coupling them 
 <p><strong>Implement handlers (as many as needed):</strong></p>
 <div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;display:grid;"><code class="language-csharp" data-lang="csharp"><span style="display:flex; background-color:#3c3d38"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">SendStatusEmailHandler</span> : INotificationHandler&lt;OrderStatusChangedNotification&gt;
 </span></span><span style="display:flex;"><span>{
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">async</span> Task Handle(OrderStatusChangedNotification n, CancellationToken ct)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">async</span> ValueTask Handle(OrderStatusChangedNotification n, CancellationToken ct)
 </span></span><span style="display:flex;"><span>    {
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">// send email ...</span>
 </span></span><span style="display:flex;"><span>    }
@@ -259,7 +260,7 @@ broadcast a domain event to multiple in-process listeners without coupling them 
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">WriteAuditLogHandler</span> : INotificationHandler&lt;OrderStatusChangedNotification&gt;
 </span></span><span style="display:flex; background-color:#3c3d38"><span>{
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">async</span> Task Handle(OrderStatusChangedNotification n, CancellationToken ct)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">async</span> ValueTask Handle(OrderStatusChangedNotification n, CancellationToken ct)
 </span></span><span style="display:flex;"><span>    {
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">// write audit entry ...</span>
 </span></span><span style="display:flex;"><span>    }
@@ -267,9 +268,11 @@ broadcast a domain event to multiple in-process listeners without coupling them 
 <p><strong>Dispatch:</strong></p>
 <div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;display:grid;"><code class="language-csharp" data-lang="csharp"><span style="display:flex; background-color:#3c3d38"><span><span style="color:#66d9ef">await</span> mediator.Publish(<span style="color:#66d9ef">new</span> OrderStatusChangedNotification(orderId, <span style="color:#e6db74">&#34;Shipped&#34;</span>));</span></span></code></pre></div>
 <blockquote>
-<p><strong>Sequential execution</strong>: Handlers run one after another in registration order by default.
-An exception in one handler stops the remaining handlers. For fire-and-forget or parallel
-dispatch, implement a custom <code>INotificationPublisher</code> and register it with MediatR.</p></blockquote>
+<p><strong>Parallel execution</strong>: By default the handlers of a notification run in parallel and are awaited together.
+Implement the <code>ISequenceNotification</code> marker on the notification to run its handlers one after another in
+registration order, or call <code>UseDefaultPublishStrategy(NotificationPublishStrategy.Sequential)</code> on the
+<code>MediatorBuilder</code> to make that the default (for example when handlers share a scoped <code>DbContext</code>).
+Implement <code>IFireAndForgetNotification</code> to publish without waiting for the handlers.</p></blockquote>
 <hr>
 <h2 id="stream-request--async-streaming">Stream Request — Async Streaming</h2>
 <p>A stream request returns <code>IAsyncEnumerable&lt;TResponse&gt;</code>. The handler yields items one at a
@@ -305,7 +308,7 @@ server-sent event feeds.</p>
 </span></span><span style="display:flex;"><span>}</span></span></code></pre></div>
 <hr>
 <h2 id="registration">Registration</h2>
-<p>Register MediatR once, scanning all handler types from your assembly:</p>
+<p>Register the mediator once, scanning all handler types from your assembly:</p>
 <div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;display:grid;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span>services.AddMediatR(cfg =&gt;
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex; background-color:#3c3d38"><span>    cfg.RegisterServicesFromAssembly(<span style="color:#66d9ef">typeof</span>(MyHandler).Assembly);
@@ -313,6 +316,8 @@ server-sent event feeds.</p>
 </span></span><span style="display:flex; background-color:#3c3d38"><span>    cfg.AddIdempotencyRequestBehavior();                    <span style="color:#75715e">// deduplication — requires IIdempotentRequest</span>
 </span></span><span style="display:flex; background-color:#3c3d38"><span>    cfg.AddOpenBehavior(<span style="color:#66d9ef">typeof</span>(AppTransactionBehavior&lt;,&gt;)); <span style="color:#75715e">// transaction — requires Outbox setup</span>
 </span></span><span style="display:flex;"><span>});</span></span></code></pre></div>
+<p>Mediator telemetry (a span and the <code>juice.mediator.*</code> metrics) is opt-in: add <code>cfg.AddTelemetry()</code>
+(or <code>services.AddMediatorTelemetry()</code>), or call <code>AddJuiceOpenTelemetry()</code>, which adds it.</p>
 <p><code>RegisterServicesFromAssembly</code> discovers and registers all three handler types automatically:</p>
 <table>
   <thead>
@@ -341,7 +346,10 @@ server-sent event feeds.</p>
   </tbody>
 </table>
 <p>Handlers support full constructor injection. Scoped services such as <code>DbContext</code> and
-repositories resolve correctly because MediatR resolves handlers within the active DI scope.</p>
+repositories resolve correctly because the mediator resolves handlers within the active DI scope.</p>
+<p><code>TransactionBehavior</code> begins its transaction after the handler returns. For locks and
+check-then-insert in a handler, see
+<a href="https://juice.pavellis.com/core/messaging/outbox/#handlers-run-outside-the-transaction">Handlers run outside the transaction</a>.</p>
 <hr>
 <h2 id="see-also">See also</h2>
 <ul>
@@ -438,8 +446,8 @@ repositories resolve correctly because MediatR resolves handlers within the acti
 <div id="R-footer"><p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart"></i></a> by <a href="https://gohugo.io/">Hugo</a></p></div>
       </div>
     </aside>
-    <script src="/js/clipboard/clipboard.min.js?1796113933" defer></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796113933" defer></script>
-    <script src="/js/theme.min.js?1796113933" defer></script>
+    <script src="/js/clipboard/clipboard.min.js?1796869268" defer></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796869268" defer></script>
+    <script src="/js/theme.min.js?1796869268" defer></script>
   </body>
 </html>

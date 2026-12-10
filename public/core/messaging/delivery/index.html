@@ -24,23 +24,23 @@ When to use You have Outbox Setup configured and need a delivery worker You want
 When to use You have Outbox Setup configured and need a delivery worker You want to run the delivery worker in a separate process from the outbox-writing service You need retry backoff, stuck-message recovery, and a health check for the delivery backlog Prerequisites Outbox Setup — the OutboxEvent and OutboxDelivery tables must exist and be populated by IOutboxService&lt;TContext&gt;.">
     <meta itemprop="datePublished" content="2026-02-19T00:00:00+00:00">
     <meta itemprop="dateModified" content="2026-02-19T00:00:00+00:00">
-    <meta itemprop="wordCount" content="1136">
+    <meta itemprop="wordCount" content="1184">
     <title>Delivery Setup :: Juice&#39;s documentation</title>
     <link href="/core/messaging/delivery/index.xml" rel="alternate" type="application/rss+xml" title="Delivery Setup :: Juice&#39;s documentation">
-    <link href="/images/favicon.svg?1796113933" rel="icon" type="image/svg+xml">
-    <link href="/images/favicon.png?1796113933" rel="icon" type="image/png">
-    <link href="/images/favicon.ico?1796113933" rel="icon" type="image/x-icon" sizes="any">
-    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796113933" rel="stylesheet">
-    <link href="/css/theme.min.css?1796113933" rel="stylesheet">
-    <link href="/css/format-html.min.css?1796113933" rel="stylesheet" id="R-format-style">
-    <link href="/css/auto-complete/auto-complete.min.css?1796113933" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.en.min.js?1796113933" defer></script>
-    <script src="/js/search.min.js?1796113933" defer></script>
+    <link href="/images/favicon.svg?1796869268" rel="icon" type="image/svg+xml">
+    <link href="/images/favicon.png?1796869268" rel="icon" type="image/png">
+    <link href="/images/favicon.ico?1796869268" rel="icon" type="image/x-icon" sizes="any">
+    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796869268" rel="stylesheet">
+    <link href="/css/theme.min.css?1796869268" rel="stylesheet">
+    <link href="/css/format-html.min.css?1796869268" rel="stylesheet" id="R-format-style">
+    <link href="/css/auto-complete/auto-complete.min.css?1796869268" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796869268" defer></script>
+    <script src="/js/search.min.js?1796869268" defer></script>
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -50,7 +50,7 @@ When to use You have Outbox Setup configured and need a delivery worker You want
       window.relearn.relBaseUri='..\/..\/..';
       window.relearn.absBaseUri='https:\/\/juice.pavellis.com';
       window.relearn.contentLangs=['en'];
-      window.relearn.index_js_url="/searchindex.en.js?1796113933";
+      window.relearn.index_js_url="/searchindex.en.js?1796869268";
       window.relearn.disableAnchorCopy=false;
       window.relearn.disableAnchorScrolling=false;
       window.relearn.disableInlineCopyToClipboard=false;
@@ -317,8 +317,18 @@ a built-in default; you only need to specify the fields you want to override.</p
       </tr>
       <tr>
           <td><code>MaxRetryAttempts</code></td>
-          <td>3</td>
+          <td>20</td>
           <td>Number of retry attempts before the record stays in <code>Failed</code></td>
+      </tr>
+      <tr>
+          <td><code>MaxRetryDelay</code></td>
+          <td>5 minutes</td>
+          <td>Longest wait between two attempts; the backoff is capped at it</td>
+      </tr>
+      <tr>
+          <td><code>MaxConcurrency</code></td>
+          <td>10</td>
+          <td>How many transactions&rsquo; messages are sent at the same time, on a publisher that supports it</td>
       </tr>
   </tbody>
 </table>
@@ -411,7 +421,7 @@ into the shared options.</p>
 </span></span><span style="display:flex;"><span>    .AddDeliveryPolicies(opts =&gt;
 </span></span><span style="display:flex;"><span>    {
 </span></span><span style="display:flex;"><span>        opts.DefaultPolicy = <span style="color:#66d9ef">new</span> PolicyConfiguration { BatchSize = <span style="color:#ae81ff">20</span> };
-</span></span><span style="display:flex;"><span>        opts.Policies[<span style="color:#e6db74">&#34;rabbitmq:retry:*&#34;</span>] = <span style="color:#66d9ef">new</span> PolicyConfiguration { BatchSize = <span style="color:#ae81ff">5</span> };
+</span></span><span style="display:flex;"><span>        opts.Policies[<span style="color:#e6db74">&#34;rabbitmq:retry-failed:*&#34;</span>] = <span style="color:#66d9ef">new</span> PolicyConfiguration { BatchSize = <span style="color:#ae81ff">5</span> };
 </span></span><span style="display:flex;"><span>    })
 </span></span><span style="display:flex;"><span>    .AddDeliveryPolicies(opts =&gt;
 </span></span><span style="display:flex;"><span>    {
@@ -442,7 +452,7 @@ which in turn inherits from the global <code>DefaultPolicy</code>. Only a global
 <hr>
 <h2 id="retry-backoff-schedule">Retry Backoff Schedule</h2>
 <p>The default policy uses exponential backoff:
-<code>delay = InitialRetryDelay × RetryDelayMultiplier^(attempt - 1)</code></p>
+<code>delay = min(InitialRetryDelay × RetryDelayMultiplier^(attempt - 1), MaxRetryDelay)</code></p>
 <p>With built-in defaults (<code>InitialRetryDelay = 5s</code>, <code>RetryDelayMultiplier = 2.0</code>):</p>
 <table>
   <thead>
@@ -464,9 +474,17 @@ which in turn inherits from the global <code>DefaultPolicy</code>. Only a global
           <td>3rd retry</td>
           <td>20 seconds</td>
       </tr>
+      <tr>
+          <td>4th – 6th retry</td>
+          <td>40, 80, 160 seconds</td>
+      </tr>
+      <tr>
+          <td>7th retry onwards</td>
+          <td>300 seconds (the <code>MaxRetryDelay</code> cap)</td>
+      </tr>
   </tbody>
 </table>
-<p>Records that exhaust <code>MaxRetryAttempts</code> (default 3) remain in <code>Failed</code> state for audit.</p>
+<p>Records that exhaust <code>MaxRetryAttempts</code> (default 20) remain in <code>Failed</code> state for audit.</p>
 <p><strong>Override the retry behaviour</strong> via a processor or global policy:</p>
 <div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span>delivery.AddDeliveryPolicies(opts =&gt;
 </span></span><span style="display:flex;"><span>    opts.DefaultPolicy = <span style="color:#66d9ef">new</span> PolicyConfiguration
@@ -491,8 +509,7 @@ InProgress
     └──► Failed      (recover-timeout — InProgress for &gt; configured timeout is reset to Failed)
 
 DeliveryState values: NotPublished=0, InProgress=1, Published=2, Failed=3, Skipped=4</code></pre></div>
-<p>Messages that fail permanently remain in <code>Failed</code> state for audit. <code>Skipped</code> is used
-when a publishing policy has no matching route.</p>
+<p>Messages that fail permanently remain in <code>Failed</code> state for audit. <code>Skipped</code> exists in the enum, but nothing sets it today.</p>
 <hr>
 <h2 id="health-check">Health Check</h2>
 <p>Register <code>AddOutboxDeliveryHealthCheck</code> to expose a <code>live</code> health endpoint that alerts
@@ -615,8 +632,8 @@ check — there are no <code>InProgress</code> records to monitor in a process t
 <div id="R-footer"><p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart"></i></a> by <a href="https://gohugo.io/">Hugo</a></p></div>
       </div>
     </aside>
-    <script src="/js/clipboard/clipboard.min.js?1796113933" defer></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796113933" defer></script>
-    <script src="/js/theme.min.js?1796113933" defer></script>
+    <script src="/js/clipboard/clipboard.min.js?1796869268" defer></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796869268" defer></script>
+    <script src="/js/theme.min.js?1796869268" defer></script>
   </body>
 </html>

@@ -24,23 +24,23 @@ When to use Your service needs to receive integration events published by other 
 When to use Your service needs to receive integration events published by other services You want automatic idempotent event handling without writing deduplication logic in handlers You need dead-letter exchange (DLX) support for unhandled or failed messages Prerequisites Internal Messaging Setup — required for IIdempotencyService registration, which IntegrationEventDispatcher resolves at startup.">
     <meta itemprop="datePublished" content="2026-02-19T00:00:00+00:00">
     <meta itemprop="dateModified" content="2026-02-19T00:00:00+00:00">
-    <meta itemprop="wordCount" content="869">
+    <meta itemprop="wordCount" content="893">
     <title>Consumption Setup :: Juice&#39;s documentation</title>
     <link href="/core/messaging/consumption/index.xml" rel="alternate" type="application/rss+xml" title="Consumption Setup :: Juice&#39;s documentation">
-    <link href="/images/favicon.svg?1796113933" rel="icon" type="image/svg+xml">
-    <link href="/images/favicon.png?1796113933" rel="icon" type="image/png">
-    <link href="/images/favicon.ico?1796113933" rel="icon" type="image/x-icon" sizes="any">
-    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796113933" rel="stylesheet">
-    <link href="/css/theme.min.css?1796113933" rel="stylesheet">
-    <link href="/css/format-html.min.css?1796113933" rel="stylesheet" id="R-format-style">
-    <link href="/css/auto-complete/auto-complete.min.css?1796113933" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.en.min.js?1796113933" defer></script>
-    <script src="/js/search.min.js?1796113933" defer></script>
+    <link href="/images/favicon.svg?1796869268" rel="icon" type="image/svg+xml">
+    <link href="/images/favicon.png?1796869268" rel="icon" type="image/png">
+    <link href="/images/favicon.ico?1796869268" rel="icon" type="image/x-icon" sizes="any">
+    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796869268" rel="stylesheet">
+    <link href="/css/theme.min.css?1796869268" rel="stylesheet">
+    <link href="/css/format-html.min.css?1796869268" rel="stylesheet" id="R-format-style">
+    <link href="/css/auto-complete/auto-complete.min.css?1796869268" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796869268" defer></script>
+    <script src="/js/search.min.js?1796869268" defer></script>
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -50,7 +50,7 @@ When to use Your service needs to receive integration events published by other 
       window.relearn.relBaseUri='..\/..\/..';
       window.relearn.absBaseUri='https:\/\/juice.pavellis.com';
       window.relearn.contentLangs=['en'];
-      window.relearn.index_js_url="/searchindex.en.js?1796113933";
+      window.relearn.index_js_url="/searchindex.en.js?1796869268";
       window.relearn.disableAnchorCopy=false;
       window.relearn.disableAnchorScrolling=false;
       window.relearn.disableInlineCopyToClipboard=false;
@@ -335,25 +335,25 @@ middleware and attribute initialization options.</p>
           <td>Trace ID that spans the entire request chain</td>
       </tr>
       <tr>
-          <td><code>x-causation-id</code></td>
+          <td><code>x-message-id</code></td>
           <td><code>CausationId</code></td>
-          <td>ID of the message that caused this event</td>
+          <td>The consumer sets <code>CausationId</code> to the incoming message id</td>
       </tr>
       <tr>
           <td><code>x-tenant-id</code></td>
-          <td><code>TenantId</code></td>
-          <td>Tenant identifier for multi-tenant routing</td>
+          <td>—</td>
+          <td>Not part of <code>MessageContext</code>; the tenant goes to <code>EventDispatchContext.TenantId</code> and <code>IScopedTenantResolver</code></td>
       </tr>
   </tbody>
 </table>
 <hr>
 <h2 id="automatic-idempotency-in-integrationeventdispatcher">Automatic Idempotency in IntegrationEventDispatcher</h2>
-<p><code>IntegrationEventDispatcher</code> calls <code>IIdempotencyService.TryCreateRequestAsync(messageId, eventName)</code>
-<strong>before</strong> invoking any handler. If the <code>MessageId</code> already exists, the message is silently
-acknowledged and the handler is <strong>not</strong> invoked. No handler code changes are needed.</p>
+<p><code>IntegrationEventDispatcher</code> calls <code>IIdempotencyService.TryBeginRequestAsync(eventName, &quot;{Source}:{MessageId}&quot;)</code>
+<strong>before</strong> invoking any handler. If the key already completed, the dispatch result is <code>Duplicated</code>, the message is silently
+acknowledged and the handler is <strong>not</strong> invoked. If the same key is still in progress, the result is <code>InProgress</code>. No handler code changes are needed.</p>
 <blockquote>
 <p><strong>Key point</strong>: The same <code>IIdempotencyService</code> registration (Redis, EF, or caching) that
-guards <code>IIdempotentRequest</code> commands on the MediatR side also guards integration event
+guards <code>IIdempotentRequest</code> commands on the mediator side also guards integration event
 handlers on the consume side. One backend registration covers both.</p></blockquote>
 <hr>
 <h2 id="health-check">Health Check</h2>
@@ -468,8 +468,8 @@ If your service only consumes (no outbox or delivery), register only
 <div id="R-footer"><p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart"></i></a> by <a href="https://gohugo.io/">Hugo</a></p></div>
       </div>
     </aside>
-    <script src="/js/clipboard/clipboard.min.js?1796113933" defer></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796113933" defer></script>
-    <script src="/js/theme.min.js?1796113933" defer></script>
+    <script src="/js/clipboard/clipboard.min.js?1796869268" defer></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796869268" defer></script>
+    <script src="/js/theme.min.js?1796869268" defer></script>
   </body>
 </html>

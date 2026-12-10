@@ -3,7 +3,7 @@
   <channel>
     <title>Event bus :: Juice&#39;s documentation</title>
     <link>https://juice.pavellis.com/core/eventbus/index.html</link>
-    <description>ℹ v9 update This feature has been updated in Juice v9. See Messaging for the current API. The original v8.5.0 content is preserved here.&#xA;Versions&#xD;latest&#xD;7.x&#xD;To communicate between services we defined an IEventBus interface with a built-in RabbitMQ broker. Please follow up Implementing event-based communication between microservices for details.</description>
+    <description>ℹ v9 update This feature has been updated in Juice v9. See Messaging for the current API. The original v8.5.0 content is preserved here.&#xA;Versions&#xD;latest&#xD;7.x&#xD;To publish messages to a broker such as RabbitMQ or NATS we defined an IEventBus interface. Please follow up Implementing event-based communication between microservices for details.</description>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Tue, 24 Jun 2025 20:23:30 +0700</lastBuildDate>
@@ -13,7 +13,7 @@
       <link>https://juice.pavellis.com/core/eventbus/breaking/index.html</link>
       <pubDate>Tue, 24 Jun 2025 20:23:30 +0700</pubDate>
       <guid>https://juice.pavellis.com/core/eventbus/breaking/index.html</guid>
-      <description>Change RabbitMQ default behavior on handling failure From version 8.4.x, we added AckOnProcessed option in the RabbitMQOptions and change default behavior when IIntegrationEventHandler service found for incoming integration event but it throws an exception.&#xA;Before: the Nack message will be sent back to the broker, so the integration event will be processed repeatedly util it’s done. From 8.4.x: the Ack message will be sent back to the broker, so the integration event will be processed once, even if it fails. Tenant intended when publish message IEventBus now added tenantId parameter into PublishAsync method to supports multi-tenant.</description>
+      <description>Change RabbitMQ default behavior on handling failure From version 8.5.0, we changed the default behavior of the RabbitMQ consumer (see ProcessMaxRetries and ProcessRetryDelayMs in the RabbitMQOptions) when IIntegrationEventHandler service found for incoming integration event but it throws an exception.&#xA;Before: the Nack message will be sent back to the broker, so the integration event will be processed repeatedly util it’s done. From 8.5.0: the Ack message will be sent back to the broker, so the integration event will be processed once, even if it fails. Tenant intended when publish message IEventBus now added tenantId parameter into PublishAsync method to supports multi-tenant.</description>
     </item>
     <item>
       <title>Event bus</title>

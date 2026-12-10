@@ -7,44 +7,44 @@
     <meta name="generator" content="Relearn 7.6.1+4407b4364ab6f7477f7671fbd20c0494bade40ee">
     <meta name="description" content="This small feature is useful for build a monolithic application from multiple separated features. Developers can register services and configure their modules by themselves.
 Firstly, you need to implement the class that inherits from ModuleStartup for your features.
-using Juice.Modular; ... namespace Juice.Test { [Feature(Required = true)] public class TestModuleStartup : ModuleStartup{ // override ConfigureServices public override void ConfigureServices(IServiceCollection services, IMvcBuilder mvc, IWebHostEnvironment env, IConfigurationRoot configuration) { // configure your services } // override Configure public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IWebHostEnvironment env) { // configure application pipeline } // override OnShutdown public override void OnShutdown(IServiceProvider serviceProvider, IWebHostEnvironment env) { // release resources } } }The Feature attribute’s arguments:">
+using Juice.Modular; ... namespace Juice.Test { [Feature(Required = true)] public class TestModuleStartup : ModuleStartup{ // override ConfigureServices public override void ConfigureServices(IServiceCollection services, IMvcBuilder mvc, IWebHostEnvironment env, IConfiguration configuration) { // configure your services } // override ConfigurePipelineAsync public override ValueTask ConfigurePipelineAsync(IApplicationBuilder app, IEndpointRouteBuilder routes, IWebHostEnvironment env) { // configure application pipeline return ValueTask.CompletedTask; } // override ShutdownAsync public override ValueTask ShutdownAsync(IServiceProvider serviceProvider, IWebHostEnvironment env) { // release resources return ValueTask.CompletedTask; } } }The Feature attribute’s arguments:">
     <meta name="author" content="">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Modular :: Juice&#39;s documentation">
     <meta name="twitter:description" content="This small feature is useful for build a monolithic application from multiple separated features. Developers can register services and configure their modules by themselves.
 Firstly, you need to implement the class that inherits from ModuleStartup for your features.
-using Juice.Modular; ... namespace Juice.Test { [Feature(Required = true)] public class TestModuleStartup : ModuleStartup{ // override ConfigureServices public override void ConfigureServices(IServiceCollection services, IMvcBuilder mvc, IWebHostEnvironment env, IConfigurationRoot configuration) { // configure your services } // override Configure public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IWebHostEnvironment env) { // configure application pipeline } // override OnShutdown public override void OnShutdown(IServiceProvider serviceProvider, IWebHostEnvironment env) { // release resources } } }The Feature attribute’s arguments:">
+using Juice.Modular; ... namespace Juice.Test { [Feature(Required = true)] public class TestModuleStartup : ModuleStartup{ // override ConfigureServices public override void ConfigureServices(IServiceCollection services, IMvcBuilder mvc, IWebHostEnvironment env, IConfiguration configuration) { // configure your services } // override ConfigurePipelineAsync public override ValueTask ConfigurePipelineAsync(IApplicationBuilder app, IEndpointRouteBuilder routes, IWebHostEnvironment env) { // configure application pipeline return ValueTask.CompletedTask; } // override ShutdownAsync public override ValueTask ShutdownAsync(IServiceProvider serviceProvider, IWebHostEnvironment env) { // release resources return ValueTask.CompletedTask; } } }The Feature attribute’s arguments:">
     <meta property="og:url" content="https://juice.pavellis.com/core/modular/index.html">
     <meta property="og:site_name" content="Juice&#39;s documentation">
     <meta property="og:title" content="Modular :: Juice&#39;s documentation">
     <meta property="og:description" content="This small feature is useful for build a monolithic application from multiple separated features. Developers can register services and configure their modules by themselves.
 Firstly, you need to implement the class that inherits from ModuleStartup for your features.
-using Juice.Modular; ... namespace Juice.Test { [Feature(Required = true)] public class TestModuleStartup : ModuleStartup{ // override ConfigureServices public override void ConfigureServices(IServiceCollection services, IMvcBuilder mvc, IWebHostEnvironment env, IConfigurationRoot configuration) { // configure your services } // override Configure public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IWebHostEnvironment env) { // configure application pipeline } // override OnShutdown public override void OnShutdown(IServiceProvider serviceProvider, IWebHostEnvironment env) { // release resources } } }The Feature attribute’s arguments:">
+using Juice.Modular; ... namespace Juice.Test { [Feature(Required = true)] public class TestModuleStartup : ModuleStartup{ // override ConfigureServices public override void ConfigureServices(IServiceCollection services, IMvcBuilder mvc, IWebHostEnvironment env, IConfiguration configuration) { // configure your services } // override ConfigurePipelineAsync public override ValueTask ConfigurePipelineAsync(IApplicationBuilder app, IEndpointRouteBuilder routes, IWebHostEnvironment env) { // configure application pipeline return ValueTask.CompletedTask; } // override ShutdownAsync public override ValueTask ShutdownAsync(IServiceProvider serviceProvider, IWebHostEnvironment env) { // release resources return ValueTask.CompletedTask; } } }The Feature attribute’s arguments:">
     <meta property="og:locale" content="en_us">
     <meta property="og:type" content="website">
     <meta itemprop="name" content="Modular :: Juice&#39;s documentation">
     <meta itemprop="description" content="This small feature is useful for build a monolithic application from multiple separated features. Developers can register services and configure their modules by themselves.
 Firstly, you need to implement the class that inherits from ModuleStartup for your features.
-using Juice.Modular; ... namespace Juice.Test { [Feature(Required = true)] public class TestModuleStartup : ModuleStartup{ // override ConfigureServices public override void ConfigureServices(IServiceCollection services, IMvcBuilder mvc, IWebHostEnvironment env, IConfigurationRoot configuration) { // configure your services } // override Configure public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IWebHostEnvironment env) { // configure application pipeline } // override OnShutdown public override void OnShutdown(IServiceProvider serviceProvider, IWebHostEnvironment env) { // release resources } } }The Feature attribute’s arguments:">
+using Juice.Modular; ... namespace Juice.Test { [Feature(Required = true)] public class TestModuleStartup : ModuleStartup{ // override ConfigureServices public override void ConfigureServices(IServiceCollection services, IMvcBuilder mvc, IWebHostEnvironment env, IConfiguration configuration) { // configure your services } // override ConfigurePipelineAsync public override ValueTask ConfigurePipelineAsync(IApplicationBuilder app, IEndpointRouteBuilder routes, IWebHostEnvironment env) { // configure application pipeline return ValueTask.CompletedTask; } // override ShutdownAsync public override ValueTask ShutdownAsync(IServiceProvider serviceProvider, IWebHostEnvironment env) { // release resources return ValueTask.CompletedTask; } } }The Feature attribute’s arguments:">
     <meta itemprop="datePublished" content="2023-04-14T15:36:00+07:00">
     <meta itemprop="dateModified" content="2023-04-14T15:36:00+07:00">
-    <meta itemprop="wordCount" content="227">
+    <meta itemprop="wordCount" content="270">
     <title>Modular :: Juice&#39;s documentation</title>
     <link href="/core/modular/index.xml" rel="alternate" type="application/rss+xml" title="Modular :: Juice&#39;s documentation">
-    <link href="/images/favicon.svg?1796113933" rel="icon" type="image/svg+xml">
-    <link href="/images/favicon.png?1796113933" rel="icon" type="image/png">
-    <link href="/images/favicon.ico?1796113933" rel="icon" type="image/x-icon" sizes="any">
-    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796113933" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796113933" rel="stylesheet">
-    <link href="/css/theme.min.css?1796113933" rel="stylesheet">
-    <link href="/css/format-html.min.css?1796113933" rel="stylesheet" id="R-format-style">
-    <link href="/css/auto-complete/auto-complete.min.css?1796113933" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1796113933" defer></script>
-    <script src="/js/lunr/lunr.en.min.js?1796113933" defer></script>
-    <script src="/js/search.min.js?1796113933" defer></script>
+    <link href="/images/favicon.svg?1796869268" rel="icon" type="image/svg+xml">
+    <link href="/images/favicon.png?1796869268" rel="icon" type="image/png">
+    <link href="/images/favicon.ico?1796869268" rel="icon" type="image/x-icon" sizes="any">
+    <link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/fontawesome-all.min.css?1796869268" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796869268" rel="stylesheet">
+    <link href="/css/theme.min.css?1796869268" rel="stylesheet">
+    <link href="/css/format-html.min.css?1796869268" rel="stylesheet" id="R-format-style">
+    <link href="/css/auto-complete/auto-complete.min.css?1796869268" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796869268" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796869268" defer></script>
+    <script src="/js/search.min.js?1796869268" defer></script>
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -54,7 +54,7 @@ using Juice.Modular; ... namespace Juice.Test { [Feature(Required = true)] publi
       window.relearn.relBaseUri='..\/..';
       window.relearn.absBaseUri='https:\/\/juice.pavellis.com';
       window.relearn.contentLangs=['en'];
-      window.relearn.index_js_url="/searchindex.en.js?1796113933";
+      window.relearn.index_js_url="/searchindex.en.js?1796869268";
       window.relearn.disableAnchorCopy=false;
       window.relearn.disableAnchorScrolling=false;
       window.relearn.disableInlineCopyToClipboard=false;
@@ -160,21 +160,23 @@ Developers can register services and configure their modules by themselves.</p>
 </span></span><span style="display:flex; background-color:#3c3d38"><span>        <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">TestModuleStartup</span> : ModuleStartup{
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>            <span style="color:#75715e">// override ConfigureServices</span>
-</span></span><span style="display:flex; background-color:#3c3d38"><span>            <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">void</span> ConfigureServices(IServiceCollection services, IMvcBuilder mvc, IWebHostEnvironment env, IConfigurationRoot configuration)
+</span></span><span style="display:flex; background-color:#3c3d38"><span>            <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">void</span> ConfigureServices(IServiceCollection services, IMvcBuilder mvc, IWebHostEnvironment env, IConfiguration configuration)
 </span></span><span style="display:flex;"><span>            {
 </span></span><span style="display:flex;"><span>                <span style="color:#75715e">// configure your services</span>
 </span></span><span style="display:flex;"><span>            }
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>            <span style="color:#75715e">// override Configure</span>
-</span></span><span style="display:flex; background-color:#3c3d38"><span>            <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">void</span> Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IWebHostEnvironment env)
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e">// override ConfigurePipelineAsync</span>
+</span></span><span style="display:flex; background-color:#3c3d38"><span>            <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">override</span> ValueTask ConfigurePipelineAsync(IApplicationBuilder app, IEndpointRouteBuilder routes, IWebHostEnvironment env)
 </span></span><span style="display:flex;"><span>            {
 </span></span><span style="display:flex;"><span>                <span style="color:#75715e">// configure application pipeline</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">return</span> ValueTask.CompletedTask;
 </span></span><span style="display:flex;"><span>            }
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>            <span style="color:#75715e">// override OnShutdown</span>
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">override</span> <span style="color:#66d9ef">void</span> OnShutdown(IServiceProvider serviceProvider, IWebHostEnvironment env)
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e">// override ShutdownAsync</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">override</span> ValueTask ShutdownAsync(IServiceProvider serviceProvider, IWebHostEnvironment env)
 </span></span><span style="display:flex;"><span>            {
 </span></span><span style="display:flex;"><span>                <span style="color:#75715e">// release resources</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">return</span> ValueTask.CompletedTask;
 </span></span><span style="display:flex;"><span>            }
 </span></span><span style="display:flex;"><span>        }
 </span></span><span style="display:flex;"><span>    }</span></span></code></pre></div>
@@ -198,6 +200,7 @@ The default name will be namespace then replace the &ldquo;<strong>.</strong>&rd
 <p><em>IncompatibleFeatures</em>: an array of incompatible features. The application will throw an exception on startup if incompatible features are registered, so you must try to solve.</p>
 </li>
 </ul>
+<p>The <strong>ModuleStartup</strong> also has two optional ordering properties: <em>StartOrder</em> (default 10) and <em>ConfigureOrder</em> (default is <em>StartOrder</em>) to control the order in which modules are started and configured.</p>
 <p>Then in your <strong>Program.cs</strong></p>
 <div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;display:grid;"><code class="language-csharp" data-lang="csharp"><span style="display:flex; background-color:#3c3d38"><span>    <span style="color:#66d9ef">using</span> Juice.Modular;
 </span></span><span style="display:flex;"><span>    ...
@@ -215,6 +218,8 @@ The default name will be namespace then replace the &ldquo;<strong>.</strong>&rd
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">// app.UseRouting();</span>
 </span></span><span style="display:flex;"><span>    ... 
 </span></span><span style="display:flex; background-color:#3c3d38"><span>    app.ConfigureDiscoveredModules();
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// or, to await the modules&#39; async pipeline configuration:</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// await app.ConfigureDiscoveredModulesAsync();</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    ...
 </span></span><span style="display:flex;"><span>    app.Run();</span></span></code></pre></div>
@@ -306,8 +311,8 @@ The default name will be namespace then replace the &ldquo;<strong>.</strong>&rd
 <div id="R-footer"><p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart"></i></a> by <a href="https://gohugo.io/">Hugo</a></p></div>
       </div>
     </aside>
-    <script src="/js/clipboard/clipboard.min.js?1796113933" defer></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796113933" defer></script>
-    <script src="/js/theme.min.js?1796113933" defer></script>
+    <script src="/js/clipboard/clipboard.min.js?1796869268" defer></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796869268" defer></script>
+    <script src="/js/theme.min.js?1796869268" defer></script>
   </body>
 </html>
